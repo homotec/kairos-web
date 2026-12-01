@@ -82,7 +82,12 @@
     "useCasesClaim": "",
     "kaitoSectionEyebrow": "Cross-functional business agent",
     "kaitoSectionTitle": "What Kaito does",
-    "kaitoSectionLead": "Kaito turns information from Kairós IA and your business applications into a useful conversation for querying, analyzing, preparing reports, and scheduling automated tasks.",
+    "kaitoSectionLead": "Kaito is the Kairós IA business agent. Through the Intelligent Connector, it works with your documents and data from your applications. You can ask it questions by text or voice from your mobile or computer, listen to its answers, prepare reports and schedule alerts according to your company's criteria.",
+    "kaitoCards": [
+      { "title": "Query and verify", "text": "“How far in advance do we have to give notice to cancel this contract? Show me the document and page.”" },
+      { "title": "Reuse an analysis", "text": "“Compare this month's purchases with the previous month, by supplier and location.” Save the query and run it again with one click at the next close." },
+      { "title": "Schedule a follow-up", "text": "“Every Monday at 10:00, send me a summary of the locations that have exceeded their purchasing budget. Sort them by the amount of the variance.”" }
+    ],
     "kaitoSectionButton": "Discover Kaito",
     "benefitsEyebrow": "Benefits",
     "benefitsTitle": "More control, greater productivity, and better decision-making.",
@@ -117,7 +122,7 @@
     "architectureKairosTitle": "Kairós IA",
     "architectureDataTitle": "Document and data management",
     "architectureCapabilitiesTitle": "Intelligent capabilities",
-    "architectureCapabilities": ["Automation", "Reconciliation", "Validation"],
+    "architectureCapabilities": ["Automation", "Document RAG", "Reconciliation", "Validation"],
     "architectureAppsTitle": "Connected applications",
     "architecturePrimaryApps": "ERP · PMS · CRM",
     "architectureOtherApps": "Other applications",
@@ -126,22 +131,30 @@
       { "title": "Kaito", "label": "Business agent", "text": "Connects to Kairós, enabling natural-language queries, reports, and automated task scheduling.", "icon": "psychology" }
     ],
     "examplesEyebrow": "Conversations that activate work",
-    "examplesTitle": "What you can ask Kaito",
-    "examplesLead": "Three examples of how a conversation uses governed information and can continue as a report, alert, or task.",
+    "examplesTitle": "Three ways to work with Kaito",
+    "examplesLead": "Save the queries you repeat, teach Kaito your company's criteria and decide when you want it to run a task.",
     "examples": [
-      { "title": "Query and explore", "prompts": ["Which contracts renew next quarter?", "Which ones require notice this month?"], "text": "Kaito keeps the context so you can explore the answer without rebuilding the query." },
-      { "title": "Prepare a reusable report", "prompts": ["Create a purchasing report comparing this month with the previous one, broken down by production center and company.", "Complete the USALI-based report with data from the ERP and PMS."], "text": "The user can save the query to reuse it at the next close while keeping the same analysis criteria." },
-      { "title": "Schedule automated tasks", "prompts": ["When Kairós IA detects a difference between the invoiced and agreed price, notify the purchasing manager and create a review task."], "text": "Kaito schedules the task and keeps its execution subject to the organization's rules, permissions, and controls." }
+      { "title": "Chips to repeat queries in one click", "prompts": ["Show me how hotel bookings have evolved over the last week."], "text": "A chip is a shortcut you can create yourself. Save, for example, this query. Next time, click the chip to repeat the analysis with updated data." },
+      { "title": "Skills for applying your business criteria", "prompts": ["Review forecast occupancy and recommend which rates to adjust according to our pricing policy."], "text": "A skill contains the instructions Kaito must follow to perform a task. For example, add your pricing policy to Kairós's document repository and ask it to apply those criteria." },
+      { "title": "Rules for scheduling tasks and alerts", "prompts": ["Email me if forecast occupancy for any hotel falls below the threshold we have set."], "text": "Define when Kaito should act. You can schedule a report for every Monday or create an alert such as this one. Once the rule is configured, Kaito monitors it automatically." }
     ],
+    "managementExampleEyebrow": "Example for Management",
+    "managementExampleTitle": "Which variances require attention, and who should review them?",
+    "managementExamplePrompt": "Every Monday, review purchasing variances. Show me the largest amounts first and propose who should review each issue according to our internal procedure.",
+    "managementExampleText": "The rule schedules the weekly review. The skill defines the criteria used to propose the responsible person. Management receives the issues ordered by impact and decides who to assign them to.",
     "governanceEyebrow": "AI governance",
     "governanceTitle": "Kaito: AI governance",
     "governanceLead": "Enterprise AI needs real governance: secure, traceable, and 100% controllable. Kaito lets you define which models may be used, what information each one can access, and under which permissions, rules, and human oversight.",
     "governanceFreedom": "Its architecture preserves each company's technological freedom: it supports paid AI engines through APIs and, coming soon, local models running within the organization's own infrastructure.",
     "governanceControls": ["Permissions and access", "Traceability", "Human oversight", "Freedom of model choice"],
+    "governanceQuestions": [
+      { "title": "Who can access each source?", "text": "Your company defines permissions by company, property, department, user and information source. Each user has their own history of queries and reports." }
+    ],
     "governanceOptions": [
       { "title": "Paid AI engines (API)", "status": "Available", "text": "Connect Kaito with Kairós and select the engine best suited to the business based on cost or preference, while keeping permissions, usage criteria, and traceability centralized.", "icon": "hub" },
       { "title": "Local AI engines", "status": "Coming soon", "text": "Run models within the organization's infrastructure for scenarios requiring greater sovereignty, privacy, or operational control.", "icon": "database" }
     ],
+    "governanceScopeNote": "Access to new sources and custom reconciliations depends on the contracted scope.",
     "ctaEyebrow": "Kairós IA + Kaito",
     "ctaTitle": "See Kaito in a demo",
     "ctaText": "Show us a real process and we will demonstrate how Kairós IA organizes the information and how Kaito helps your team work with it.",
@@ -244,18 +257,21 @@
       "number": "01",
       "icon": "database",
       "title": "Document and data centralization",
+      "cardText": "Consult data from your ERP or PMS alongside information that is currently spread across contracts, appendices and internal procedures.",
       "microclaim": "All your company's information in one place.",
       "paragraphs": [
-        "Kairós centralizes invoices, packing slips, contracts, work reports, bank receipts, and other documents, interprets their content, extracts and structures their data, and preserves the original files. It can also incorporate information from applications and make it easier to view, search, compare, and download through advanced views and search tools."
+        "Kairós brings your company's documents and data from your applications together in one place. It interprets invoices, delivery notes, contracts, work reports and bank receipts, extracts and structures their data, and preserves the original files. Its views and search filters let you locate documents, compare data and download the information you need.",
+        "You can also query your documents in natural language with **Kaito, Kairós's AI agent**. Thanks to the **integrated document RAG**, Kaito locates the relevant information and uses it to answer questions such as “What prices and payment terms have we agreed with this supplier?”"
       ],
       "capabilities": [
         "Intelligent digitization",
+        "Document RAG",
         "Information and decision-making",
         "Integrations"
       ],
       "slug": "casos-de-uso/centralizacion-documental-datos/index.html",
       "ctaText": "View use case",
-      "description": "Kairós centralizes invoices, packing slips, contracts, work reports, bank receipts, and other documents, interprets their content, extracts and structures their data, and preserves the original files. It can also incorporate information from applications and make it easier to view, search, compare, and download through advanced views and search tools.",
+      "description": "Kairós brings your company's documents and data from your applications together in one place. It interprets invoices, delivery notes, contracts, work reports and bank receipts, extracts and structures their data, and preserves the original files. Its views and search filters let you locate documents, compare data and download the information you need. You can also query your documents in natural language with Kaito, Kairós's AI agent. Thanks to the integrated document RAG, Kaito locates relevant information and uses it to answer specific questions about your documents.",
       "galleryItems": [
         {
           "slug": "consulta-digitalizaciones",

@@ -82,7 +82,12 @@ const DEFAULT_TEXTS = {
     "useCasesClaim": "",
     "kaitoSectionEyebrow": "Agente empresarial transversal",
     "kaitoSectionTitle": "Qué hace Kaito",
-    "kaitoSectionLead": "Kaito es el agente empresarial de IA que, a través de su conexión con Kairós, te permite consultar y analizar los datos de la plataforma y de tus aplicaciones corporativas, generar informes y programar tareas automatizadas, todo en lenguaje natural.",
+    "kaitoSectionLead": "Kaito es el agente empresarial de Kairós IA. A través del Conector Inteligente, trabaja con tus documentos y con los datos de tus aplicaciones. Puedes preguntarle por texto o voz desde el móvil o el ordenador, escuchar sus respuestas, preparar informes y programar avisos según los criterios de tu empresa.",
+    "kaitoCards": [
+      { "title": "Consultar y comprobar", "text": "«¿Con cuánta antelación tenemos que avisar para cancelar este contrato? Indícame el documento y la página»." },
+      { "title": "Reutilizar un análisis", "text": "«Compara las compras de este mes con las del anterior, por proveedor y centro». Guarda la consulta y repítela con un clic en el próximo cierre." },
+      { "title": "Programar un seguimiento", "text": "«Cada lunes a las 10:00, envíame un resumen de los centros que han superado su presupuesto de compras. Ordénalos por el importe de la desviación»." }
+    ],
     "kaitoSectionButton": "Descubrir Kaito",
     "benefitsEyebrow": "Beneficios",
     "benefitsTitle": "Más control, más productividad y más capacidad de decisión.",
@@ -115,7 +120,7 @@ const DEFAULT_TEXTS = {
     "architectureKairosTitle": "Kairós IA",
     "architectureDataTitle": "Gestión documental y de datos",
     "architectureCapabilitiesTitle": "Capacidades inteligentes",
-    "architectureCapabilities": ["Automatizaciones", "Conciliaciones", "Validaciones"],
+    "architectureCapabilities": ["Automatizaciones", "RAG documental", "Conciliaciones", "Validaciones"],
     "architectureAppsTitle": "Aplicaciones conectadas",
     "architecturePrimaryApps": "ERP · PMS · CRM",
     "architectureOtherApps": "Otras aplicaciones",
@@ -124,22 +129,30 @@ const DEFAULT_TEXTS = {
       { "title": "Kaito", "label": "Agente empresarial", "text": "Se conecta a Kairós permitiendo consultar, preparar informes y programar tareas automatizadas en lenguaje natural.", "icon": "psychology" }
     ],
     "examplesEyebrow": "Conversaciones que activan el trabajo",
-    "examplesTitle": "Qué puedes pedirle a Kaito",
-    "examplesLead": "Tres ejemplos de cómo una conversación se apoya en información gobernada y puede continuar en forma de informe, alerta o tarea.",
+    "examplesTitle": "Tres formas de trabajar con Kaito",
+    "examplesLead": "Guarda las consultas que repites, enseña a Kaito los criterios de tu empresa y decide cuándo quieres que ejecute una tarea.",
     "examples": [
-      { "title": "Consultar y profundizar", "prompts": ["¿Qué contratos se renuevan el próximo trimestre?", "¿En cuáles tenemos que dar preaviso este mes?"], "text": "Kaito mantiene el contexto para profundizar en la respuesta sin reconstruir la consulta." },
-      { "title": "Preparar un informe reutilizable", "prompts": ["Créame un reporte de compras de este mes comparado con el anterior y desglósalo por centro productivo y sociedad.", "Complétame el reporte basado en USALI con los datos del ERP y el PMS."], "text": "El usuario puede guardar la consulta para reutilizarla en el siguiente cierre y mantener el mismo criterio de análisis." },
-      { "title": "Programar tareas automatizadas", "prompts": ["Cuando Kairós IA detecte una diferencia entre el precio facturado y el pactado, avisa al responsable de compras y crea una tarea de revisión."], "text": "Kaito programa la tarea y mantiene su ejecución sujeta a las reglas, permisos y controles definidos por la organización." }
+      { "title": "Chips para repetir consultas con un clic", "prompts": ["Muéstrame cómo han evolucionado las reservas por hotel durante la última semana."], "text": "Un chip es un acceso directo que tú mismo puedes crear. Guarda, por ejemplo, esta consulta. La próxima vez, pulsa el chip para repetir el análisis con los datos actualizados." },
+      { "title": "Skills para aplicar tus criterios de negocio", "prompts": ["Revisa la ocupación prevista y recomiéndame qué tarifas ajustar según nuestra política de precios."], "text": "Una skill recoge las instrucciones que Kaito debe seguir para realizar una tarea. Por ejemplo, incorpora tu política de precios al repositorio documental de Kairós y pídele que aplique esos criterios." },
+      { "title": "Reglas para programar tareas y alertas", "prompts": ["Avísame por correo si la ocupación prevista de algún hotel baja del umbral que hemos fijado."], "text": "Define cuándo debe actuar Kaito. Puedes programar un informe para cada lunes o crear una alerta como esta. Una vez configurada la regla, Kaito hace el seguimiento automáticamente." }
     ],
+    "managementExampleEyebrow": "Ejemplo para Dirección",
+    "managementExampleTitle": "¿Qué desviaciones requieren atención y quién debería revisarlas?",
+    "managementExamplePrompt": "Cada lunes, revisa las desviaciones de compras. Muéstrame primero las de mayor importe y propón quién debería revisar cada incidencia según nuestro procedimiento interno.",
+    "managementExampleText": "La regla programa la revisión semanal. La skill indica qué criterios aplicar para proponer al responsable. Dirección recibe las incidencias ordenadas por impacto y decide a quién asignarlas.",
     "governanceEyebrow": "Gobernabilidad de la IA",
     "governanceTitle": "Kaito: gobernabilidad de la IA",
     "governanceLead": "La IA empresarial necesita una gobernabilidad real: segura, trazable y 100 % controlable. Kaito permite definir qué modelos pueden utilizarse, qué información puede consultar cada uno y bajo qué permisos, reglas y supervisión humana.",
     "governanceFreedom": "Su arquitectura preserva la libertad tecnológica de cada empresa: permite trabajar con motores de IA de pago mediante API y, próximamente, con modelos locales dentro de la propia infraestructura.",
     "governanceControls": ["Permisos y acceso", "Trazabilidad", "Supervisión humana", "Libertad de motor"],
+    "governanceQuestions": [
+      { "title": "¿Quién puede consultar cada fuente?", "text": "Tu empresa define los permisos por sociedad, establecimiento, departamento, usuario y fuente de información. Cada usuario dispone de su propio historial de consultas e informes." }
+    ],
     "governanceOptions": [
       { "title": "Motores de IA de pago (API)", "status": "Disponible", "text": "Conecta Kaito con Kairós y selecciona el motor más adecuado para el negocio según criterios económicos o de preferencia, manteniendo centralizados los permisos, los criterios de uso y la trazabilidad.", "icon": "hub" },
       { "title": "Motores de IA locales", "status": "Próximamente", "text": "Ejecuta modelos dentro de la infraestructura de la organización para escenarios que requieren mayor soberanía, privacidad o control operativo.", "icon": "database" }
     ],
+    "governanceScopeNote": "El acceso a nuevas fuentes y las conciliaciones a medida dependen del alcance contratado.",
     "ctaEyebrow": "Kairós IA + Kaito",
     "ctaTitle": "Ver Kaito en una demo",
     "ctaText": "Muéstranos un proceso real y te enseñaremos cómo Kairós IA organiza la información y cómo Kaito ayuda a trabajar con ella.",
@@ -241,19 +254,21 @@ const DEFAULT_TEXTS = {
       "number": "01",
       "icon": "database",
       "title": "Centralización documental y de datos",
+      "cardText": "Consulta los datos de tu ERP o PMS junto con la información que hoy está repartida entre contratos, anexos y protocolos internos.",
       "microclaim": "Toda la información de tu empresa, en un único lugar.",
       "paragraphs": [
-        "Kairós centraliza facturas, albaranes, contratos, partes de trabajo, recibos bancarios y otros documentos, interpreta su contenido, extrae y estructura sus datos y conserva los archivos originales.",
-        "Además, puede incorporar información procedente de aplicaciones y facilitar su consulta, búsqueda, comparación y descarga mediante vistas y motores de búsqueda avanzados."
+        "Kairós reúne en un solo lugar los documentos de tu empresa y los datos de tus aplicaciones. Interpreta facturas, albaranes, contratos, partes de trabajo y recibos bancarios, extrae y estructura sus datos y conserva los archivos originales. Sus vistas y filtros de búsqueda te permiten localizar documentos, comparar datos y descargar la información que necesitas.",
+        "También puedes consultar tus documentos en lenguaje natural con **Kaito, el agente de IA de Kairós**. Gracias al **RAG documental integrado**, Kaito localiza la información relevante y la utiliza para responder a preguntas como «¿Qué precios y condiciones de pago hemos pactado con este proveedor?»."
       ],
       "capabilities": [
         "Digitalización inteligente",
+        "RAG documental",
         "Información y decisión",
         "Integraciones"
       ],
       "slug": "casos-de-uso/centralizacion-documental-datos/index.html",
       "ctaText": "Ver caso de uso",
-      "description": "Kairós centraliza facturas, albaranes, contratos, partes de trabajo, recibos bancarios y otros documentos, interpreta su contenido, extrae y estructura sus datos y conserva los archivos originales. Además, puede incorporar información procedente de aplicaciones y facilitar su consulta, búsqueda, comparación y descarga mediante vistas y motores de búsqueda avanzados.",
+      "description": "Kairós reúne en un solo lugar los documentos de tu empresa y los datos de tus aplicaciones. Interpreta facturas, albaranes, contratos, partes de trabajo y recibos bancarios, extrae y estructura sus datos y conserva los archivos originales. Sus vistas y filtros de búsqueda te permiten localizar documentos, comparar datos y descargar la información que necesitas. También puedes consultar tus documentos en lenguaje natural con Kaito, el agente de IA de Kairós. Gracias al RAG documental integrado, Kaito localiza la información relevante y la utiliza para responder a preguntas concretas sobre tus documentos.",
       "galleryItems": [
         {
           "slug": "consulta-digitalizaciones",
@@ -1220,7 +1235,10 @@ function chipList(items) {
 
 function paragraphs(items, fallback = "") {
   const list = Array.isArray(items) && items.length ? items : [fallback].filter(Boolean);
-  return list.map((item) => `<p>${escapeHtml(item)}</p>`).join("");
+  return list.map((item) => {
+    const formatted = escapeHtml(item).replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>");
+    return `<p>${formatted}</p>`;
+  }).join("");
 }
 
 function pageHref(path) {
@@ -1236,7 +1254,7 @@ function useCaseCard(item) {
       <span class="num">${escapeHtml(item.number)}</span>
       <div class="use-case-icon">${icon(item.icon || "hub")}</div>
       <h3>${escapeHtml(item.title)}</h3>
-      <p class="use-case-microclaim">${escapeHtml(item.microclaim)}</p>
+      <p class="use-case-microclaim">${escapeHtml(item.cardText || item.microclaim)}</p>
       <a class="use-case-link" href="${escapeHtml(ctaHref)}">
         <span>${escapeHtml(ctaText)}</span>
         ${icon("arrow_forward")}
@@ -1312,12 +1330,12 @@ function renderHome() {
           <p class="lead">${emphasizeLeadingBrand(h.kaitoSectionLead, "Kaito")}</p>
         </div>
         <div class="use-case-grid">
-          ${(k.examples || []).map((example, index) => `
+          ${(h.kaitoCards || k.examples || []).map((example, index) => `
             <article class="use-case-card">
               <span class="num">${String(index + 1).padStart(2, "0")}</span>
               <div class="use-case-icon">${icon(["query_stats", "monitoring", "timer"][index] || "psychology")}</div>
               <h3>${escapeHtml(example.title)}</h3>
-              <p class="use-case-microclaim">${escapeHtml(example.prompts?.[0] || example.text)}</p>
+              <p class="use-case-microclaim">${escapeHtml(example.text || example.prompts?.[0])}</p>
               <a class="use-case-link" href="kaito/index.html">
                 <span>${escapeHtml(h.kaitoSectionButton)}</span>
                 ${icon("arrow_forward")}
@@ -1450,10 +1468,20 @@ function renderKaitoPage() {
             </article>
           `).join("")}
         </div>
+        ${k.managementExampleTitle ? `
+          <aside class="kaito-management-example">
+            <div class="kaito-management-copy">
+              <span class="eyebrow">${escapeHtml(k.managementExampleEyebrow)}</span>
+              <h3>${escapeHtml(k.managementExampleTitle)}</h3>
+              <p>${escapeHtml(k.managementExampleText)}</p>
+            </div>
+            <div class="chat-message user kaito-management-prompt"><span>${escapeHtml(k.managementExamplePrompt)}</span></div>
+          </aside>
+        ` : ""}
       </div>
     </section>
 
-    <section class="section kaito-governance-section">
+    <section id="gobernabilidad-ia" class="section kaito-governance-section">
       <div class="container">
         <div class="section-head kaito-governance-head">
           <span class="eyebrow">${escapeHtml(k.governanceEyebrow)}</span>
@@ -1468,17 +1496,31 @@ function renderKaitoPage() {
               ${(k.governanceControls || []).map((control) => `<span>${icon("check_circle")}${escapeHtml(control)}</span>`).join("")}
             </div>
           </div>
-          <div class="kaito-engine-grid">
-            ${(k.governanceOptions || []).map((option, index) => `
-              <article class="kaito-engine-card${index === 1 ? " is-coming-soon" : ""}">
-                <div class="kaito-engine-card-head">
-                  <span class="kaito-engine-icon">${icon(option.icon)}</span>
-                  <span class="kaito-engine-status">${escapeHtml(option.status)}</span>
-                </div>
-                <h3>${escapeHtml(option.title)}</h3>
-                <p>${escapeHtml(option.text)}</p>
-              </article>
-            `).join("")}
+          <div class="kaito-governance-main">
+            <div class="kaito-governance-questions">
+              ${(k.governanceQuestions || []).map((question) => `
+                <article class="kaito-governance-question">
+                  <span class="kaito-question-icon">${icon("fact_check")}</span>
+                  <div>
+                    <h3>${escapeHtml(question.title)}</h3>
+                    <p>${escapeHtml(question.text)}</p>
+                  </div>
+                </article>
+              `).join("")}
+            </div>
+            <div class="kaito-engine-grid">
+              ${(k.governanceOptions || []).map((option, index) => `
+                <article class="kaito-engine-card${index === 1 ? " is-coming-soon" : ""}">
+                  <div class="kaito-engine-card-head">
+                    <span class="kaito-engine-icon">${icon(option.icon)}</span>
+                    <span class="kaito-engine-status">${escapeHtml(option.status)}</span>
+                  </div>
+                  <h3>${escapeHtml(option.title)}</h3>
+                  <p>${escapeHtml(option.text)}</p>
+                </article>
+              `).join("")}
+            </div>
+            ${k.governanceScopeNote ? `<p class="kaito-governance-scope">${escapeHtml(k.governanceScopeNote)}</p>` : ""}
           </div>
         </div>
       </div>
@@ -1570,10 +1612,10 @@ function renderUseCasePage() {
             <a class="btn secondary" href="${root}/index.html#casos-de-uso">${icon("arrow_back")}${escapeHtml(siteTexts.home.useCasesEyebrow)}</a>
           </div>
         </div>
-        <div class="cap-visual">
+        <div id="proceso-combinado" class="cap-visual">
           <div class="k-core">${icon(item.icon || "hub")}</div>
           <span class="eyebrow">${escapeHtml(labels.combinedProcess)}</span>
-          <div class="quote-box">${paragraphs(item.paragraphs, item.description)}</div>
+          <div class="quote-box${item.id === "centralizacion-documental-datos" ? " document-process-copy" : ""}">${paragraphs(item.paragraphs, item.description)}</div>
         </div>
       </div>
     </section>
