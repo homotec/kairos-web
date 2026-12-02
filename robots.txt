@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /api/
+Disallow: /_external/
+
+Sitemap: https://www.kairosia.digital/sitemap.xml

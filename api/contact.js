@@ -1,9 +1,31 @@
+const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+
+function isAllowedOrigin(origin) {
+  if (!origin) return true;
+  try {
+    const parsed = new URL(origin);
+    const host = parsed.hostname.toLowerCase();
+    if (host === 'www.kairosia.digital' || host === 'kairosia.digital') {
+      return parsed.protocol === 'https:';
+    }
+    if (host === 'localhost' || host === '127.0.0.1') {
+      return parsed.protocol === 'http:' || parsed.protocol === 'https:';
+    }
+    if (host.endsWith('.vercel.app') && parsed.protocol === 'https:') {
+      return true;
+    }
+    return false;
+  } catch {
+    return false;
+  }
+}
+
 module.exports = async (req, res) => {
   if (req.method === 'GET') {
     return res.status(200).json({
       status: 'API Active',
       message: 'La API de contacto está activa y escuchando peticiones POST.',
-      v: '1.2',
+      v: '1.3',
       time: new Date().toISOString()
     });
   }
@@ -12,8 +34,27 @@ module.exports = async (req, res) => {
     return res.status(405).json({ error: 'Method not allowed' });
   }
 
-  const { name, email, company, category, message, lang } = req.body || {};
-  const isEn = String(lang || '').toLowerCase().startsWith('en');
+  const origin = req.headers?.origin;
+  if (!isAllowedOrigin(origin)) {
+    return res.status(403).json({ error: 'Forbidden origin' });
+  }
+
+  const body = req.body && typeof req.body === 'object' ? req.body : {};
+  const isEn = String(body.lang || '').toLowerCase().startsWith('en');
+
+  // Honeypot anti-spam check
+  if (String(body.website || '').trim()) {
+    return res.status(200).json({
+      success: true,
+      message: isEn ? 'Request received' : 'Solicitud recibida'
+    });
+  }
+
+  const name = String(body.name || '').trim();
+  const email = String(body.email || '').trim();
+  const company = String(body.company || '').trim();
+  const category = String(body.category || '').trim();
+  const message = String(body.message || '').trim();
 
   if (!name || !email) {
     return res.status(400).json({
@@ -21,14 +62,37 @@ module.exports = async (req, res) => {
     });
   }
 
+  if (!EMAIL_REGEX.test(email)) {
+    return res.status(400).json({
+      error: isEn ? 'Please enter a valid email address.' : 'Introduce una dirección de correo electrónico válida.'
+    });
+  }
+
+  if (
+    name.length > 120 ||
+    email.length > 254 ||
+    company.length > 160 ||
+    category.length > 120 ||
+    message.length > 4000
+  ) {
+    return res.status(400).json({
+      error: isEn ? 'One or more fields exceed the allowed length.' : 'Alguno de los campos supera la longitud máxima permitida.'
+    });
+  }
+
   try {
     const RESEND_API_KEY = process.env.RESEND_API_KEY;
-    // El receptor por defecto será el del login de Resend si no se configura la variable
     const RECIPIENT_EMAIL = process.env.RECIPIENT_EMAIL || 'lorenzo@homotec.com';
-    // Convert comma-separated string to an array for Resend
-    const recipients = RECIPIENT_EMAIL.split(',').map(email => email.trim());
+    const recipients = RECIPIENT_EMAIL.split(',').map((item) => item.trim()).filter(Boolean);
 
     if (!RESEND_API_KEY) {
+      if (process.env.VERCEL_ENV === 'production') {
+        return res.status(503).json({
+          error: isEn
+            ? 'Contact service is temporarily unavailable. Please email us directly.'
+            : 'El servicio de contacto no está disponible temporalmente. Escríbenos por email.'
+        });
+      }
       return res.status(200).json({
         success: true,
         message: isEn
@@ -44,6 +108,8 @@ module.exports = async (req, res) => {
       .replaceAll('"', '&quot;')
       .replaceAll("'", '&#039;');
 
+    const safeSubjectName = name.replace(/[\r\n]+/g, ' ').slice(0, 120);
+
     const response = await fetch('https://api.resend.com/emails', {
       method: 'POST',
       headers: {
@@ -53,7 +119,7 @@ module.exports = async (req, res) => {
       body: JSON.stringify({
         from: 'Kairos IA <notificaciones@kairosia.digital>',
         to: recipients,
-        subject: `Nueva solicitud de Demo: ${name}`,
+        subject: `Nueva solicitud de Demo: ${safeSubjectName}`,
         html: `
           <h1>Nueva solicitud de contacto</h1>
           <p><strong>Nombre:</strong> ${escapeHtml(name)}</p>
@@ -72,18 +138,18 @@ module.exports = async (req, res) => {
         success: true,
         message: isEn ? 'Email sent successfully' : 'Email enviado correctamente'
       });
-    } else {
-      console.error('Resend API Error:', data);
-      return res.status(response.status).json({
-        error: isEn ? 'Resend API error' : 'Error de la API de Resend',
-        details: data.message || (isEn ? 'Unknown error' : 'Error desconocido'),
-        v: '1.2'
-      });
     }
+
+    console.error('Resend API Error:', data);
+    return res.status(response.status).json({
+      error: isEn ? 'Resend API error' : 'Error de la API de Resend',
+      details: data.message || (isEn ? 'Unknown error' : 'Error desconocido'),
+      v: '1.3'
+    });
   } catch (error) {
     return res.status(500).json({
       error: isEn ? 'Internal server error' : 'Error interno del servidor',
       details: error.message
     });
   }
-}
+};

@@ -50,19 +50,16 @@ const DEFAULT_TEXTS = {
     "pillars": [
       {
         "icon": "psychology",
-        "image": "assets/que-es/icono-comprende-web.png",
         "title": "Comprende",
         "text": "Interpreta documentos y datos, identifica su tipología y extrae la información relevante."
       },
       {
         "icon": "settings_suggest",
-        "image": "assets/que-es/icono-actua-web.png",
         "title": "Actúa",
         "text": "Valida y concilia datos, aplica reglas, controla estados, genera documentos e intercambia información."
       },
       {
         "icon": "query_stats",
-        "image": "assets/que-es/icono-informa-web.png",
         "title": "Informa",
         "text": "Organiza los datos, genera indicadores y permite consultar la información empresarial."
       }
@@ -277,7 +274,7 @@ const DEFAULT_TEXTS = {
           "description": "Kairós centraliza las digitalizaciones realizadas y permite consultar facturas, albaranes, recibos y otros documentos desde una única vista. La información queda estructurada y accesible para revisar estados, localizar documentos concretos y validar rápidamente los datos extraídos.",
           "caption": "Consulta unificada de documentos y datos digitalizados.",
           "alt": "Pantalla de consulta de digitalizaciones de Kairós IA con filtros, listado de documentos y vista previa del documento seleccionado.",
-          "image": "assets/casos-de-uso/centralizacion-documental/consulta-digitalizaciones.png"
+          "image": "assets/casos-de-uso/centralizacion-documental/consulta-digitalizaciones.webp"
         },
         {
           "slug": "dashboard",
@@ -286,7 +283,7 @@ const DEFAULT_TEXTS = {
           "description": "El dashboard de Kairós reúne indicadores clave de actividad, estado de procesamiento, incidencias y consultas sobre la información gestionada. Permite a los equipos y a la dirección disponer de una visión clara de la operativa, detectar puntos de atención y tomar decisiones con más criterio.",
           "caption": "Indicadores, control y visibilidad en tiempo real.",
           "alt": "Dashboard de Kairós IA con métricas operativas, estados de proceso y panel de consulta inteligente.",
-          "image": "assets/casos-de-uso/centralizacion-documental/dashboard-operativo-control.png"
+          "image": "assets/casos-de-uso/centralizacion-documental/dashboard-operativo-control.webp"
         },
         {
           "slug": "contratos",
@@ -295,7 +292,7 @@ const DEFAULT_TEXTS = {
           "description": "Kairós permite reunir contratos, anexos y documentación asociada en un entorno único, interpretando su contenido y organizando los datos clave para su consulta y control. De este modo, resulta más sencillo localizar contratos, revisar condiciones, consultar información relevante y dar soporte a la gestión documental y operativa.",
           "caption": "Contratos centralizados, organizados y listos para consultar.",
           "alt": "Pantalla de gestión contractual de Kairós IA con listado de contratos, información estructurada y vista de detalle.",
-          "image": "assets/casos-de-uso/centralizacion-documental/gestion-inteligente-contratos.png"
+          "image": "assets/casos-de-uso/centralizacion-documental/gestion-inteligente-contratos.webp"
         },
         {
           "slug": "logs-trazabilidad",
@@ -304,7 +301,7 @@ const DEFAULT_TEXTS = {
           "description": "Kairós registra la recepción, tratamiento y estado de los documentos procesados, generando trazabilidad sobre las acciones realizadas y el resultado de cada flujo. Esto permite a los equipos supervisar el proceso, revisar incidencias, identificar errores y disponer de mayor control sobre la operativa documental.",
           "caption": "Seguimiento y control del ciclo de vida documental.",
           "alt": "Pantalla de logs y trazabilidad de Kairós IA con historial de emails procesados, estados y resultados del procesamiento documental.",
-          "image": "assets/casos-de-uso/centralizacion-documental/logs-trazabilidad.png"
+          "image": "assets/casos-de-uso/centralizacion-documental/logs-trazabilidad.webp"
         },
         {
           "slug": "centralizacion-documental",
@@ -342,25 +339,25 @@ const DEFAULT_TEXTS = {
           "title": "Control de facturas y estados",
           "description": "Kairós organiza las facturas dentro de un flujo de trabajo claro y estructurado, mostrando qué documentos están completados, en revisión o con incidencias. Esto permite al equipo priorizar, supervisar y actuar rápidamente sobre cada factura.",
           "alt": "Pantalla de Kairós con control de facturas por estados, mostrando documentos completados, en revisión y con incidencias.",
-          "image": "assets/casos-de-uso/gestion-facturas/control-facturas-estados.png"
+          "image": "assets/casos-de-uso/gestion-facturas/control-facturas-estados.webp"
         },
         {
           "title": "Lectura y extracción de la factura",
           "description": "Kairós interpreta la factura o recibo bancario original, identifica su contenido y extrae automáticamente los datos clave de cabecera y líneas. La información queda estructurada y lista para su revisión, consulta o tratamiento posterior.",
           "alt": "Vista de lectura y extracción de datos de una factura, con información estructurada y documento original en paralelo.",
-          "image": "assets/casos-de-uso/gestion-facturas/lectura-extraccion-factura.png"
+          "image": "assets/casos-de-uso/gestion-facturas/lectura-extraccion-factura.webp"
         },
         {
           "title": "Validación y gestión de excepciones",
           "description": "Cuando una factura o recibo bancario requiere revisión, Kairós detecta incidencias, aplica reglas y señala al usuario qué debe validarse o corregirse. De esta forma, el equipo interviene solo donde realmente aporta valor.",
           "alt": "Pantalla de validación de factura con incidencias detectadas, reglas aplicadas y acciones para revisión del usuario.",
-          "image": "assets/casos-de-uso/gestion-facturas/validacion-excepciones-factura.png"
+          "image": "assets/casos-de-uso/gestion-facturas/validacion-excepciones-factura.webp"
         },
         {
           "title": "Intra-factura e integración con ERP",
           "description": "Una vez validada, Kairós genera la intra-factura y prepara la información para su integración en el ERP. Así se evita volver a introducir los datos y se acelera el registro contable con mayor control y trazabilidad.",
           "alt": "Pantalla de intra-factura validada e integrada con ERP, mostrando datos estructurados y estado de integración.",
-          "image": "assets/casos-de-uso/gestion-facturas/intrafactura-integracion-erp.png"
+          "image": "assets/casos-de-uso/gestion-facturas/intrafactura-integracion-erp.webp"
         }
       ]
     },
@@ -390,7 +387,7 @@ const DEFAULT_TEXTS = {
           "subtitle": "Kairós centraliza los albaranes recibidos y permite conocer en todo momento su situación dentro del proceso.",
           "description": "Los usuarios pueden identificar rápidamente qué documentos han sido tratados correctamente, cuáles requieren revisión y dónde existen incidencias pendientes de resolver. Esto facilita una gestión más ordenada del volumen documental y permite concentrar la atención en los casos que realmente necesitan intervención.",
           "alt": "Pantalla de Kairós IA para seguimiento de albaranes con estados y documentos en revisión.",
-          "image": "assets/casos-de-uso/gestion-albaranes/seguimiento-de-albaranes.png",
+          "image": "assets/casos-de-uso/gestion-albaranes/seguimiento-de-albaranes.webp",
           "caption": "Seguimiento visual del estado de los albaranes procesados.",
           "imageClass": "is-kairos-highlight-shot"
         },
@@ -399,7 +396,7 @@ const DEFAULT_TEXTS = {
           "subtitle": "Kairós analiza el contenido del albarán e identifica la información necesaria para trabajar con él.",
           "description": "Identifica proveedor, número de documento, fechas, referencias, artículos, unidades, cantidades, precios y demás datos relevantes. La información extraída queda estructurada y relacionada con el documento original, facilitando su consulta y su utilización en las siguientes etapas del proceso.",
           "alt": "Pantalla de Kairós IA interpretando un albarán y mostrando datos estructurados.",
-          "image": "assets/casos-de-uso/gestion-albaranes/interpretacion-del-albaran.png",
+          "image": "assets/casos-de-uso/gestion-albaranes/interpretacion-del-albaran.webp",
           "caption": "Lectura del albarán y extracción de datos relevantes.",
           "imageClass": "is-kairos-highlight-shot"
         },
@@ -408,7 +405,7 @@ const DEFAULT_TEXTS = {
           "subtitle": "Antes de continuar con el proceso, Kairós comprueba la información obtenida aplicando los criterios y reglas definidos por la organización.",
           "description": "Si detecta datos incompletos, inconsistencias o situaciones que requieren validación, marca el albarán para revisión y facilita al usuario la información necesaria para resolver la incidencia. De este modo, la intervención humana se concentra principalmente en las excepciones.",
           "alt": "Pantalla de Kairós IA con comprobación y gestión de incidencias de albaranes.",
-          "image": "assets/casos-de-uso/gestion-albaranes/comprobacion-gestion-incidencias.png",
+          "image": "assets/casos-de-uso/gestion-albaranes/comprobacion-gestion-incidencias.webp",
           "caption": "Revisión de incidencias antes de continuar el proceso.",
           "imageClass": "is-kairos-highlight-shot"
         },
@@ -417,7 +414,7 @@ const DEFAULT_TEXTS = {
           "subtitle": "Cuando el albarán ha sido correctamente procesado y validado, Kairós puede preparar y trasladar su información.",
           "description": "La información puede enviarse al módulo de Compras, ERP o aplicación de gestión correspondiente. El objetivo es que los datos no tengan que introducirse nuevamente de forma manual y que el albarán continúe dentro de la operativa habitual de la empresa, respetando las reglas y flujos definidos en cada integración.",
           "alt": "Pantalla de Kairós IA con albarán preparado para registro en Compras o ERP.",
-          "image": "assets/casos-de-uso/gestion-albaranes/registro-compras-erp.png",
+          "image": "assets/casos-de-uso/gestion-albaranes/registro-compras-erp.webp",
           "caption": "Información preparada para registro en Compras o ERP.",
           "imageClass": "is-kairos-highlight-shot"
         }
@@ -494,13 +491,13 @@ const DEFAULT_TEXTS = {
           "description": "Kairós reúne la documentación contractual de la organización y permite gestionarla desde un punto centralizado, evitando la dispersión entre carpetas, correos y diferentes ubicaciones.",
           "caption": "Contratos y anexos centralizados para trabajar desde una única vista.",
           "alt": "Pantalla de Kairós Contratos con documentación contractual centralizada y organizada.",
-          "image": "assets/casos-de-uso/gestion-contratos/centralizacion-contractual.png"
+          "image": "assets/casos-de-uso/gestion-contratos/centralizacion-contractual.webp"
         },
         {
           "title": "Lectura y extracción inteligente",
           "subtitle": "Del contrato original a información lista para trabajar.",
           "description": "Kairós interpreta el documento y extrae automáticamente información relevante como proveedor o contraparte, tipo y número de contrato, fechas, importes, vencimientos, renovaciones y otros datos definidos por la organización.",
-          "image": "assets/casos-de-uso/gestion-contratos/lectura-extraccion-inteligente.png",
+          "image": "assets/casos-de-uso/gestion-contratos/lectura-extraccion-inteligente.webp",
           "caption": "Datos clave extraídos del contrato original para revisar y consultar.",
           "alt": "Pantalla de lectura y extracción inteligente de datos contractuales en Kairós IA."
         },
@@ -508,7 +505,7 @@ const DEFAULT_TEXTS = {
           "title": "Clasificación automática",
           "subtitle": "Cada contrato, asociado a su contexto empresarial.",
           "description": "La información puede organizarse por sociedad, establecimiento, departamento, unidad de negocio, proveedor y centro de coste, facilitando una visión contractual ordenada y transversal.",
-          "image": "assets/casos-de-uso/gestion-contratos/clasificacion-automatica-tipo-contrato.png",
+          "image": "assets/casos-de-uso/gestion-contratos/clasificacion-automatica-tipo-contrato.webp",
           "caption": "Clasificación del contrato según criterios definidos por la organización.",
           "alt": "Pantalla de Kairós IA con selección de tipo de contrato para clasificación automática.",
           "imageClass": "is-contracts-classification-view"
@@ -517,7 +514,7 @@ const DEFAULT_TEXTS = {
           "title": "Control de vencimientos y renovaciones",
           "subtitle": "Anticípate a las fechas importantes.",
           "description": "Kairós estructura fechas de inicio, vencimiento, renovación y preaviso para facilitar el seguimiento del ciclo contractual y reducir el riesgo de que una fecha relevante pase inadvertida.",
-          "image": "assets/casos-de-uso/gestion-contratos/control-vencimientos-renovaciones.png",
+          "image": "assets/casos-de-uso/gestion-contratos/control-vencimientos-renovaciones.webp",
           "caption": "Seguimiento de fechas, renovaciones y preavisos contractuales.",
           "alt": "Pantalla de control de vencimientos y renovaciones de contratos en Kairós IA."
         },
@@ -525,7 +522,7 @@ const DEFAULT_TEXTS = {
           "title": "Alertas y seguimiento",
           "subtitle": "La información llega a quien tiene que actuar.",
           "description": "Kairós puede generar avisos asociados a vencimientos, renovaciones y otras condiciones contractuales, facilitando que los usuarios responsables intervengan cuando corresponde.",
-          "image": "assets/casos-de-uso/gestion-contratos/alertas-seguimiento.png",
+          "image": "assets/casos-de-uso/gestion-contratos/alertas-seguimiento.webp",
           "caption": "Avisos asociados a vencimientos, renovaciones y condiciones contractuales.",
           "alt": "Pantalla de alertas y seguimiento de contratos en Kairós IA."
         },
@@ -533,7 +530,7 @@ const DEFAULT_TEXTS = {
           "title": "Contrato y datos en una misma vista",
           "subtitle": "Consulta la información estructurada sin perder el documento original.",
           "description": "La ficha digitalizada permite visualizar conjuntamente los datos extraídos y el contrato original, facilitando la revisión, validación y consulta de la información.",
-          "image": "assets/casos-de-uso/gestion-contratos/contratos-digitalizados-misma-vista.png",
+          "image": "assets/casos-de-uso/gestion-contratos/contratos-digitalizados-misma-vista.webp",
           "caption": "Contratos digitalizados listos para consultar desde una vista organizada.",
           "alt": "Pantalla de Kairós IA con contratos digitalizados organizados en una vista de consulta.",
           "imageClass": "is-contracts-list-view"
@@ -542,7 +539,7 @@ const DEFAULT_TEXTS = {
           "title": "Búsqueda, filtros y estados",
           "subtitle": "Encuentra y controla tus contratos con mayor rapidez.",
           "description": "Kairós permite consultar y clasificar la documentación contractual y trabajar con diferentes vistas y estados, facilitando el seguimiento de contratos completados, pendientes de revisión u otras situaciones definidas dentro del proceso.",
-          "image": "assets/casos-de-uso/gestion-contratos/busqueda-filtros-estados.png",
+          "image": "assets/casos-de-uso/gestion-contratos/busqueda-filtros-estados.webp",
           "caption": "Consulta de contratos mediante filtros, estados y vistas de control.",
           "alt": "Pantalla de búsqueda, filtros y estados de contratos en Kairós IA."
         },
@@ -550,7 +547,7 @@ const DEFAULT_TEXTS = {
           "title": "Datos estructurados y exportables",
           "subtitle": "La información contractual deja de estar encerrada en un PDF.",
           "description": "Los datos extraídos quedan estructurados para poder consultarlos, analizarlos y exportarlos, convirtiendo los contratos en una fuente de información utilizable por la organización.",
-          "image": "assets/casos-de-uso/gestion-contratos/datos-estructurados-exportables-menu-hq.png",
+          "image": "assets/casos-de-uso/gestion-contratos/datos-estructurados-exportables-menu-hq.webp",
           "caption": "Datos preparados para consultar, analizar, importar y exportar.",
           "alt": "Pantalla de Kairós IA con contratos digitalizados y opciones de importar y exportar registros.",
           "imageClass": "is-contracts-hq-shot"
@@ -559,7 +556,7 @@ const DEFAULT_TEXTS = {
           "title": "Adaptado a tu gestión contractual",
           "subtitle": "Kairós interpreta y organiza la información que realmente necesita cada empresa.",
           "description": "Permite definir qué información debe interpretar, automatizar asignaciones organizativas y procesar simultáneamente contratos, anexos y otra documentación contractual.",
-          "image": "assets/casos-de-uso/gestion-contratos/adaptado-gestion-contractual.png",
+          "image": "assets/casos-de-uso/gestion-contratos/adaptado-gestion-contractual.webp",
           "caption": "Campos, criterios y procesos adaptados a la forma de trabajar de cada empresa.",
           "alt": "Pantalla de configuración o adaptación de Kairós IA a la gestión contractual de una empresa."
         },
@@ -567,7 +564,7 @@ const DEFAULT_TEXTS = {
           "title": "Convierte tus contratos en información útil para gestionar",
           "subtitle": "Menos trabajo manual, más organización y trazabilidad.",
           "description": "Kairós Contratos ayuda a reducir trabajo manual, mejorar la organización y trazabilidad de la documentación y disponer de datos estructurados para controlar mejor vencimientos, renovaciones y condiciones contractuales.",
-          "image": "assets/casos-de-uso/gestion-contratos/contratos-informacion-util-gestionar-hq.png",
+          "image": "assets/casos-de-uso/gestion-contratos/contratos-informacion-util-gestionar-hq.webp",
           "caption": "Filtros, agrupaciones y vistas para convertir contratos en información accionable.",
           "alt": "Pantalla de Kairós IA con listado de contratos, filtros, agrupaciones y estados de gestión contractual.",
           "imageClass": "is-contracts-hq-shot"
@@ -598,7 +595,7 @@ const DEFAULT_TEXTS = {
           "title": "PGD · Plataforma de Gobernanza de Datos",
           "subtitle": "Una capa integrada para centralizar, estructurar y gobernar la información.",
           "description": "Kairós cuenta con una PGD, su Plataforma de Gobernanza de Datos, integrada dentro de esta capacidad. PGD centraliza, estructura y gobierna la información, permitiendo además su control, monitorización, depuración y explotación. No es solo un almacén de datos: proporciona una visión más completa sobre el dato y facilita que la información pueda utilizarse de forma coherente y transversal.",
-          "image": "assets/casos-de-uso/informacion-decision/pgd-plataforma-gobernanza-datos.png",
+          "image": "assets/casos-de-uso/informacion-decision/pgd-plataforma-gobernanza-datos.webp",
           "caption": "Gobernanza, estructura y control de la información empresarial.",
           "alt": "Pantalla de Kairós IA con plataforma de gobernanza de datos e información estructurada.",
           "imageClass": "is-kairos-highlight-shot"
@@ -606,7 +603,7 @@ const DEFAULT_TEXTS = {
         {
           "title": "Paneles e indicadores",
           "description": "Kairós presenta la información mediante paneles, indicadores y cuadros de mando adaptados a las necesidades de cada organización y área.",
-          "image": "assets/casos-de-uso/informacion-decision/paneles-e-indicadores.png",
+          "image": "assets/casos-de-uso/informacion-decision/paneles-e-indicadores.webp",
           "caption": "Indicadores y paneles para supervisar la operativa.",
           "alt": "Pantalla de Kairós IA con paneles e indicadores de seguimiento empresarial.",
           "imageClass": "is-kairos-highlight-shot"
@@ -614,7 +611,7 @@ const DEFAULT_TEXTS = {
         {
           "title": "Consultas en lenguaje natural",
           "description": "Los usuarios pueden preguntar directamente a Kairós sobre la información disponible mediante lenguaje natural, obteniendo respuestas contextualizadas sin depender únicamente de filtros o informes predefinidos.",
-          "image": "assets/casos-de-uso/informacion-decision/consultas-lenguaje-natural.png",
+          "image": "assets/casos-de-uso/informacion-decision/consultas-lenguaje-natural.webp",
           "caption": "Consulta de información mediante preguntas en lenguaje natural.",
           "alt": "Pantalla de Kairós IA con consultas en lenguaje natural sobre información empresarial.",
           "imageClass": "is-kairos-highlight-shot"
@@ -622,7 +619,7 @@ const DEFAULT_TEXTS = {
         {
           "title": "Informes y reportes",
           "description": "Kairós puede generar informes, análisis y comparativas, así como completar plantillas de reporting ya utilizadas por el cliente con la información disponible.",
-          "image": "assets/casos-de-uso/informacion-decision/informes-y-reportes.png",
+          "image": "assets/casos-de-uso/informacion-decision/informes-y-reportes.webp",
           "caption": "Informes y reportes generados a partir de la información disponible.",
           "alt": "Pantalla de Kairós IA con informes y reportes de información empresarial.",
           "imageClass": "is-kairos-highlight-shot"
@@ -630,7 +627,7 @@ const DEFAULT_TEXTS = {
         {
           "title": "Alertas y seguimiento",
           "description": "Kairós puede detectar incidencias, excepciones, desviaciones o vencimientos y avisar automáticamente a los usuarios responsables para facilitar su seguimiento y actuación.",
-          "image": "assets/casos-de-uso/informacion-decision/alertas-y-seguimiento.png",
+          "image": "assets/casos-de-uso/informacion-decision/alertas-y-seguimiento.webp",
           "caption": "Alertas y seguimiento para actuar sobre incidencias o desviaciones.",
           "alt": "Pantalla de Kairós IA con alertas y seguimiento de información empresarial.",
           "imageClass": "is-kairos-highlight-shot"
@@ -638,7 +635,7 @@ const DEFAULT_TEXTS = {
         {
           "title": "Información transversal",
           "description": "La información puede adaptarse a las necesidades de Administración, Compras, Operaciones, Finanzas, Comercial y Dirección, manteniendo una visión común y coordinada de la organización.",
-          "image": "assets/casos-de-uso/informacion-decision/informacion-transversal.png",
+          "image": "assets/casos-de-uso/informacion-decision/informacion-transversal.webp",
           "caption": "Una visión compartida de la información entre áreas.",
           "alt": "Pantalla de Kairós IA con información transversal para diferentes áreas de la organización.",
           "imageClass": "is-kairos-highlight-shot"
@@ -675,37 +672,37 @@ const DEFAULT_TEXTS = {
         "icon": "verified_user",
         "title": "Control humano",
         "text": "Revisión y aprobación cuando el proceso lo requiere.",
-        "image": "assets/ethics/ethic-1.png"
+        "image": "assets/ethics/ethic-1.webp"
       },
       {
         "icon": "history",
         "title": "Trazabilidad",
         "text": "Seguimiento de documentos, datos, estados y acciones.",
-        "image": "assets/ethics/ethic-2.png"
+        "image": "assets/ethics/ethic-2.webp"
       },
       {
         "icon": "groups",
         "title": "Personas primero",
         "text": "Tecnología diseñada para aumentar la capacidad de trabajo y decisión de los equipos.",
-        "image": "assets/ethics/ethic-3.png"
+        "image": "assets/ethics/ethic-3.webp"
       },
       {
         "icon": "rule",
         "title": "Reglas explícitas",
         "text": "Automatización basada en criterios definidos por la organización.",
-        "image": "assets/ethics/ethic-4.png"
+        "image": "assets/ethics/ethic-4.webp"
       },
       {
         "icon": "hub",
         "title": "Flexibilidad tecnológica",
         "text": "Kairós se integra con el ecosistema existente y permite trabajar con diferentes tecnologías y motores de IA.",
-        "image": "assets/ethics/ethic-5.png"
+        "image": "assets/ethics/ethic-5.webp"
       },
       {
         "icon": "visibility",
         "title": "IA comprensible",
         "text": "El usuario mantiene visibilidad sobre la información y el funcionamiento del proceso.",
-        "image": "assets/ethics/ethic-6.png"
+        "image": "assets/ethics/ethic-6.webp"
       }
     ],
     "middleTitle": "Comprende. Actúa. Informa.",
@@ -715,7 +712,7 @@ const DEFAULT_TEXTS = {
     "governanceText": "Tecnología con propósito. Inteligencia con responsabilidad.",
     "finalText": "Diseñamos Kairós para que las organizaciones puedan avanzar hacia el nuevo paradigma de la inteligencia artificial de forma progresiva, flexible y alineada con sus propias necesidades.",
     "finalButton": "Solicitar una demo",
-    "heroImage": "assets/ethics/ethic-7-explanation.png",
+    "heroImage": "assets/ethics/ethic-7-explanation.webp",
     "heroImageZoom": "1",
     "heroImageOffsetX": "0px",
     "heroImageOffsetY": "0px",
@@ -730,7 +727,6 @@ const DEFAULT_TEXTS = {
       "cardText": "Kairós recibe documentos por email, carga manual o desde otras aplicaciones, identifica su tipología, extrae la información relevante y la transforma en datos estructurados listos para revisar, consultar o integrar.",
       "subtitle": "Convierte documentos de distintos formatos en datos útiles, trazables y listos para trabajar con ellos dentro de la empresa.",
       "icon": "document_scanner",
-      "image": "assets/capacidades/capacidad-digitalizacion-inteligente-web.png",
       "role": "Recepción y comprensión documental",
       "features": [
         {
@@ -769,7 +765,6 @@ const DEFAULT_TEXTS = {
       "cardText": "Kairós automatiza la recepción, validación, revisión y tratamiento de información administrativa, aplicando reglas, controlando estados, trazabilidad, usuarios, permisos, excepciones y circuitos de aprobación.",
       "subtitle": "Kairós trabaja junto al equipo de administración, asume tareas repetitivas y facilita que las personas dediquen su tiempo al análisis, la supervisión y actividades de mayor valor.",
       "icon": "admin_panel_settings",
-      "image": "assets/capacidades/capacidad-administracion-web.png",
       "role": "Área administrativa",
       "features": [
         {
@@ -813,7 +808,6 @@ const DEFAULT_TEXTS = {
       "cardText": "Kairós procesa albaranes, facturas y pedidos, identifica proveedores, artículos, cantidades y precios, compara información y ayuda a detectar discrepancias y automatizar procesos relacionados con compras.",
       "subtitle": "Kairós ayuda al área de compras a digitalizar y centralizar documentación, validar información frente a pedidos, facturas y condiciones pactadas, y notificar discrepancias.",
       "icon": "shopping_cart_checkout",
-      "image": "assets/capacidades/capacidad-compras-web.png",
       "role": "Área de compras",
       "features": [
         {
@@ -852,7 +846,6 @@ const DEFAULT_TEXTS = {
       "cardText": "Kairós Contratos centraliza la documentación contractual, interpreta su contenido y transforma los datos relevantes de cada contrato en información estructurada para facilitar su consulta, seguimiento y control.",
       "subtitle": "Kairós centraliza y estructura la documentación contractual, controla vencimientos, renovaciones y condiciones clave, y notifica avisos e incidencias.",
       "icon": "contract_edit",
-      "image": "assets/capacidades/capacidad-gestion-contractual-web.png",
       "role": "Gestión contractual",
       "features": [
         {
@@ -891,7 +884,6 @@ const DEFAULT_TEXTS = {
       "cardText": "Kairós recoge, transforma y envía información entre diferentes aplicaciones, conectando datos, procesos y sistemas para reducir tareas manuales y facilitar flujos de negocio más coordinados.",
       "subtitle": "La tecnología existente se mantiene. Kairós añade la capa inteligente que permite conectarla y hacer que la información fluya entre los procesos.",
       "icon": "extension",
-      "image": "assets/capacidades/capacidad-integraciones-web.png",
       "role": "Capa inteligente de integración",
       "features": [
         {
@@ -930,7 +922,6 @@ const DEFAULT_TEXTS = {
       "cardText": "Kairós combina la información generada a partir de documentos y procesos con los datos de aplicaciones conectadas, creando una capa transversal accesible para toda la organización.",
       "subtitle": "Documentos, procesos y aplicaciones conectadas para consultar, analizar, supervisar y decidir desde una información gobernada.",
       "icon": "monitoring",
-      "image": "assets/capacidades/capacidad-informacion-decision-web.png",
       "role": "Análisis, control y seguimiento",
       "features": [
         {
@@ -1041,6 +1032,13 @@ const DEFAULT_UI = {
   kaitoLinks: {
     decisionCase: "Ver caso de uso: Información y decisión",
     ethicPage: "Conoce nuestros principios de Ethics by Design"
+  },
+  notFound: {
+    metaTitle: "Página no encontrada | Kairós IA",
+    title: "Página no encontrada",
+    lead: "La dirección que buscas no existe o ha cambiado de ubicación.",
+    homeButton: "Volver al inicio",
+    blogButton: "Ir al blog"
   }
 };
 
@@ -1084,16 +1082,16 @@ function clone(value) {
 }
 
 function rootPath() {
-  return document.body.dataset.root || ".";
+  return document.body.dataset.root !== undefined ? document.body.dataset.root : ".";
 }
 
 function assetUrl(path) {
   const assetPath = String(path || "");
   const assetVersion = assetPath === "assets/videos/video-home-kairos.mp4"
-    ? "20261118-video-corporativo-es"
+    ? "20261202-phase2"
     : assetPath === "assets/kaito/video-kaito-agente-ia-16x9.mp4"
-      ? "20261118-kaito-video"
-      : "20261202-phase1";
+      ? "20261202-phase2"
+      : "20261202-phase2";
   return `${rootPath()}/${escapeHtml(assetPath)}?v=${assetVersion}`;
 }
 
@@ -1317,7 +1315,7 @@ function renderHome() {
           <div class="tech-card assistant-panel">
             <span class="corner-b"></span><span class="corner-c"></span>
             <div class="assistant-screen video-screen">
-              <video class="hero-video" data-intro-video controls playsinline preload="metadata" controlslist="nodownload" poster="${assetUrl("assets/hero-principal.png")}" aria-label="${escapeHtml(uiText().aria.heroVideo)}">
+              <video class="hero-video" data-intro-video controls playsinline preload="metadata" controlslist="nodownload" poster="${assetUrl("assets/hero-principal.webp")}" aria-label="${escapeHtml(uiText().aria.heroVideo)}">
                 <source src="${assetUrl("assets/videos/video-home-kairos.mp4")}" type="video/mp4">
               </video>
             </div>
@@ -1415,7 +1413,7 @@ function renderKaitoPage() {
           </div>
         </div>
         <figure class="kaito-hero-visual">
-          <video class="kaito-hero-video" data-intro-video controls playsinline preload="metadata" controlslist="nodownload" poster="${assetUrl("assets/kaito/kaito-dashboard-grupo-nevaro.png")}" aria-label="${escapeHtml(k.heroVideoAlt)}">
+          <video class="kaito-hero-video" data-intro-video controls playsinline preload="metadata" controlslist="nodownload" poster="${assetUrl("assets/kaito/kaito-dashboard-grupo-nevaro.webp")}" aria-label="${escapeHtml(k.heroVideoAlt)}">
             <source src="${assetUrl("assets/kaito/video-kaito-agente-ia-16x9.mp4")}" type="video/mp4">
           </video>
           ${k.heroVideoCta ? `<figcaption class="hero-video-cta kaito-video-cta">${escapeHtml(k.heroVideoCta)}</figcaption>` : ""}
@@ -1689,6 +1687,7 @@ function renderContact() {
             <span class="form-dots" aria-hidden="true">•••</span>
           </div>
           <form class="demo-form" data-demo-form>
+            <div class="hp-field" aria-hidden="true"><label>Website<input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
             <div class="form-grid">
               <label>
                 <span>${escapeHtml(formLabels.name)} <strong>*</strong></span>
@@ -1714,10 +1713,10 @@ function renderContact() {
               <textarea name="mensaje" rows="5" placeholder="${escapeHtml(formLabels.messagePlaceholder)}"></textarea>
             </label>
             <div class="form-footer">
-              <label class="privacy-check">
-                <input type="checkbox" name="privacidad" required>
-                <span>${escapeHtml(formLabels.privacy)} <a href="${rootPath()}/privacidad.html">${escapeHtml(formLabels.privacyLinkText)}</a>.</span>
-              </label>
+              <div class="privacy-check">
+                <input id="privacy-consent" type="checkbox" name="privacidad" required>
+                <span><label for="privacy-consent">${escapeHtml(formLabels.privacy)}</label> <a href="${rootPath()}/privacidad.html">${escapeHtml(formLabels.privacyLinkText)}</a>.</span>
+              </div>
               <button class="btn submit-btn" type="submit">${escapeHtml(formLabels.submit)} ${icon("arrow_forward")}</button>
             </div>
             <p class="form-status" data-form-status role="status" aria-live="polite"></p>
@@ -1763,7 +1762,7 @@ function renderEthic() {
         </div>
         <aside class="tech-card ethic-visual-card" aria-label="${escapeHtml(uiText().aria.ethicDiagram)}" style="${heroImageStyle}">
           <span class="corner-b"></span><span class="corner-c"></span>
-          <img src="${assetUrl(e.heroImage || "assets/ethics/ethic-7-explanation.png")}" alt="${escapeHtml(uiText().aria.ethicImageAlt)}" loading="lazy" class="ethic-hero-image">
+          <img src="${assetUrl(e.heroImage || "assets/ethics/ethic-7-explanation.webp")}" alt="${escapeHtml(uiText().aria.ethicImageAlt)}" loading="lazy" class="ethic-hero-image">
         </aside>
       </div>
     </section>
@@ -1856,6 +1855,27 @@ function renderAbout() {
   `;
 }
 
+function renderNotFound() {
+  const mount = document.querySelector('[data-page="not-found"]');
+  if (!mount) return;
+  const nf = uiText().notFound;
+  const root = rootPath();
+  document.title = nf.metaTitle;
+  mount.innerHTML = `
+    <section class="legal-hero">
+      <div class="container section-head">
+        <span class="eyebrow">404</span>
+        <h1>${escapeHtml(nf.title)}</h1>
+        <p class="lead">${escapeHtml(nf.lead)}</p>
+        <div class="button-row">
+          <a class="btn" href="${root}/index.html">${icon("arrow_back")}${escapeHtml(nf.homeButton)}</a>
+          <a class="btn secondary" href="${root}/blog/index.html">${escapeHtml(nf.blogButton)}</a>
+        </div>
+      </div>
+    </section>
+  `;
+}
+
 function renderAll() {
   renderStaticText();
   renderLegalPage();
@@ -1865,6 +1885,7 @@ function renderAll() {
   renderContact();
   renderEthic();
   renderAbout();
+  renderNotFound();
   initLanguageSwitcher();
   initWhatDoesMenu();
   initKaitoNavigation();
@@ -2074,6 +2095,7 @@ function initDemoForm() {
           company: data.get("empresa"),
           category: data.get("categoria"),
           message: data.get("mensaje"),
+          website: data.get("website") || "",
           lang: currentLanguage
         })
       });
@@ -2398,7 +2420,7 @@ async function loadTextsFromTxt() {
   try {
     const textFile = currentTextFile();
     const isLocalDev = isLocalDevEnvironment();
-    const query = isLocalDev ? `ts=${Date.now()}` : "v=20261202-phase1";
+    const query = isLocalDev ? `ts=${Date.now()}` : "v=20261202-phase2";
     const fetchOptions = isLocalDev ? { cache: "no-store" } : {};
     const response = await fetch(`${rootPath()}/${textFile}?${query}`, fetchOptions);
     if (!response.ok) throw new Error(`No se pudo leer ${textFile} (${response.status})`);

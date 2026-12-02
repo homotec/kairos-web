@@ -288,11 +288,32 @@ button {
   border-radius: 2px;
 }
 
+.privacy-check {
+  display: grid;
+}
+
+.privacy-check label {
+  display: inline;
+  cursor: pointer;
+  font: inherit;
+  color: inherit;
+  letter-spacing: inherit;
+  text-transform: inherit;
+}
+
 .privacy-check a {
   color: var(--accent-strong);
   font-weight: 700;
   text-decoration: underline;
   text-underline-offset: 2px;
+}
+
+.hp-field {
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
 }
 
 @media (max-width: 1120px) {
