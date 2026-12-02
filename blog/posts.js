@@ -1,5 +1,189 @@
 window.KAIROS_BLOG_POSTS = [
   {
+    slug: "gobernabilidad-dato-acceso-informacion-ia",
+    publishedAt: "2026-11-30",
+    published: true,
+    category: "kairos-ia",
+    tags: ["kairos-ia", "ia-aplicada", "datos", "procesos"],
+    featured: false,
+    content: {
+      es: {
+        title: "La importancia de la gobernabilidad del dato, del acceso a la información y de la IA",
+        excerpt: "Una estrategia común para integrar las fuentes de información, definir quién puede consultar cada dato y supervisar cómo se utiliza la inteligencia artificial en el negocio.",
+        readingTime: "8 min de lectura",
+        sections: [
+          {
+            paragraphs: [
+              {
+                parts: [
+                  { text: "Cuando una empresa incorpora inteligencia artificial, una de las primeras decisiones del equipo de IT es qué modelo utilizar y cómo integrarlo en la organización. Muchas empresas empiezan contratando suscripciones a plataformas como Claude, ChatGPT o Gemini y formando a sus equipos de negocio en el uso de las funcionalidades incluidas en la plataforma, como la creación de prompts. A partir de ahí, la dirección necesita responder a dos preguntas: " },
+                  { text: "¿qué información interna puede consultar cada persona y cómo se adapta la IA a su trabajo? ¿Se están utilizando las herramientas para los fines previstos y qué resultados aporta la inversión?", strong: true }
+                ]
+              }
+            ]
+          },
+          {
+            heading: "Principales limitaciones de los modelos generales de IA",
+            paragraphs: [
+              "Una de las principales limitaciones de un modelo basado en licencias individuales o empresariales de IA —como ChatGPT o Claude— aparece cuando cada empleado tiene que preparar por su cuenta el entorno que necesita para trabajar. Resolver una consulta de negocio implica elegir las fuentes, dar instrucciones a la herramienta y definir los criterios del análisis. Esa preparación exige tiempo y conocimientos que pueden quedar fuera de las funciones del puesto o de las capacidades digitales de la persona en cuestión.",
+              "El despliegue y la habilitación de la inteligencia artificial mediante modelos de suscripción —ya sean individuales o empresariales— para trabajadores o empleados de negocio pueden dar lugar a la creación de silos no estandarizados de acceso a la información corporativa. En lugar de aportar valor, esta fragmentación puede generar pérdidas de eficiencia y productividad.",
+              "Aunque una adopción adecuada y respaldada por formación puede ofrecer buenos resultados, existen riesgos clave cuando la herramienta no está integrada estratégicamente dentro de la organización:"
+            ],
+            bullets: [
+              { parts: [{ text: "Falta de conexión con fuentes oficiales: ", strong: true }, { text: "la desconexión con los sistemas de información empresariales limita la precisión y utilidad de la IA." }] },
+              { parts: [{ text: "Ausencia de segmentación de datos: ", strong: true }, { text: "sin un acceso parcelado según el rol del usuario, se expone información innecesaria o irrelevante." }] },
+              { parts: [{ text: "Sobrecarga de información: ", strong: true }, { text: "la sobreconsulta y la abundancia de datos no estructurados procedentes de diversas fuentes pueden entorpecer la toma de decisiones conjunta con otros equipos." }] }
+            ]
+          },
+          {
+            paragraphs: [
+              "En definitiva, facilitar el acceso a la IA es solo el primer paso. Para que contribuya a los objetivos del negocio, la empresa necesita una estrategia común que integre sus fuentes de información, defina quién puede consultar qué datos y establezca cómo se utiliza y supervisa la IA dentro del negocio. Es en este punto cuando Kairós cobra un enorme sentido."
+            ]
+          },
+          {
+            heading: "Gobernanza del dato. ¿Con qué información trabaja la IA?",
+            paragraphs: [
+              {
+                parts: [
+                  { text: "En un hotel o cadena, el ERP y el PMS registran buena parte de la actividad diaria, desde las compras y la facturación hasta las reservas y las estancias. Para interpretar esos datos, a menudo hay que contrastarlos con la información que recogen los contratos, las ofertas, los presupuestos o los procedimientos internos. Muchas empresas empiezan a utilizar la IA cuando esa información todavía está dispersa entre aplicaciones, archivos y carpetas departamentales. " },
+                  { text: "Centralizar y estructurar esas fuentes permite que los equipos trabajen con criterios comunes, obtengan resultados que reflejen la actividad real del negocio y consulten la información que les corresponde según su función.", strong: true }
+                ]
+              },
+              {
+                parts: [
+                  { text: "Kairós reúne en una misma plataforma los datos de las aplicaciones y la documentación interna del hotel o de la cadena. ", strong: true },
+                  { text: "Su Conector Inteligente integra datos del ERP, del PMS y de otras aplicaciones, mientras que su repositorio documental permite incorporar archivos directamente o sincronizar carpetas de los servidores de la organización en modo de solo lectura. Cuando un departamento actualiza un procedimiento en una carpeta sincronizada, la nueva versión queda disponible para los usuarios autorizados." }
+                ]
+              },
+              {
+                parts: [
+                  { text: "Sobre esa base trabaja Kaito, el agente empresarial de Kairós IA. ", strong: true },
+                  { text: "Por ejemplo, el responsable de Compras puede preguntarle si el precio que ha facturado un proveedor coincide con la tarifa vigente en la fecha de la compra. Para responder, Kaito contrasta los datos de la factura con las condiciones del contrato y sus anexos. El usuario puede así revisar la operación sin tener que exportar los datos del ERP, localizar la documentación ni volver a explicar el contexto en cada conversación." }
+                ]
+              }
+            ]
+          },
+          {
+            heading: "Gobernanza del acceso. ¿Qué puede consultar cada persona?",
+            paragraphs: [
+              "Una vez reunidos los datos y la documentación, surge una cuestión: ¿cómo se asegura la empresa de que cada persona consulte solo la información que le corresponde por su función? En una cadena hotelera, el director de un establecimiento y la dirección comercial pueden plantear la misma pregunta sobre ocupación y disponibilidad, aunque cada uno necesite una respuesta con un alcance distinto.",
+              "Kairós permite definir permisos por sociedad, establecimiento, departamento, usuario y fuente de información. Con esos permisos, Kaito responde a cada persona dentro de su ámbito autorizado. Así, cada director puede consultar la ocupación de su hotel y la dirección corporativa puede obtener una visión consolidada de la cadena. Si el usuario pide después un desglose por canal o por tipo de habitación, se mantienen los mismos límites de acceso.",
+              "Estos permisos se aplican también cuando el equipo reutiliza o programa un análisis. Los accesos directos o chips guardan una consulta con sus instrucciones para repetirla en un clic con datos actualizados. Las tareas programadas o skills permiten realizar revisiones periódicas, preparar informes o generar avisos. De este modo, varios hoteles pueden utilizar el mismo criterio para calcular la ocupación y cada director recibe el informe correspondiente a su establecimiento."
+            ]
+          },
+          {
+            heading: "Gobernanza de la IA. ¿Qué modelos se utilizan y cuánto cuesta su uso?",
+            paragraphs: [
+              "Gobernar la IA también implica decidir qué motores pueden procesar la información de la empresa y cuándo está justificado consultar fuentes externas. La arquitectura multimotor de Kairós permite elegir entre los motores compatibles según la tarea, la calidad de respuesta necesaria y el coste. La búsqueda en Internet requiere activación, de modo que IT puede habilitarla para determinados usuarios o usos y mantener otras consultas dentro de las fuentes corporativas.",
+              "El registro de actividad y el seguimiento del consumo responden a preguntas diferentes. Los registros disponibles ayudan a revisar cómo se ha utilizado el servicio. El consumo de tokens o créditos permite estimar el coste de cada proceso y, cuando el motor y la configuración lo permiten, atribuirlo por usuario. Para la dirección, ese coste adquiere significado al compararlo con resultados concretos, como el tiempo que lleva preparar un informe semanal, las discrepancias que Compras detecta antes de aprobar el pago o el plazo en que el equipo consigue resolverlas."
+            ]
+          },
+          {
+            heading: "¿Qué aporta una plataforma como Kairós a un departamento como el de IT y a la dirección corporativa?",
+            paragraphs: [
+              "Es cierto que un equipo de IT con capacidad de desarrollo puede crear conectores MCP para consultar datos corporativos desde ChatGPT o Claude y automatizar flujos de trabajo con herramientas como n8n o Power Automate. Cuando se trata de un proceso estable, con una fuente bien definida y los permisos ya resueltos, el desarrollo propio puede ser una buena opción.",
+              "La complejidad aumenta cuando el negocio necesita cruzar datos de varias aplicaciones con información de contratos, tarifas o presupuestos. Cada integración exige tiempo de desarrollo y mantenimiento. Además, IT debe acordar con los responsables de negocio qué información necesita cada perfil, validar los resultados y comprobar que cada usuario accede únicamente a los datos que le corresponden. Esa dedicación compite con otros proyectos y con tareas prioritarias de ciberseguridad, como corregir vulnerabilidades y responder a incidentes en la infraestructura y las redes.",
+              {
+                parts: [
+                  { text: "Con Kairós y Kaito, el equipo de IT gobierna desde una plataforma común tanto el acceso a la información como el uso de la IA. ", strong: true },
+                  { text: "IT decide qué fuentes incorpora, quién puede consultar cada dato y qué modelos pueden procesarlo. Al reutilizar los conectores disponibles y gestionar la información y los permisos de forma centralizada, reduce el esfuerzo de desarrollo y mantenimiento." }
+                ]
+              },
+              "Para la dirección corporativa, el valor está en poder extender la IA de forma gradual a otras áreas de negocio y niveles de la organización con criterios de gobernanza compartidos. Cada nuevo equipo puede aprovechar las integraciones existentes y trabajar con los datos que le corresponden según su función. Así, la empresa puede contener la inversión y limitar los ajustes de cada implantación a las necesidades del área que se incorpora."
+            ]
+          }
+        ]
+      },
+      en: {
+        title: "The importance of data, information access, and AI governance",
+        excerpt: "A shared strategy for integrating information sources, defining who can access each data set, and overseeing how artificial intelligence is used across the business.",
+        readingTime: "8 min read",
+        sections: [
+          {
+            paragraphs: [
+              {
+                parts: [
+                  { text: "When a company introduces artificial intelligence, one of the first decisions for its IT team is which model to use and how to integrate it into the organisation. Many companies start by subscribing to platforms such as Claude, ChatGPT, or Gemini and training their business teams to use the features included in those platforms, such as creating prompts. From there, management needs to answer two questions: " },
+                  { text: "what internal information can each person access, and how should AI adapt to their work? Are the tools being used for their intended purposes, and what return is the investment delivering?", strong: true }
+                ]
+              }
+            ]
+          },
+          {
+            heading: "Key limitations of general-purpose AI models",
+            paragraphs: [
+              "One of the main limitations of an AI model based on individual or enterprise licences —such as ChatGPT or Claude— appears when each employee has to prepare the environment they need on their own. Answering a business question involves selecting sources, instructing the tool, and defining the criteria for the analysis. This preparation requires time and expertise that may fall outside the person's role or digital capabilities.",
+              "Rolling out and enabling artificial intelligence through individual or enterprise subscription models for business users can create non-standardised silos of access to corporate information. Instead of creating value, this fragmentation can lead to losses in efficiency and productivity.",
+              "Although well-managed adoption supported by training can deliver good results, key risks remain when the tool is not strategically integrated into the organisation:"
+            ],
+            bullets: [
+              { parts: [{ text: "No connection to official sources: ", strong: true }, { text: "disconnection from enterprise information systems limits the accuracy and usefulness of AI." }] },
+              { parts: [{ text: "No data segmentation: ", strong: true }, { text: "without role-based access, users may be exposed to unnecessary or irrelevant information." }] },
+              { parts: [{ text: "Information overload: ", strong: true }, { text: "excessive querying and an abundance of unstructured data from multiple sources can hinder joint decision-making across teams." }] }
+            ]
+          },
+          {
+            paragraphs: [
+              "Ultimately, providing access to AI is only the first step. For it to contribute to business objectives, the company needs a shared strategy that integrates its information sources, defines who can access which data, and establishes how AI is used and overseen within the business. This is where Kairós becomes especially valuable."
+            ]
+          },
+          {
+            heading: "Data governance. What information does AI work with?",
+            paragraphs: [
+              {
+                parts: [
+                  { text: "In a hotel or hotel group, the ERP and PMS record much of the daily activity, from purchasing and invoicing to reservations and stays. Interpreting this data often means comparing it with information contained in contracts, offers, budgets, or internal procedures. Many companies begin using AI while this information is still scattered across applications, files, and departmental folders. " },
+                  { text: "Centralising and structuring these sources enables teams to work with shared criteria, obtain results that reflect real business activity, and access the information relevant to their role.", strong: true }
+                ]
+              },
+              {
+                parts: [
+                  { text: "Kairós brings application data and the hotel's or hotel group's internal documentation together on one platform. ", strong: true },
+                  { text: "Its Intelligent Connector integrates data from the ERP, PMS, and other applications, while its document repository supports direct file uploads or read-only synchronisation with folders on the organisation's servers. When a department updates a procedure in a synchronised folder, the new version becomes available to authorised users." }
+                ]
+              },
+              {
+                parts: [
+                  { text: "Kaito, the Kairós IA business agent, works on this foundation. ", strong: true },
+                  { text: "For example, the head of Purchasing can ask whether the price invoiced by a supplier matches the rate in force on the purchase date. To answer, Kaito compares invoice data with the terms in the contract and its appendices. The user can therefore review the transaction without exporting ERP data, locating the documentation, or explaining the context again in every conversation." }
+                ]
+              }
+            ]
+          },
+          {
+            heading: "Access governance. What can each person consult?",
+            paragraphs: [
+              "Once data and documents have been brought together, another question arises: how does the company ensure that each person only accesses the information relevant to their role? In a hotel group, a hotel manager and the commercial management team may ask the same question about occupancy and availability, even though each needs an answer with a different scope.",
+              "Kairós can define permissions by company, property, department, user, and information source. With these permissions in place, Kaito answers each person within their authorised scope. Each manager can consult occupancy for their own hotel, while corporate management can obtain a consolidated view of the group. If the user then asks for a breakdown by channel or room type, the same access boundaries remain in force.",
+              "These permissions also apply when the team reuses or schedules an analysis. Shortcuts or chips save a query and its instructions so it can be repeated in one click with up-to-date data. Scheduled tasks or skills can perform periodic reviews, prepare reports, or generate alerts. In this way, several hotels can use the same criteria to calculate occupancy, while each manager receives the report for their own property."
+            ]
+          },
+          {
+            heading: "AI governance. Which models are used, and what does their use cost?",
+            paragraphs: [
+              "Governing AI also means deciding which engines may process company information and when consulting external sources is justified. Kairós's multi-model architecture makes it possible to choose from compatible engines according to the task, the required response quality, and cost. Internet search requires activation, allowing IT to enable it for specific users or purposes while keeping other queries within corporate sources.",
+              "Activity logs and consumption monitoring answer different questions. Available logs help review how the service has been used. Token or credit consumption makes it possible to estimate the cost of each process and, where supported by the engine and configuration, attribute it by user. For management, this cost becomes meaningful when compared with concrete outcomes, such as the time required to prepare a weekly report, the discrepancies Purchasing identifies before approving payment, or the time the team takes to resolve them."
+            ]
+          },
+          {
+            heading: "What does a platform like Kairós offer IT and corporate management?",
+            paragraphs: [
+              "An IT team with development capabilities can, of course, create MCP connectors to consult corporate data from ChatGPT or Claude and automate workflows with tools such as n8n or Power Automate. When a process is stable, its source is well defined, and permissions have already been resolved, in-house development can be a good option.",
+              "Complexity increases when the business needs to combine data from several applications with information from contracts, rates, or budgets. Each integration requires development and maintenance time. IT must also agree with business owners on the information each profile needs, validate the results, and ensure that every user only accesses the data they are entitled to see. This work competes with other projects and with priority cybersecurity tasks such as remediating vulnerabilities and responding to infrastructure and network incidents.",
+              {
+                parts: [
+                  { text: "With Kairós and Kaito, the IT team governs both access to information and the use of AI from one shared platform. ", strong: true },
+                  { text: "IT decides which sources to include, who can access each data set, and which models may process it. By reusing available connectors and managing information and permissions centrally, the team reduces development and maintenance effort." }
+                ]
+              },
+              "For corporate management, the value lies in being able to extend AI gradually to other business areas and organisational levels under shared governance criteria. Each new team can take advantage of existing integrations and work with the data appropriate to its role. This allows the company to contain investment and limit the adjustments for each implementation to the needs of the area being onboarded."
+            ]
+          }
+        ]
+      }
+    }
+  },
+  {
     slug: "base-informacion-conectada-ia-procesos-reales",
     publishedAt: "2026-10-14",
     published: true,
