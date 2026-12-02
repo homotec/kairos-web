@@ -14,7 +14,7 @@ window.KAIROS_BLOG_POSTS = [
       "casos-de-uso"
     ],
     "featured": true,
-    "coverImage": "../assets/blog/gobernabilidad-dato-ia/hoteles-mediterraneos-acceso-conectado.webp",
+    "coverImage": "../assets/blog/automatizacion-procesos-ia-odoo-mallorca/cover.webp",
     "content": {
       "es": {
         "title": "Automatización de Procesos con IA en Odoo para Empresas de Palma de Mallorca: Guía Ejecutiva y Técnica",
