@@ -343,6 +343,7 @@ function main() {
     ${renderFooter(lang, texts)}
   </div>
   <script src="/js/site.js?v=${BUILD_VERSION}"></script>
+  <script defer src="/js/analytics.js?v=${BUILD_VERSION}"></script>
   ${includeBlogAssets ? `<script src="/blog/posts.js?v=${BUILD_VERSION}"></script>\n  <script src="/blog/blog.js?v=${BUILD_VERSION}"></script>` : ""}
 </body>
 </html>

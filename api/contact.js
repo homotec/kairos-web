@@ -134,6 +134,39 @@ module.exports = async (req, res) => {
     const data = await response.json();
 
     if (response.ok) {
+      const collectUrl = process.env.KAIROS_SEO_COLLECT_URL || 'https://kaito.kairosia.digital/kairos_seo/collect';
+      const collectToken = process.env.KAIROS_SEO_COLLECT_TOKEN || '';
+      const controller = new AbortController();
+      const timer = setTimeout(() => controller.abort(), 2500);
+      try {
+        await fetch(collectUrl, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'Origin': origin || 'https://www.kairosia.digital',
+            'User-Agent': req.headers?.['user-agent'] || 'KairosContactLead/1.0',
+            ...(req.headers?.['x-forwarded-for'] ? { 'X-Forwarded-For': String(req.headers['x-forwarded-for']) } : {})
+          },
+          body: JSON.stringify({
+            event_type: 'conversion',
+            path: String(body.source_path || '/contacto.html').slice(0, 300),
+            lang: isEn ? 'en' : 'es',
+            utm_source: String(body.utm_source || '').slice(0, 120),
+            utm_medium: String(body.utm_medium || '').slice(0, 120),
+            utm_campaign: String(body.utm_campaign || '').slice(0, 120),
+            lead_company: company.slice(0, 160),
+            lead_category: category.slice(0, 120),
+            country_code: String(req.headers?.['x-vercel-ip-country'] || '').slice(0, 8),
+            token: collectToken
+          }),
+          signal: controller.signal
+        });
+      } catch {
+        // Non-blocking conversion tracking
+      } finally {
+        clearTimeout(timer);
+      }
+
       return res.status(200).json({
         success: true,
         message: isEn ? 'Email sent successfully' : 'Email enviado correctamente'
