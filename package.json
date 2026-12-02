@@ -1,0 +1,7 @@
+{
+  "name": "kairos-web",
+  "private": true,
+  "scripts": {
+    "build": "node scripts/prerender.js"
+  }
+}

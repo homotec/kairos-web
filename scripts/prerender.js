@@ -1,0 +1,1332 @@
+#!/usr/bin/env node
+"use strict";
+
+const fs = require("fs");
+const path = require("path");
+const vm = require("vm");
+
+const ROOT = path.resolve(__dirname, "..");
+const DIST = path.join(ROOT, "dist");
+const SITE_ORIGIN = "https://www.kairosia.digital";
+const BUILD_VERSION = "20261202-phase3";
+const DEFAULT_OG_IMAGE = `${SITE_ORIGIN}/assets/og-kairos.jpg`;
+
+function readText(relPath) {
+  return fs.readFileSync(path.join(ROOT, relPath), "utf8").replace(/^\uFEFF/, "");
+}
+
+function loadSiteConstants() {
+  const src = readText("js/site.js");
+  const textsBlock = src.match(/const DEFAULT_TEXTS = \{[\s\S]*?\n\};/);
+  const uiBlock = src.match(/const DEFAULT_UI = \{[\s\S]*?\n\};/);
+  const aboutBlock = src.match(/const DEFAULT_ABOUT = \{[\s\S]*?\n\};/);
+  const iconsBlock = src.match(/const SVG_ICONS = \{[\s\S]*?\n\};/);
+  if (!textsBlock || !uiBlock || !aboutBlock || !iconsBlock) {
+    throw new Error("Could not extract site constants from js/site.js");
+  }
+  const code = `
+    ${textsBlock[0]}
+    ${uiBlock[0]}
+    ${aboutBlock[0]}
+    ${iconsBlock[0]}
+    ({ DEFAULT_TEXTS, DEFAULT_UI, DEFAULT_ABOUT, SVG_ICONS });
+  `;
+  return vm.runInNewContext(code, {});
+}
+
+function loadBlogData() {
+  const postsCtx = { window: {} };
+  vm.runInNewContext(readText("blog/posts.js"), postsCtx);
+  const allPosts = Array.isArray(postsCtx.window.KAIROS_BLOG_POSTS)
+    ? postsCtx.window.KAIROS_BLOG_POSTS.filter((p) => p.published === true)
+    : [];
+  const posts = [...allPosts].sort((a, b) => b.publishedAt.localeCompare(a.publishedAt));
+
+  const blogSrc = readText("blog/blog.js");
+  const tagOrderMatch = blogSrc.match(/const tagOrder = \[[\s\S]*?\];/);
+  const tagLabelsMatch = blogSrc.match(/const tagLabels = \{[\s\S]*?\n  \};/);
+  const uiMatch = blogSrc.match(/const ui = \{[\s\S]*?\n  \};/);
+  if (!tagOrderMatch || !tagLabelsMatch || !uiMatch) {
+    throw new Error("Could not extract blog constants from blog/blog.js");
+  }
+  const blogMeta = vm.runInNewContext(
+    `${tagOrderMatch[0]}\n${tagLabelsMatch[0]}\n${uiMatch[0]}\n({ tagOrder, tagLabels, ui });`,
+    {}
+  );
+  return { posts, ...blogMeta };
+}
+
+function loadLegalData() {
+  const ctx = { window: {} };
+  vm.runInNewContext(readText("js/legal-translations.js"), ctx);
+  const enLegal = ctx.window.KAIROS_LEGAL_TRANSLATIONS || {};
+
+  function extractSpanishMain(relPath) {
+    const html = readText(relPath);
+    const title = (html.match(/<title>([^<]+)<\/title>/) || [])[1] || "";
+    const description = (html.match(/<meta name="description" content="([^"]+)">/) || [])[1] || "";
+    const mainMatch = html.match(/<main[^>]*>([\s\S]*?)<\/main>/);
+    return { title, description, html: mainMatch ? mainMatch[1].trim() : "" };
+  }
+
+  return {
+    es: {
+      "terminos.html": extractSpanishMain("terminos.html"),
+      "privacidad.html": extractSpanishMain("privacidad.html")
+    },
+    en: enLegal
+  };
+}
+
+function mergeDeep(base, override) {
+  if (Array.isArray(base)) return Array.isArray(override) ? override : base;
+  if (!base || typeof base !== "object") return override ?? base;
+  const result = { ...base };
+  if (!override || typeof override !== "object") return result;
+  Object.keys(override).forEach((key) => {
+    result[key] = key in base ? mergeDeep(base[key], override[key]) : override[key];
+  });
+  return result;
+}
+
+function escapeHtml(value) {
+  return String(value ?? "")
+    .replaceAll("&", "&amp;")
+    .replaceAll("<", "&lt;")
+    .replaceAll(">", "&gt;")
+    .replaceAll('"', "&quot;")
+    .replaceAll("'", "&#039;");
+}
+
+function emphasizeLeadingBrand(value, brand) {
+  const text = String(value ?? "");
+  if (!text.startsWith(brand)) return escapeHtml(text);
+  return `<strong>${escapeHtml(brand)}</strong>${escapeHtml(text.slice(brand.length))}`;
+}
+
+function emphasizeBrands(value) {
+  return escapeHtml(value)
+    .replaceAll("Kairós IA", "<strong>Kairós IA</strong>")
+    .replaceAll("Kaito", "<strong>Kaito</strong>");
+}
+
+function cssNumber(value, fallback, min, max) {
+  const number = Number(value);
+  if (!Number.isFinite(number)) return fallback;
+  return Math.min(max, Math.max(min, number));
+}
+
+function cssLength(value, fallback) {
+  const text = String(value ?? "").trim();
+  return /^-?\d+(\.\d+)?(px|rem|em|%)$/.test(text) ? text : fallback;
+}
+
+function assetUrl(relPath) {
+  const clean = String(relPath || "").replace(/^\.\.\//, "").replace(/^\/+/, "");
+  return `/${escapeHtml(clean)}?v=${BUILD_VERSION}`;
+}
+
+function langPrefix(lang) {
+  return lang === "en" ? "/en" : "";
+}
+
+function routePath(lang, subPath) {
+  const clean = subPath.replace(/^\/+/, "");
+  if (!clean) return lang === "en" ? "/en/" : "/";
+  return `${langPrefix(lang)}/${clean}`;
+}
+
+function canonicalUrl(lang, subPath) {
+  return `${SITE_ORIGIN}${routePath(lang, subPath)}`;
+}
+
+function copyRecursive(srcRel, destRel = srcRel) {
+  const src = path.join(ROOT, srcRel);
+  const dest = path.join(DIST, destRel);
+  if (!fs.existsSync(src)) return;
+  const stat = fs.statSync(src);
+  if (stat.isDirectory()) {
+    fs.mkdirSync(dest, { recursive: true });
+    for (const entry of fs.readdirSync(src)) {
+      copyRecursive(path.join(srcRel, entry), path.join(destRel, entry));
+    }
+  } else {
+    fs.mkdirSync(path.dirname(dest), { recursive: true });
+    fs.copyFileSync(src, dest);
+  }
+}
+
+function writeOut(distRelPath, content) {
+  const full = path.join(DIST, distRelPath);
+  fs.mkdirSync(path.dirname(full), { recursive: true });
+  fs.writeFileSync(full, content, "utf8");
+}
+
+function main() {
+  const t0 = Date.now();
+  const { DEFAULT_TEXTS, DEFAULT_UI, DEFAULT_ABOUT, SVG_ICONS } = loadSiteConstants();
+  const blogData = loadBlogData();
+  const legalData = loadLegalData();
+
+  const textsByLang = {
+    es: mergeDeep(DEFAULT_TEXTS, JSON.parse(readText("textos.txt"))),
+    en: mergeDeep(DEFAULT_TEXTS, JSON.parse(readText("textos-en.txt")))
+  };
+  textsByLang.es.about = DEFAULT_ABOUT;
+
+  function uiOf(lang) {
+    return mergeDeep(DEFAULT_UI, textsByLang[lang].ui || {});
+  }
+
+  function icon(name, className = "") {
+    const iconName = String(name || "check_circle");
+    const paths = SVG_ICONS[iconName] || SVG_ICONS.check_circle;
+    const extraClass = className ? ` ${escapeHtml(className)}` : "";
+    return `<svg class="svg-icon${extraClass}" viewBox="0 0 24 24" aria-hidden="true" focusable="false">${paths}</svg>`;
+  }
+
+  function chipList(items) {
+    return (items || []).map((item) => `<span class="chip">${escapeHtml(item)}</span>`).join("");
+  }
+
+  function paragraphs(items, fallback = "") {
+    const list = Array.isArray(items) && items.length ? items : [fallback].filter(Boolean);
+    return list.map((item) => {
+      const formatted = escapeHtml(item).replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>");
+      return `<p>${formatted}</p>`;
+    }).join("");
+  }
+
+  function benefitFlipCard(item, index, lang) {
+    const ui = uiOf(lang);
+    const number = item.number || String(index + 1).padStart(2, "0");
+    const title = item.title || item.text || "";
+    const backTitle = item.backTitle || title;
+    const description = item.description || item.text || "";
+    return `
+      <article class="benefit-card" tabindex="0" role="button" aria-pressed="false" aria-label="${escapeHtml(title)}. ${escapeHtml(ui.aria.benefitDetailSuffix)}" data-benefit-card>
+        <div class="benefit-card-inner">
+          <div class="benefit-face benefit-front">
+            <span class="benefit-number">${escapeHtml(number)}</span>
+            <span class="benefit-icon">${icon(item.icon || "check_circle")}</span>
+            <h3>${escapeHtml(title)}</h3>
+            ${icon("screen_rotation", "flip-indicator")}
+          </div>
+          <div class="benefit-face benefit-back">
+            <span class="benefit-number">${escapeHtml(number)}</span>
+            <h3>${escapeHtml(backTitle)}</h3>
+            <p>${escapeHtml(description)}</p>
+          </div>
+        </div>
+      </article>
+    `;
+  }
+
+  function benefitGrid(items, lang) {
+    return `<div class="benefit-grid">${(items || []).map((item, i) => benefitFlipCard(item, i, lang)).join("")}</div>`;
+  }
+
+  function pageHref(slugPath) {
+    if (!slugPath) return "contacto.html";
+    return slugPath.endsWith("/") ? `${slugPath}index.html` : slugPath;
+  }
+
+  function renderHeader(lang, texts) {
+    const ui = uiOf(lang);
+    const p = langPrefix(lang);
+    const useCaseLinks = (texts.useCases || [])
+      .map((item) => `<a href="${p}/${pageHref(item.slug)}">${escapeHtml(item.title)}</a>`)
+      .join("");
+    const casesHeading = lang === "en" ? "Use cases" : "Casos de uso";
+    const assistantLabel = lang === "en" ? "Intelligent Platform" : "Plataforma Inteligente";
+
+    return `<header class="site-header">
+      <nav class="nav" aria-label="${escapeHtml(ui.aria.mainNav)}">
+        <a class="brand" href="${p}/index.html" aria-label="${escapeHtml(texts.common.brand)}">
+          <img src="/logo2.png?v=${BUILD_VERSION}" alt="${escapeHtml(texts.common.brand)}">
+          <span>${escapeHtml(texts.common.brand)}</span>
+        </a>
+        <button class="mobile-menu-toggle" type="button" aria-label="${escapeHtml(ui.aria.openMenu)}" data-open-label="${escapeHtml(ui.aria.openMenu)}" data-close-label="${escapeHtml(ui.aria.closeMenu)}" aria-expanded="false"><span class="menu-glyph" aria-hidden="true">☰</span></button>
+        <div class="nav-links">
+          <a href="${p}/index.html">${escapeHtml(ui.nav.home)}</a>
+          <div class="nav-dropdown" data-what-does-menu>
+            <button class="nav-dropdown-toggle" type="button" aria-expanded="false" aria-controls="what-does-menu-panel-0"><span data-does-label>${escapeHtml(ui.nav.does)}</span><span class="nav-dropdown-caret" aria-hidden="true">⌄</span></button>
+            <div class="nav-dropdown-panel" id="what-does-menu-panel-0">
+              <a class="nav-dropdown-primary" href="${p}/index.html#casos-de-uso" data-assistant-link>${escapeHtml(assistantLabel)}</a>
+              <span class="nav-dropdown-heading" data-cases-label>${escapeHtml(casesHeading)}</span>
+              <div class="nav-dropdown-cases" data-case-links>${useCaseLinks}</div>
+            </div>
+          </div>
+          <a href="${p}/kaito/index.html" data-nav-kaito>${escapeHtml(ui.nav.kaito)}</a>
+          <a href="${p}/index.html#beneficios">${escapeHtml(ui.nav.benefits)}</a>
+          <a href="${p}/blog/index.html" data-nav-blog>${escapeHtml(ui.nav.blog)}</a>
+          <a href="${p}/contacto.html">${escapeHtml(ui.nav.demo)}</a>
+          <div class="language-switcher" data-language-switcher>
+            <button type="button" data-lang-choice="es" aria-label="Ver web en español"${lang === "es" ? ' class="active" aria-pressed="true"' : ' aria-pressed="false"'}>ES</button>
+            <button type="button" data-lang-choice="en" aria-label="View website in English"${lang === "en" ? ' class="active" aria-pressed="true"' : ' aria-pressed="false"'}>EN</button>
+          </div>
+        </div>
+      </nav>
+    </header>`;
+  }
+
+  function renderFooter(lang, texts) {
+    const ui = uiOf(lang);
+    const p = langPrefix(lang);
+    return `<footer class="footer">
+      <div class="container">
+        <span class="footer-copy">${escapeHtml(texts.common.footerCopy)}</span>
+        <nav class="footer-links" aria-label="${escapeHtml(ui.aria.legalNav)}">
+          <a href="${p}/quienes-somos.html">${escapeHtml(ui.footer.about)}</a>
+          <a href="${p}/ethic-by-design.html" data-footer-ethic>${escapeHtml(ui.footer.ethic)}</a>
+          <a href="${p}/terminos.html" data-footer-terms>${escapeHtml(ui.footer.terms || texts.common.termsLabel)}</a>
+          <a href="${p}/privacidad.html" data-footer-privacy>${escapeHtml(ui.footer.privacy || texts.common.privacyLabel)}</a>
+        </nav>
+      </div>
+    </footer>`;
+  }
+
+  function renderPageShell({
+    lang,
+    subPath,
+    title,
+    description,
+    ogType = "website",
+    ogImage = DEFAULT_OG_IMAGE,
+    publishedTime = "",
+    noindex = false,
+    includeBlogAssets = false,
+    jsonLd = null,
+    mainHtml,
+    texts
+  }) {
+    const esUrl = canonicalUrl("es", subPath);
+    const enUrl = canonicalUrl("en", subPath);
+    const selfUrl = lang === "en" ? enUrl : esUrl;
+    const ogLocale = lang === "en" ? "en_GB" : "es_ES";
+
+    return `<!DOCTYPE html>
+<html lang="${lang}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>${escapeHtml(title)}</title>
+  <meta name="description" content="${escapeHtml(description)}">
+  ${noindex ? '<meta name="robots" content="noindex">' : `<link rel="canonical" href="${escapeHtml(selfUrl)}">`}
+  <link rel="alternate" hreflang="es" href="${escapeHtml(esUrl)}">
+  <link rel="alternate" hreflang="en" href="${escapeHtml(enUrl)}">
+  <link rel="alternate" hreflang="x-default" href="${escapeHtml(esUrl)}">
+  <meta property="og:type" content="${escapeHtml(ogType)}">
+  <meta property="og:site_name" content="Kairós IA">
+  <meta property="og:locale" content="${ogLocale}">
+  <meta property="og:title" content="${escapeHtml(title)}">
+  <meta property="og:description" content="${escapeHtml(description)}">
+  <meta property="og:url" content="${escapeHtml(selfUrl)}">
+  <meta property="og:image" content="${escapeHtml(ogImage)}">
+  ${publishedTime ? `<meta property="article:published_time" content="${escapeHtml(publishedTime)}">` : ""}
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="${escapeHtml(title)}">
+  <meta name="twitter:description" content="${escapeHtml(description)}">
+  <meta name="twitter:image" content="${escapeHtml(ogImage)}">
+  <link rel="stylesheet" href="/_external/fonts.googleapis.com/css2__174028bd7d.css">
+  <link rel="stylesheet" href="/css/styles.css?v=${BUILD_VERSION}">
+  <link rel="stylesheet" href="/css/current-design.css?v=${BUILD_VERSION}">
+  ${includeBlogAssets ? `<link rel="stylesheet" href="/css/blog.css?v=${BUILD_VERSION}">` : ""}
+  <link rel="icon" type="image/png" href="/logo2.png?v=${BUILD_VERSION}">
+  <link rel="apple-touch-icon" href="/logo2.png?v=${BUILD_VERSION}">
+  ${jsonLd ? `<script type="application/ld+json">${JSON.stringify(jsonLd)}</script>` : ""}
+</head>
+<body data-root="" data-prerendered="true" data-page-lang="${lang}">
+  <div class="page-shell">
+    ${renderHeader(lang, texts)}
+    ${mainHtml}
+    ${renderFooter(lang, texts)}
+  </div>
+  <script src="/js/site.js?v=${BUILD_VERSION}"></script>
+  ${includeBlogAssets ? `<script src="/blog/posts.js?v=${BUILD_VERSION}"></script>\n  <script src="/blog/blog.js?v=${BUILD_VERSION}"></script>` : ""}
+</body>
+</html>
+`;
+  }
+
+  function renderHomeMain(lang, texts) {
+    const h = texts.home;
+    const k = texts.kaito;
+    const ui = uiOf(lang);
+    const p = langPrefix(lang);
+    const visibleCases = (texts.useCases || []).filter((item) => item.id !== "informacion-decision");
+
+    const useCaseCards = visibleCases.map((item) => {
+      const href = `${p}/${pageHref(item.slug)}`;
+      const ctaText = item.ctaText || "Ver caso de uso";
+      return `
+        <article class="use-case-card">
+          <span class="num">${escapeHtml(item.number)}</span>
+          <div class="use-case-icon">${icon(item.icon || "hub")}</div>
+          <h3>${escapeHtml(item.title)}</h3>
+          <p class="use-case-microclaim">${escapeHtml(item.cardText || item.microclaim)}</p>
+          <a class="use-case-link" href="${escapeHtml(href)}">
+            <span>${escapeHtml(ctaText)}</span>
+            ${icon("arrow_forward")}
+          </a>
+        </article>
+      `;
+    }).join("");
+
+    const kaitoCards = (h.kaitoCards || k.examples || []).map((example, index) => `
+      <article class="use-case-card">
+        <span class="num">${String(index + 1).padStart(2, "0")}</span>
+        <div class="use-case-icon">${icon(["query_stats", "monitoring", "timer"][index] || "psychology")}</div>
+        <h3>${escapeHtml(example.title)}</h3>
+        <p class="use-case-microclaim">${escapeHtml(example.text || example.prompts?.[0])}</p>
+        <a class="use-case-link" href="${p}/kaito/index.html">
+          <span>${escapeHtml(h.kaitoSectionButton)}</span>
+          ${icon("arrow_forward")}
+        </a>
+      </article>
+    `).join("");
+
+    return `<main data-page="home">
+      <section id="producto" class="hero">
+        <div class="container hero-grid">
+          <div>
+            <span class="eyebrow">${escapeHtml(h.heroEyebrow)}</span>
+            <h1 class="joint-hero-title">
+              <span>${escapeHtml(h.heroTitleLine1 || h.heroTitle)}</span>
+              ${h.heroTitleLine2 ? `<span>${escapeHtml(h.heroTitleLine2)}</span>` : ""}
+            </h1>
+            ${h.heroStatement ? `<p class="hero-statement"><strong>${escapeHtml(h.heroStatement)}</strong></p>` : ""}
+            <p class="lead">${emphasizeBrands(h.heroLead)}</p>
+            ${h.heroExample ? `<p class="lead hero-example"><strong><em>“${escapeHtml(h.heroExample)}${h.heroExampleEmphasis ? ` ${escapeHtml(h.heroExampleEmphasis)}` : ""}”</em></strong></p>` : ""}
+            <div class="button-row">
+              <a class="btn" href="#que-es-kairos">${icon("database")}${escapeHtml(h.primaryButton)}</a>
+              <a class="btn secondary" href="#que-hace-kaito">${icon("psychology")}${escapeHtml(h.secondaryButton)}</a>
+            </div>
+          </div>
+          <div class="hero-visual" aria-label="${escapeHtml(ui.aria.heroVisual)}">
+            <div class="tech-card assistant-panel">
+              <span class="corner-b"></span><span class="corner-c"></span>
+              <div class="assistant-screen video-screen">
+                <video class="hero-video" data-intro-video controls playsinline preload="metadata" controlslist="nodownload" poster="${assetUrl("assets/hero-principal.webp")}" aria-label="${escapeHtml(ui.aria.heroVideo)}">
+                  <source src="${assetUrl("assets/videos/video-home-kairos.mp4")}" type="video/mp4">
+                </video>
+              </div>
+              ${h.heroVideoCta ? `<p class="hero-video-cta">${escapeHtml(h.heroVideoCta)}</p>` : ""}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="que-es-kairos" class="section">
+        <div class="container">
+          <span id="casos-de-uso" class="section-anchor" aria-hidden="true"></span>
+          <div class="section-head">
+            <span class="eyebrow">${escapeHtml(h.useCasesEyebrow)}</span>
+            <h2>${escapeHtml(h.useCasesTitle)}</h2>
+            ${h.useCasesIntroTitle ? `<p class="section-copy use-cases-intro-copy">${escapeHtml(h.useCasesIntroTitle)}</p>` : ""}
+            ${h.useCasesIntroText ? `<p class="section-copy use-cases-intro-copy">${escapeHtml(h.useCasesIntroText)}</p>` : ""}
+            ${h.useCasesSubtitle ? `<p class="section-copy">${escapeHtml(h.useCasesSubtitle)}</p>` : ""}
+            ${h.useCasesClaim ? `<p class="section-claim">${escapeHtml(h.useCasesClaim)}</p>` : ""}
+          </div>
+          <div class="use-case-grid">${useCaseCards}</div>
+        </div>
+      </section>
+
+      <section id="que-hace-kaito" class="section kaito-home-section">
+        <div class="container">
+          <div class="section-head kaito-home-head">
+            <span class="eyebrow">${escapeHtml(h.kaitoSectionEyebrow)}</span>
+            <h2>${escapeHtml(h.kaitoSectionTitle)}</h2>
+            <p class="lead">${emphasizeLeadingBrand(h.kaitoSectionLead, "Kaito")}</p>
+          </div>
+          <div class="use-case-grid">${kaitoCards}</div>
+          <div class="kaito-home-actions">
+            <a class="btn secondary" href="${p}/kaito/index.html">${icon("arrow_forward")}${escapeHtml(h.kaitoSectionButton)}</a>
+          </div>
+        </div>
+      </section>
+
+      <section id="beneficios" class="section">
+        <div class="container">
+          <div class="section-head">
+            <span class="eyebrow">${escapeHtml(h.benefitsEyebrow)}</span>
+            <h2>${escapeHtml(h.benefitsTitle)}</h2>
+          </div>
+          ${benefitGrid(texts.benefits, lang)}
+        </div>
+      </section>
+
+      <section class="section-tight">
+        <div class="container cta-band">
+          <div>
+            <span class="eyebrow">${escapeHtml(h.ctaEyebrow)}</span>
+            <h2>${escapeHtml(h.ctaTitle)}</h2>
+            ${h.ctaText ? `<p class="cta-copy">${escapeHtml(h.ctaText)}</p>` : ""}
+          </div>
+          <a class="btn" href="${p}/contacto.html">${icon("arrow_forward")}${escapeHtml(h.ctaButton)}</a>
+        </div>
+      </section>
+    </main>`;
+  }
+
+  function renderKaitoMain(lang, texts) {
+    const k = texts.kaito;
+    const ui = uiOf(lang);
+    const p = langPrefix(lang);
+    return `<main data-kaito-page>
+      <section class="cap-hero kaito-page-hero">
+        <div class="container cap-layout kaito-hero-layout">
+          <div class="section-head">
+            <span class="eyebrow">${escapeHtml(k.eyebrow)}</span>
+            <h1>${escapeHtml(k.title)}</h1>
+            <p class="lead">${escapeHtml(k.lead)}</p>
+            <div class="button-row">
+              <a class="btn" href="${p}/contacto.html">${icon("calendar_month")}${escapeHtml(k.primaryButton)}</a>
+              <a class="btn secondary" href="${p}/index.html#que-hace-kaito">${icon("arrow_back")}${escapeHtml(texts.home.secondaryButton)}</a>
+            </div>
+          </div>
+          <figure class="kaito-hero-visual">
+            <video class="kaito-hero-video" data-intro-video controls playsinline preload="metadata" controlslist="nodownload" poster="${assetUrl("assets/kaito/kaito-dashboard-grupo-nevaro.webp")}" aria-label="${escapeHtml(k.heroVideoAlt)}">
+              <source src="${assetUrl("assets/kaito/video-kaito-agente-ia-16x9.mp4")}" type="video/mp4">
+            </video>
+            ${k.heroVideoCta ? `<figcaption class="hero-video-cta kaito-video-cta">${escapeHtml(k.heroVideoCta)}</figcaption>` : ""}
+          </figure>
+        </div>
+      </section>
+
+      <section class="section kaito-connection-section">
+        <div class="container">
+          <div class="section-head">
+            <span class="eyebrow">${escapeHtml(k.connectionEyebrow)}</span>
+            <h2>${escapeHtml(k.connectionTitle)}</h2>
+            <p class="section-copy">${escapeHtml(k.connectionText)}</p>
+          </div>
+          <div class="kaito-architecture" aria-label="${escapeHtml(k.connectionTitle)}">
+            <aside class="kaito-audience-panel">
+              <span class="kaito-architecture-kicker">${escapeHtml(k.architectureAudienceTitle)}</span>
+              <div class="kaito-audience-grid">
+                ${(k.architectureAreas || []).map((area) => `
+                  <article class="kaito-audience-item">
+                    <span class="kaito-audience-icon">${icon(area.icon)}</span>
+                    <strong>${escapeHtml(area.title)}</strong>
+                  </article>
+                `).join("")}
+              </div>
+            </aside>
+            <div class="kaito-system-map">
+              <div class="kaito-agent-bar">
+                <span class="kaito-agent-symbol">${icon("psychology")}</span>
+                <div>
+                  <strong>${escapeHtml(k.architectureKaitoTitle)}</strong>
+                  <span>${escapeHtml(k.architectureKaitoSubtitle)}</span>
+                </div>
+              </div>
+              <article class="kaito-core-card">
+                <span class="kaito-core-label">${escapeHtml(k.architectureDataTitle)}</span>
+                <h3>${escapeHtml(k.architectureKairosTitle)}</h3>
+                <strong>${escapeHtml(k.architectureCapabilitiesTitle)}</strong>
+                <div class="kaito-capability-row">
+                  ${(k.architectureCapabilities || []).map((capability) => `<span>${escapeHtml(capability)}</span>`).join("")}
+                </div>
+              </article>
+              <div class="kaito-data-flow" aria-hidden="true"><span></span><span></span></div>
+              <span class="kaito-apps-label">${escapeHtml(k.architectureAppsTitle)}</span>
+              <div class="kaito-apps-grid">
+                <article>${icon("apps")}<strong>${escapeHtml(k.architecturePrimaryApps)}</strong></article>
+                <article>${icon("device_hub")}<strong>${escapeHtml(k.architectureOtherApps)}</strong></article>
+              </div>
+            </div>
+          </div>
+          <div class="kaito-contextual-link">
+            <a class="use-case-link" href="${p}/casos-de-uso/informacion-decision/index.html">
+              <span>${escapeHtml(ui.kaitoLinks.decisionCase)}</span>
+              ${icon("arrow_forward")}
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <section class="section-tight kaito-examples-section">
+        <div class="container">
+          <div class="section-head">
+            <span class="eyebrow">${escapeHtml(k.examplesEyebrow)}</span>
+            <h2>${escapeHtml(k.examplesTitle)}</h2>
+            <p class="lead">${escapeHtml(k.examplesLead)}</p>
+          </div>
+          <div class="kaito-example-grid">
+            ${(k.examples || []).map((example, index) => `
+              <article class="kaito-example-card">
+                <span class="num">${String(index + 1).padStart(2, "0")}</span>
+                <h3>${escapeHtml(example.title)}</h3>
+                <div class="kaito-example-prompts">
+                  ${(example.prompts || []).map((prompt) => `<div class="chat-message user"><span>${escapeHtml(prompt)}</span></div>`).join("")}
+                </div>
+                <p>${escapeHtml(example.text)}</p>
+              </article>
+            `).join("")}
+          </div>
+          ${k.managementExampleTitle ? `
+            <aside class="kaito-management-example">
+              <div class="kaito-management-copy">
+                <span class="eyebrow">${escapeHtml(k.managementExampleEyebrow)}</span>
+                <h3>${escapeHtml(k.managementExampleTitle)}</h3>
+                <p>${escapeHtml(k.managementExampleText)}</p>
+              </div>
+              <div class="chat-message user kaito-management-prompt"><span>${escapeHtml(k.managementExamplePrompt)}</span></div>
+            </aside>
+          ` : ""}
+        </div>
+      </section>
+
+      <section id="gobernabilidad-ia" class="section kaito-governance-section">
+        <div class="container">
+          <div class="section-head kaito-governance-head">
+            <span class="eyebrow">${escapeHtml(k.governanceEyebrow)}</span>
+            <h2>${escapeHtml(k.governanceTitle)}</h2>
+            <p class="lead">${escapeHtml(k.governanceLead)}</p>
+          </div>
+          <div class="kaito-governance-panel">
+            <div class="kaito-governance-summary">
+              <span class="kaito-governance-symbol">${icon("verified_user")}</span>
+              <p>${escapeHtml(k.governanceFreedom)}</p>
+              <div class="kaito-governance-controls">
+                ${(k.governanceControls || []).map((control) => `<span>${icon("check_circle")}${escapeHtml(control)}</span>`).join("")}
+              </div>
+              <a class="use-case-link kaito-ethic-link" href="${p}/ethic-by-design.html">
+                <span>${escapeHtml(ui.kaitoLinks.ethicPage)}</span>
+                ${icon("arrow_forward")}
+              </a>
+            </div>
+            <div class="kaito-governance-main">
+              <div class="kaito-governance-questions">
+                ${(k.governanceQuestions || []).map((question) => `
+                  <article class="kaito-governance-question">
+                    <span class="kaito-question-icon">${icon("fact_check")}</span>
+                    <div>
+                      <h3>${escapeHtml(question.title)}</h3>
+                      <p>${escapeHtml(question.text)}</p>
+                    </div>
+                  </article>
+                `).join("")}
+              </div>
+              <div class="kaito-engine-grid">
+                ${(k.governanceOptions || []).map((option, index) => `
+                  <article class="kaito-engine-card${index === 1 ? " is-coming-soon" : ""}">
+                    <div class="kaito-engine-card-head">
+                      <span class="kaito-engine-icon">${icon(option.icon)}</span>
+                      <span class="kaito-engine-status">${escapeHtml(option.status)}</span>
+                    </div>
+                    <h3>${escapeHtml(option.title)}</h3>
+                    <p>${escapeHtml(option.text)}</p>
+                  </article>
+                `).join("")}
+              </div>
+              ${k.governanceScopeNote ? `<p class="kaito-governance-scope">${escapeHtml(k.governanceScopeNote)}</p>` : ""}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section-tight">
+        <div class="container cta-band">
+          <div>
+            <span class="eyebrow">${escapeHtml(k.ctaEyebrow)}</span>
+            <h2>${escapeHtml(k.ctaTitle)}</h2>
+            <p class="cta-copy">${escapeHtml(k.ctaText)}</p>
+          </div>
+          <a class="btn" href="${p}/contacto.html">${icon("arrow_forward")}${escapeHtml(k.ctaButton)}</a>
+        </div>
+      </section>
+    </main>`;
+  }
+
+  function renderUseCaseMain(lang, texts, item) {
+    const ui = uiOf(lang);
+    const labels = ui.useCase;
+    const p = langPrefix(lang);
+    const items = item.galleryItems;
+    const galleryHtml = Array.isArray(items) && items.length
+      ? `<section class="section-tight use-case-gallery-section">
+          <div class="container">
+            <div class="section-head">
+              <span class="eyebrow">${escapeHtml(item.galleryEyebrow || item.title)}</span>
+              <h2>${escapeHtml(item.galleryTitle || labels.galleryTitleFallback)}</h2>
+              ${item.galleryIntro ? `<p class="section-copy use-cases-intro-copy">${escapeHtml(item.galleryIntro)}</p>` : ""}
+            </div>
+            <div class="case-gallery-grid">
+              ${items.map((g, index) => {
+                const hasImage = Boolean(g.image);
+                const imageClass = g.imageClass ? ` class="${escapeHtml(g.imageClass)}"` : "";
+                return `
+                  <article class="case-gallery-card${hasImage ? "" : " case-gallery-card-summary"}">
+                    ${hasImage ? `
+                      <figure class="case-gallery-visual">
+                        <img${imageClass} src="${assetUrl(g.image)}" alt="${escapeHtml(g.alt || g.title)}" loading="lazy">
+                        <figcaption>${escapeHtml(g.caption || g.title)}</figcaption>
+                      </figure>
+                    ` : ""}
+                    <div class="case-gallery-copy">
+                      <span class="num">${String(index + 1).padStart(2, "0")}</span>
+                      <h3>${escapeHtml(g.title)}</h3>
+                      <p class="case-gallery-subtitle">${escapeHtml(g.subtitle)}</p>
+                      <p>${escapeHtml(g.description)}</p>
+                      ${!hasImage && g.caption ? `<strong>${escapeHtml(g.caption)}</strong>` : ""}
+                    </div>
+                  </article>
+                `;
+              }).join("")}
+            </div>
+          </div>
+        </section>`
+      : "";
+
+    return `<main data-use-case-page="${escapeHtml(item.id)}">
+      <section class="cap-hero">
+        <div class="container cap-layout">
+          <div class="section-head">
+            <span class="eyebrow">${escapeHtml(item.number)} / ${escapeHtml(labels.eyebrowSuffix)}</span>
+            <h1>${escapeHtml(item.title)}</h1>
+            <p class="lead">${escapeHtml(item.microclaim)}</p>
+            ${item.capabilitiesNote
+              ? `<p class="capabilities-note">${escapeHtml(item.capabilitiesNote)}</p>`
+              : `<div class="chip-row">${chipList(item.capabilities)}</div>`}
+            <div class="button-row">
+              <a class="btn" href="${p}/contacto.html">${icon("calendar_month")}${escapeHtml(texts.common.demoButton)}</a>
+              <a class="btn secondary" href="${p}/index.html#casos-de-uso">${icon("arrow_back")}${escapeHtml(texts.home.useCasesEyebrow)}</a>
+            </div>
+          </div>
+          <div id="proceso-combinado" class="cap-visual">
+            <div class="k-core">${icon(item.icon || "hub")}</div>
+            <span class="eyebrow">${escapeHtml(labels.combinedProcess)}</span>
+            <div class="quote-box${item.id === "centralizacion-documental-datos" ? " document-process-copy" : ""}">${paragraphs(item.paragraphs, item.description)}</div>
+          </div>
+        </div>
+      </section>
+      ${galleryHtml}
+      <section class="section-tight">
+        <div class="container cta-band">
+          <div>
+            <span class="eyebrow">${escapeHtml(labels.nextEyebrow)}</span>
+            <h2>${escapeHtml(labels.nextTitle)}</h2>
+          </div>
+          <a class="btn" href="${p}/contacto.html">${icon("arrow_forward")}${escapeHtml(labels.nextButton)}</a>
+        </div>
+      </section>
+    </main>`;
+  }
+
+  function renderContactMain(lang, texts) {
+    const c = texts.contact;
+    const formLabels = uiOf(lang).form;
+    const p = langPrefix(lang);
+    return `<main data-page="contact">
+      <section class="cap-hero contact-hero">
+        <div class="container contact-layout">
+          <div class="section-head">
+            <span class="eyebrow">${escapeHtml(c.eyebrow)}</span>
+            <h1>${escapeHtml(c.title)}</h1>
+            <p class="lead">${escapeHtml(c.lead)}</p>
+          </div>
+          <aside class="demo-form-card tech-card">
+            <span class="corner-b"></span><span class="corner-c"></span>
+            <div class="form-head">
+              <div>
+                <span class="eyebrow">${escapeHtml(formLabels.eyebrow)}</span>
+                <h2>${escapeHtml(formLabels.title)}</h2>
+                <p>${escapeHtml(formLabels.ref)}</p>
+              </div>
+              <span class="form-dots" aria-hidden="true">•••</span>
+            </div>
+            <form class="demo-form" data-demo-form data-msg-sending="${escapeHtml(formLabels.sending)}" data-msg-status="${escapeHtml(formLabels.status)}" data-msg-error="${escapeHtml(formLabels.error)}">
+              <div class="hp-field" aria-hidden="true"><label>Website<input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
+              <div class="form-grid">
+                <label>
+                  <span>${escapeHtml(formLabels.name)} <strong>*</strong></span>
+                  <input type="text" name="nombre" autocomplete="name" placeholder="${escapeHtml(formLabels.namePlaceholder)}" required>
+                </label>
+                <label>
+                  <span>${escapeHtml(formLabels.email)} <strong>*</strong></span>
+                  <input type="email" name="email" autocomplete="email" placeholder="${escapeHtml(formLabels.emailPlaceholder)}" required>
+                </label>
+              </div>
+              <label>
+                <span>${escapeHtml(formLabels.company)}</span>
+                <input type="text" name="empresa" autocomplete="organization" placeholder="${escapeHtml(formLabels.companyPlaceholder)}">
+              </label>
+              <label>
+                <span>${escapeHtml(formLabels.category)}</span>
+                <select name="categoria">
+                  ${(formLabels.options || []).map((option) => `<option>${escapeHtml(option)}</option>`).join("")}
+                </select>
+              </label>
+              <label>
+                <span>${escapeHtml(formLabels.message)}</span>
+                <textarea name="mensaje" rows="5" placeholder="${escapeHtml(formLabels.messagePlaceholder)}"></textarea>
+              </label>
+              <div class="form-footer">
+                <div class="privacy-check">
+                  <input id="privacy-consent" type="checkbox" name="privacidad" required>
+                  <span><label for="privacy-consent">${escapeHtml(formLabels.privacy)}</label> <a href="${p}/privacidad.html">${escapeHtml(formLabels.privacyLinkText)}</a>.</span>
+                </div>
+                <button class="btn submit-btn" type="submit">${escapeHtml(formLabels.submit)} ${icon("arrow_forward")}</button>
+              </div>
+              <p class="form-status" data-form-status role="status" aria-live="polite"></p>
+            </form>
+          </aside>
+        </div>
+      </section>
+
+      <section class="section-tight">
+        <div class="container">
+          <div class="section-head">
+            <span class="eyebrow">${escapeHtml(c.benefitsEyebrow)}</span>
+            <h2>${escapeHtml(c.benefitsTitle)}</h2>
+          </div>
+          ${benefitGrid((texts.benefits || []).slice(0, 8), lang)}
+        </div>
+      </section>
+    </main>`;
+  }
+
+  function renderEthicMain(lang, texts) {
+    const e = texts.ethic;
+    const ui = uiOf(lang);
+    const p = langPrefix(lang);
+    const heroImageStyle = [
+      `--ethic-hero-zoom:${cssNumber(e.heroImageZoom, 1, 0.5, 2.5)}`,
+      `--ethic-hero-x:${cssLength(e.heroImageOffsetX, "0px")}`,
+      `--ethic-hero-y:${cssLength(e.heroImageOffsetY, "0px")}`,
+      `--ethic-hero-padding:${cssLength(e.heroImagePadding, "18px")}`
+    ].join(";");
+
+    return `<main data-page="ethic">
+      <section class="cap-hero ethic-hero">
+        <div class="container cap-layout">
+          <div class="section-head">
+            <span class="eyebrow">${escapeHtml(e.eyebrow)}</span>
+            <h1>${escapeHtml(e.title)}</h1>
+            <p class="lead">${escapeHtml(e.lead)}</p>
+            <div class="button-row">
+              <a class="btn" href="${p}/contacto.html">${icon("calendar_month")}${escapeHtml(texts.common.demoButton)}</a>
+              <a class="btn secondary" href="${p}/index.html#beneficios">${icon("arrow_back")}${escapeHtml(texts.home.benefitsEyebrow)}</a>
+            </div>
+          </div>
+          <aside class="tech-card ethic-visual-card" aria-label="${escapeHtml(ui.aria.ethicDiagram)}" style="${heroImageStyle}">
+            <span class="corner-b"></span><span class="corner-c"></span>
+            <img src="${assetUrl(e.heroImage || "assets/ethics/ethic-7-explanation.webp")}" alt="${escapeHtml(ui.aria.ethicImageAlt)}" loading="lazy" class="ethic-hero-image">
+          </aside>
+        </div>
+      </section>
+
+      <section class="section-tight">
+        <div class="container ethic-intro-card">
+          <h2>${escapeHtml(e.introTitle)}</h2>
+          <p>${escapeHtml(e.introText)}</p>
+          ${e.introText2 ? `<p>${escapeHtml(e.introText2)}</p>` : ""}
+        </div>
+      </section>
+
+      <section class="section-tight">
+        <div class="container">
+          <div class="section-head">
+            <span class="eyebrow">${escapeHtml(e.governanceEyebrow)}</span>
+            <h2>${escapeHtml(e.principlesTitle || e.governanceTitle)}</h2>
+          </div>
+          <div class="feature-list">
+            ${(e.principles || []).map((principle) => `
+              <article class="feature">
+                <div class="icon feature-icon">
+                  ${principle.image ? `<img src="${assetUrl(principle.image)}" alt="${escapeHtml(principle.title)}" loading="lazy" class="feature-icon-image">` : icon(principle.icon)}
+                </div>
+                <div>
+                  <h3>${escapeHtml(principle.title)}</h3>
+                  <p>${escapeHtml(principle.text)}</p>
+                </div>
+              </article>
+            `).join("")}
+          </div>
+        </div>
+      </section>
+
+      <section class="section-tight">
+        <div class="container ethic-middle-card">
+          <h2>${escapeHtml(e.middleTitle)}</h2>
+          <p>${escapeHtml(e.middleText)}</p>
+        </div>
+      </section>
+
+      <section class="section-tight">
+        <div class="container cta-band ethic-final">
+          <div>
+            <h2>${escapeHtml(e.governanceText)}</h2>
+            <p class="section-copy">${escapeHtml(e.finalText)}</p>
+          </div>
+          <a class="btn" href="${p}/contacto.html"><span>${escapeHtml(e.finalButton || texts.common.demoButton)}</span>${icon("arrow_forward")}</a>
+        </div>
+      </section>
+    </main>`;
+  }
+
+  function renderAboutMain(lang, texts) {
+    const about = mergeDeep(DEFAULT_ABOUT, texts.about || {});
+    return `<main data-page="about">
+      <section class="legal-hero about-hero">
+        <div class="container section-head">
+          <span class="eyebrow">${escapeHtml(about.eyebrow)}</span>
+          <h1>${escapeHtml(about.title)}</h1>
+          <div class="lead">${paragraphs(String(about.lead || "").split(/\n\n+/))}</div>
+        </div>
+      </section>
+
+      <section class="container about-stack">
+        <div class="about-grid">
+          ${(about.cards || []).map((card) => `
+            <article class="about-card">
+              <span class="about-number">${escapeHtml(card.number)}</span>
+              <h2>${escapeHtml(card.title)}</h2>
+              ${(card.paragraphs || []).map((p) => `<p>${escapeHtml(p)}</p>`).join("")}
+            </article>
+          `).join("")}
+        </div>
+
+        <article class="about-claim">
+          <span>${escapeHtml(about.claimBrand)}</span>
+          <h2>${escapeHtml(about.claimText)}</h2>
+        </article>
+      </section>
+    </main>`;
+  }
+
+  // --- Blog helpers ---
+  function blogRichText(value, lang) {
+    if (typeof value === "string") return escapeHtml(value);
+    const parts = Array.isArray(value) ? value : value?.parts;
+    if (!Array.isArray(parts)) return "";
+    const p = langPrefix(lang);
+
+    return parts.map((part) => {
+      if (typeof part === "string") return escapeHtml(part);
+      let markup = escapeHtml(part?.text || "");
+      if (part?.em) markup = `<em>${markup}</em>`;
+      if (part?.strong) markup = `<strong>${markup}</strong>`;
+      if (part?.href) {
+        let href = String(part.href || "").trim();
+        if (href.startsWith("../")) href = `${p}/${href.slice(3)}`;
+        else if (!/^https?:\/\//i.test(href) && !/^(?:\/|#)/.test(href)) href = "#";
+        const external = /^https?:\/\//i.test(href);
+        markup = `<a href="${escapeHtml(href)}"${external ? ' target="_blank" rel="noopener noreferrer"' : ""}>${markup}</a>`;
+      }
+      return markup;
+    }).join("");
+  }
+
+  function blogFormatDate(date, lang) {
+    return new Intl.DateTimeFormat(lang === "en" ? "en-GB" : "es-ES", {
+      day: "numeric",
+      month: "long",
+      year: "numeric"
+    }).format(new Date(`${date}T12:00:00`));
+  }
+
+  function blogTagLabel(tag, lang) {
+    return blogData.tagLabels[lang][tag] || tag;
+  }
+
+  function blogAssetPath(raw) {
+    const clean = String(raw || "").replace(/^\.\.\//, "").replace(/^\/+/, "");
+    return `/${clean}`;
+  }
+
+  function blogCardMarkup(post, lang) {
+    const content = post.content[lang] || post.content.es;
+    const labels = blogData.ui[lang];
+    const p = langPrefix(lang);
+    const tagsHtml = post.tags.map((t) => `<span class="blog-tag">${escapeHtml(blogTagLabel(t, lang))}</span>`).join("");
+
+    return `
+      <article class="blog-card${post.featured ? " is-featured" : ""}">
+        ${post.coverImage ? `<figure class="blog-card-visual${post.coverImageFit === "contain" ? " is-contain" : ""}"><img src="${escapeHtml(blogAssetPath(post.coverImage))}" alt="${escapeHtml(content.coverAlt || content.title)}" loading="lazy"></figure>` : ""}
+        <div class="blog-card-topline">
+          <span class="blog-category">${escapeHtml(blogTagLabel(post.category, lang))}</span>
+          ${post.comingSoon
+            ? `<span class="blog-featured-label">${escapeHtml(labels.comingSoon)}</span>`
+            : post.featured ? `<span class="blog-featured-label">${escapeHtml(labels.featured)}</span>` : ""}
+        </div>
+        <div class="blog-card-meta">
+          ${post.comingSoon
+            ? `<span>${escapeHtml(labels.comingSoon)}</span>`
+            : `<time datetime="${escapeHtml(post.publishedAt)}">${escapeHtml(blogFormatDate(post.publishedAt, lang))}</time>
+               <span aria-hidden="true">·</span>
+               <span>${escapeHtml(content.readingTime)}</span>`}
+        </div>
+        <h2>${escapeHtml(content.title)}</h2>
+        <p>${escapeHtml(content.excerpt)}</p>
+        <div class="blog-card-tags" aria-label="${escapeHtml(labels.filterLabel)}">${tagsHtml}</div>
+        <a class="blog-card-link" href="${p}/blog/${encodeURIComponent(post.slug)}/">
+          ${escapeHtml(labels.readArticle)} <span aria-hidden="true">→</span>
+        </a>
+      </article>
+    `;
+  }
+
+  function renderBlogIndexMain(lang) {
+    const labels = blogData.ui[lang];
+    const p = langPrefix(lang);
+    const posts = blogData.posts;
+    const countText = posts.length === 1 ? labels.resultOne : labels.resultMany.replace("{count}", posts.length);
+    const filterButtons = [
+      { id: "all", label: labels.allTags },
+      ...blogData.tagOrder.map((t) => ({ id: t, label: blogTagLabel(t, lang) }))
+    ].map(({ id, label }) => `
+      <button class="blog-filter${id === "all" ? " is-active" : ""}" type="button" data-blog-tag="${escapeHtml(id)}" aria-pressed="${id === "all"}">
+        ${escapeHtml(label)}
+      </button>
+    `).join("");
+
+    return `<main data-blog-index>
+      <section class="blog-hero">
+        <div class="container blog-hero-grid">
+          <div>
+            <span class="eyebrow">${escapeHtml(labels.eyebrow)}</span>
+            <h1>${escapeHtml(labels.heroTitle)}</h1>
+            <p class="lead">${escapeHtml(labels.heroLead)}</p>
+          </div>
+          <aside class="blog-editorial" aria-label="${escapeHtml(labels.editorialLabel)}">
+            <span>${escapeHtml(labels.editorialLabel)}</span>
+            <ol>${labels.editorialTopics.map((topic, index) => `<li><b>0${index + 1}</b>${escapeHtml(topic)}</li>`).join("")}</ol>
+          </aside>
+        </div>
+      </section>
+
+      <section class="blog-browser section-tight">
+        <div class="container">
+          <div class="blog-section-head">
+            <div>
+              <span class="eyebrow">${escapeHtml(labels.articlesEyebrow)}</span>
+              <h2>${escapeHtml(labels.articlesTitle)}</h2>
+            </div>
+            <div class="blog-search-field">
+              <label for="blog-search">${escapeHtml(labels.searchLabel)}</label>
+              <input id="blog-search" type="search" value="" placeholder="${escapeHtml(labels.searchPlaceholder)}" autocomplete="off" data-blog-search>
+            </div>
+          </div>
+          <div class="blog-filter-row">
+            <div class="blog-filters" role="group" aria-label="${escapeHtml(labels.filterLabel)}">${filterButtons}</div>
+            <button class="blog-clear" type="button" data-blog-clear hidden>${escapeHtml(labels.clear)}</button>
+          </div>
+          <div class="blog-results-bar">
+            <p aria-live="polite" data-blog-count>${escapeHtml(countText)}</p>
+          </div>
+          <div class="blog-grid" data-blog-grid>${posts.map((post) => blogCardMarkup(post, lang)).join("")}</div>
+        </div>
+      </section>
+
+      <section class="blog-contact">
+        <div class="container blog-contact-inner">
+          <div>
+            <span class="eyebrow">${escapeHtml(labels.contactEyebrow)}</span>
+            <h2>${escapeHtml(labels.contactTitle)}</h2>
+            <p>${escapeHtml(labels.contactText)}</p>
+          </div>
+          <a class="btn" href="${p}/contacto.html">${escapeHtml(labels.contactButton)}</a>
+        </div>
+      </section>
+    </main>`;
+  }
+
+  function renderBlogArticleMain(post, lang) {
+    const labels = blogData.ui[lang];
+    const content = post.content[lang] || post.content.es;
+    const p = langPrefix(lang);
+    const interactiveTags = post.tags
+      .map((t) => `<a class="blog-tag" href="${p}/blog/?tag=${encodeURIComponent(t)}">${escapeHtml(blogTagLabel(t, lang))}</a>`)
+      .join("");
+    const related = blogData.posts.filter((entry) => entry.slug !== post.slug).slice(0, 2);
+
+    const sectionsHtml = content.sections.map((section) => `
+      <section class="blog-article-section">
+        ${section.heading ? `<h2>${escapeHtml(section.heading)}</h2>` : ""}
+        ${section.image ? `
+          <figure class="blog-article-figure">
+            <img src="${escapeHtml(blogAssetPath(section.image))}" alt="${escapeHtml(section.imageAlt || section.heading)}" loading="lazy">
+            ${section.imageCaption ? `<figcaption>${escapeHtml(section.imageCaption)}</figcaption>` : ""}
+          </figure>
+        ` : ""}
+        ${(section.paragraphs || []).map((paragraph) => `<p>${blogRichText(paragraph, lang)}</p>`).join("")}
+        ${section.bullets ? `<ul>${section.bullets.map((item) => `<li>${blogRichText(item, lang)}</li>`).join("")}</ul>` : ""}
+      </section>
+    `).join("");
+
+    return `<main data-blog-article data-prerendered-slug="${escapeHtml(post.slug)}">
+      <article class="blog-article">
+        <header class="blog-article-hero">
+          <div class="container blog-article-hero-inner">
+            <a class="blog-back" href="${p}/blog/"><span aria-hidden="true">←</span> ${escapeHtml(labels.back)}</a>
+            <div class="blog-card-meta">
+              <span class="blog-category">${escapeHtml(blogTagLabel(post.category, lang))}</span>
+              ${post.comingSoon
+                ? `<span class="blog-featured-label">${escapeHtml(labels.comingSoon)}</span>`
+                : `<time datetime="${escapeHtml(post.publishedAt)}">${escapeHtml(blogFormatDate(post.publishedAt, lang))}</time>
+                   <span aria-hidden="true">·</span>
+                   <span>${escapeHtml(content.readingTime)}</span>`}
+            </div>
+            <h1>${escapeHtml(content.title)}</h1>
+            <p class="lead">${escapeHtml(content.excerpt)}</p>
+            <div class="blog-card-tags">${interactiveTags}</div>
+          </div>
+        </header>
+        <div class="container blog-article-layout">
+          <div class="blog-article-body">${sectionsHtml}</div>
+          <aside class="blog-article-aside">
+            <span>${escapeHtml(labels.filterLabel)}</span>
+            <div class="blog-card-tags">${interactiveTags}</div>
+          </aside>
+        </div>
+      </article>
+      <section class="blog-related">
+        <div class="container">
+          <div class="blog-section-head"><h2>${escapeHtml(labels.related)}</h2></div>
+          <div class="blog-grid">${related.map((item) => blogCardMarkup(item, lang)).join("")}</div>
+        </div>
+      </section>
+    </main>`;
+  }
+
+  // --- Clean & copy assets to dist/ ---
+  fs.rmSync(DIST, { recursive: true, force: true });
+  fs.mkdirSync(DIST, { recursive: true });
+
+  for (const dir of ["assets", "css", "js", "_external"]) {
+    copyRecursive(dir);
+  }
+  for (const file of ["blog/blog.js", "blog/posts.js", "logo2.png", "favicon.ico", "robots.txt", "textos.txt", "textos-en.txt"]) {
+    copyRecursive(file);
+  }
+
+  // Copy 404.html (non-prerendered so ES/EN switcher works in-place)
+  const notFoundHtml = readText("404.html").replaceAll("v=20261202-phase2", `v=${BUILD_VERSION}`);
+  writeOut("404.html", notFoundHtml);
+
+  const sitemapEntries = [];
+  let pageCount = 0;
+
+  function addSitemapRoute(subPath, priority, lastmod = "2026-12-02") {
+    sitemapEntries.push({
+      es: canonicalUrl("es", subPath),
+      en: canonicalUrl("en", subPath),
+      priority,
+      lastmod
+    });
+  }
+
+  function emitBilingualPage({ subPath, distRel, priority, lastmod, buildForLang }) {
+    for (const lang of ["es", "en"]) {
+      const texts = textsByLang[lang];
+      const spec = buildForLang(lang, texts);
+      const html = renderPageShell({ lang, subPath, texts, ...spec });
+      const outRel = lang === "en" ? path.posix.join("en", distRel) : distRel;
+      writeOut(outRel, html);
+      pageCount += 1;
+    }
+    if (priority) addSitemapRoute(subPath, priority, lastmod);
+  }
+
+  // 1. Home
+  emitBilingualPage({
+    subPath: "",
+    distRel: "index.html",
+    priority: "1.0",
+    buildForLang: (lang, texts) => ({
+      title: texts.home.metaTitle,
+      description: texts.home.metaDescription,
+      mainHtml: renderHomeMain(lang, texts),
+      jsonLd: {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "Organization",
+            "name": "Kairós IA",
+            "url": SITE_ORIGIN,
+            "logo": `${SITE_ORIGIN}/logo2.png`,
+            "email": "info@kairosia.digital"
+          },
+          {
+            "@type": "WebSite",
+            "name": "Kairós IA",
+            "url": canonicalUrl(lang, ""),
+            "inLanguage": lang
+          }
+        ]
+      }
+    })
+  });
+
+  // 2. Kaito
+  emitBilingualPage({
+    subPath: "kaito/",
+    distRel: "kaito/index.html",
+    priority: "0.9",
+    buildForLang: (lang, texts) => ({
+      title: texts.kaito.metaTitle,
+      description: texts.kaito.metaDescription,
+      mainHtml: renderKaitoMain(lang, texts)
+    })
+  });
+
+  // 3. Use cases (all 6)
+  for (const ucEs of textsByLang.es.useCases) {
+    emitBilingualPage({
+      subPath: `casos-de-uso/${ucEs.id}/`,
+      distRel: `casos-de-uso/${ucEs.id}/index.html`,
+      priority: "0.8",
+      buildForLang: (lang, texts) => {
+        const item = texts.useCases.find((u) => u.id === ucEs.id);
+        return {
+          title: `${item.title} | Kairós IA`,
+          description: item.microclaim || item.cardText || item.description,
+          mainHtml: renderUseCaseMain(lang, texts, item)
+        };
+      }
+    });
+  }
+
+  // 4. Contact
+  emitBilingualPage({
+    subPath: "contacto.html",
+    distRel: "contacto.html",
+    priority: "0.8",
+    buildForLang: (lang, texts) => ({
+      title: texts.contact.metaTitle,
+      description: texts.contact.lead,
+      mainHtml: renderContactMain(lang, texts)
+    })
+  });
+
+  // 5. Ethics by Design
+  emitBilingualPage({
+    subPath: "ethic-by-design.html",
+    distRel: "ethic-by-design.html",
+    priority: "0.7",
+    buildForLang: (lang, texts) => ({
+      title: texts.ethic.metaTitle,
+      description: texts.ethic.lead,
+      mainHtml: renderEthicMain(lang, texts)
+    })
+  });
+
+  // 6. About
+  emitBilingualPage({
+    subPath: "quienes-somos.html",
+    distRel: "quienes-somos.html",
+    priority: "0.6",
+    buildForLang: (lang, texts) => {
+      const about = mergeDeep(DEFAULT_ABOUT, texts.about || {});
+      return {
+        title: about.metaTitle,
+        description: String(about.lead || "").split("\n")[0],
+        mainHtml: renderAboutMain(lang, texts)
+      };
+    }
+  });
+
+  // 7. Legal pages (Terms & Privacy)
+  for (const legalFile of ["terminos.html", "privacidad.html"]) {
+    emitBilingualPage({
+      subPath: legalFile,
+      distRel: legalFile,
+      priority: "0.3",
+      buildForLang: (lang) => {
+        const entry = legalData[lang][legalFile];
+        return {
+          title: entry.title,
+          description: entry.description,
+          mainHtml: `<main>\n${entry.html}\n    </main>`
+        };
+      }
+    });
+  }
+
+  // 8. Blog index
+  emitBilingualPage({
+    subPath: "blog/",
+    distRel: "blog/index.html",
+    priority: "0.8",
+    buildForLang: (lang) => ({
+      title: blogData.ui[lang].metaTitle,
+      description: blogData.ui[lang].metaDescription,
+      includeBlogAssets: true,
+      mainHtml: renderBlogIndexMain(lang)
+    })
+  });
+
+  // 9. Clean static blog article pages
+  for (const post of blogData.posts) {
+    emitBilingualPage({
+      subPath: `blog/${post.slug}/`,
+      distRel: `blog/${post.slug}/index.html`,
+      priority: "0.7",
+      lastmod: post.publishedAt,
+      buildForLang: (lang) => {
+        const content = post.content[lang] || post.content.es;
+        const ogImg = post.coverImage ? `${SITE_ORIGIN}${blogAssetPath(post.coverImage)}` : DEFAULT_OG_IMAGE;
+        return {
+          title: `${content.title} | Kairós IA`,
+          description: content.excerpt,
+          ogType: "article",
+          ogImage: ogImg,
+          publishedTime: post.publishedAt,
+          includeBlogAssets: true,
+          mainHtml: renderBlogArticleMain(post, lang),
+          jsonLd: {
+            "@context": "https://schema.org",
+            "@type": "Article",
+            "headline": content.title,
+            "description": content.excerpt,
+            "datePublished": post.publishedAt,
+            "inLanguage": lang,
+            "image": [ogImg],
+            "author": { "@type": "Organization", "name": "Kairós IA" },
+            "publisher": {
+              "@type": "Organization",
+              "name": "Kairós IA",
+              "logo": { "@type": "ImageObject", "url": `${SITE_ORIGIN}/logo2.png` }
+            },
+            "mainEntityOfPage": canonicalUrl(lang, `blog/${post.slug}/`)
+          }
+        };
+      }
+    });
+  }
+
+  // 10. Backwards-compatible blog/articulo.html fallback (noindex)
+  emitBilingualPage({
+    subPath: "blog/articulo.html",
+    distRel: "blog/articulo.html",
+    priority: null,
+    buildForLang: (lang) => ({
+      title: blogData.ui[lang].metaTitle,
+      description: blogData.ui[lang].metaDescription,
+      noindex: true,
+      includeBlogAssets: true,
+      mainHtml: `<main data-blog-article></main>\n    <noscript><p class="blog-noscript">${lang === "en" ? "Enable JavaScript to read this blog post." : "Activa JavaScript para leer esta entrada del blog."}</p></noscript>`
+    })
+  });
+
+  // 11. Generate dist/sitemap.xml with hreflang alternates
+  const urlBlocks = sitemapEntries.flatMap(({ es, en, priority, lastmod }) => {
+    const alts = [
+      `    <xhtml:link rel="alternate" hreflang="es" href="${escapeHtml(es)}"/>`,
+      `    <xhtml:link rel="alternate" hreflang="en" href="${escapeHtml(en)}"/>`,
+      `    <xhtml:link rel="alternate" hreflang="x-default" href="${escapeHtml(es)}"/>`
+    ].join("\n");
+    return [es, en].map((loc) => `  <url>\n    <loc>${escapeHtml(loc)}</loc>\n${alts}\n    <lastmod>${lastmod}</lastmod>\n    <priority>${priority}</priority>\n  </url>`);
+  }).join("\n");
+
+  const sitemapXml = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"\n        xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${urlBlocks}\n</urlset>\n`;
+  writeOut("sitemap.xml", sitemapXml);
+
+  const elapsed = Date.now() - t0;
+  console.log(`Pre-rendered ${pageCount} HTML pages (+ 404.html + sitemap.xml with ${sitemapEntries.length * 2} URLs) into dist/ in ${elapsed} ms`);
+}
+
+main();

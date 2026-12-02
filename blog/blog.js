@@ -111,6 +111,32 @@
     return document.documentElement.lang === "en" ? "en" : "es";
   }
 
+  function isPrerendered() {
+    return document.body.dataset.prerendered === "true";
+  }
+
+  function langPrefix() {
+    return isPrerendered() && language() === "en" ? "/en" : "";
+  }
+
+  function blogBase() {
+    return isPrerendered() ? `${langPrefix()}/blog/` : "";
+  }
+
+  function resolveAsset(path) {
+    const raw = String(path || "");
+    if (isPrerendered() && raw.startsWith("../assets/")) return `/${raw.slice(3)}`;
+    return raw;
+  }
+
+  function articleHref(slug) {
+    return isPrerendered() ? `${blogBase()}${encodeURIComponent(slug)}/` : `articulo.html?slug=${encodeURIComponent(slug)}`;
+  }
+
+  function blogIndexHref(query = "") {
+    return isPrerendered() ? `${blogBase()}${query ? `?${query}` : ""}` : `index.html${query ? `?${query}` : ""}`;
+  }
+
   function copy() {
     return ui[language()];
   }
@@ -141,7 +167,10 @@
 
   function safeHref(value) {
     const href = String(value || "").trim();
-    if (/^https?:\/\//i.test(href) || /^(?:\.\.?\/|#)/.test(href)) return href;
+    if (isPrerendered() && href.startsWith("../")) {
+      return `${langPrefix()}/${href.slice(3)}`;
+    }
+    if (/^https?:\/\//i.test(href) || /^(?:\.\.?\/|\/|#)/.test(href)) return href;
     return "#";
   }
 
@@ -202,7 +231,7 @@
   function tagsMarkup(tags, interactive = false) {
     return tags.map((tag) => {
       const label = escapeHtml(tagLabel(tag));
-      if (interactive) return `<a class="blog-tag" href="index.html?tag=${encodeURIComponent(tag)}">${label}</a>`;
+      if (interactive) return `<a class="blog-tag" href="${blogIndexHref(`tag=${encodeURIComponent(tag)}`)}">${label}</a>`;
       return `<span class="blog-tag">${label}</span>`;
     }).join("");
   }
@@ -212,7 +241,7 @@
     const labels = copy();
     return `
       <article class="blog-card${post.featured ? " is-featured" : ""}">
-        ${post.coverImage ? `<figure class="blog-card-visual${post.coverImageFit === "contain" ? " is-contain" : ""}"><img src="${escapeHtml(post.coverImage)}" alt="${escapeHtml(content.coverAlt || content.title)}" loading="lazy"></figure>` : ""}
+        ${post.coverImage ? `<figure class="blog-card-visual${post.coverImageFit === "contain" ? " is-contain" : ""}"><img src="${escapeHtml(resolveAsset(post.coverImage))}" alt="${escapeHtml(content.coverAlt || content.title)}" loading="lazy"></figure>` : ""}
         <div class="blog-card-topline">
           <span class="blog-category">${escapeHtml(tagLabel(post.category))}</span>
           ${post.comingSoon
@@ -229,7 +258,7 @@
         <h2>${escapeHtml(content.title)}</h2>
         <p>${escapeHtml(content.excerpt)}</p>
         <div class="blog-card-tags" aria-label="${escapeHtml(labels.filterLabel)}">${tagsMarkup(post.tags)}</div>
-        <a class="blog-card-link" href="articulo.html?slug=${encodeURIComponent(post.slug)}">
+        <a class="blog-card-link" href="${articleHref(post.slug)}">
           ${escapeHtml(labels.readArticle)} <span aria-hidden="true">→</span>
         </a>
       </article>
@@ -299,6 +328,8 @@
     if (!root) return;
     const search = root.querySelector("[data-blog-search]");
     const clear = root.querySelector("[data-blog-clear]");
+    if (!search || !clear || search.dataset.ready === "true") return;
+    search.dataset.ready = "true";
 
     search.addEventListener("input", (event) => {
       state.query = event.target.value.trimStart();
@@ -330,6 +361,15 @@
     const labels = copy();
     const validTags = new Set(["all", ...availableTags()]);
     if (!validTags.has(state.tag)) state.tag = "all";
+
+    if (isPrerendered() && root.querySelector("[data-blog-search]")) {
+      bindIndexControls();
+      if (state.query || state.tag !== "all") {
+        root.querySelector("[data-blog-search]").value = state.query;
+        updateIndexResults();
+      }
+      return;
+    }
 
     document.title = labels.metaTitle;
     const description = document.querySelector('meta[name="description"]');
@@ -380,7 +420,7 @@
             <h2>${escapeHtml(labels.contactTitle)}</h2>
             <p>${escapeHtml(labels.contactText)}</p>
           </div>
-          <a class="btn" href="../contacto.html">${escapeHtml(labels.contactButton)}</a>
+          <a class="btn" href="${isPrerendered() ? `${langPrefix()}/contacto.html` : "../contacto.html"}">${escapeHtml(labels.contactButton)}</a>
         </div>
       </section>
     `;
@@ -395,7 +435,7 @@
         ${section.heading ? `<h2>${escapeHtml(section.heading)}</h2>` : ""}
         ${section.image ? `
           <figure class="blog-article-figure">
-            <img src="${escapeHtml(section.image)}" alt="${escapeHtml(section.imageAlt || section.heading)}" loading="lazy">
+            <img src="${escapeHtml(resolveAsset(section.image))}" alt="${escapeHtml(section.imageAlt || section.heading)}" loading="lazy">
             ${section.imageCaption ? `<figcaption>${escapeHtml(section.imageCaption)}</figcaption>` : ""}
           </figure>
         ` : ""}
@@ -408,6 +448,7 @@
   function renderArticle() {
     const root = document.querySelector("[data-blog-article]");
     if (!root) return;
+    if (isPrerendered() && root.dataset.prerenderedSlug && root.children.length > 0) return;
     const labels = copy();
     const slug = new URLSearchParams(window.location.search).get("slug") || "";
     const post = posts.find((entry) => entry.slug === slug);
@@ -420,7 +461,7 @@
             <span class="eyebrow">404</span>
             <h1>${escapeHtml(labels.notFoundTitle)}</h1>
             <p class="lead">${escapeHtml(labels.notFoundText)}</p>
-            <a class="btn" href="index.html">${escapeHtml(labels.back)}</a>
+            <a class="btn" href="${blogIndexHref()}">${escapeHtml(labels.back)}</a>
           </div>
         </section>
       `;
@@ -437,7 +478,7 @@
       <article class="blog-article">
         <header class="blog-article-hero">
           <div class="container blog-article-hero-inner">
-            <a class="blog-back" href="index.html"><span aria-hidden="true">←</span> ${escapeHtml(labels.back)}</a>
+            <a class="blog-back" href="${blogIndexHref()}"><span aria-hidden="true">←</span> ${escapeHtml(labels.back)}</a>
             <div class="blog-card-meta">
               <span class="blog-category">${escapeHtml(tagLabel(post.category))}</span>
               ${post.comingSoon

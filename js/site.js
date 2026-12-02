@@ -1686,7 +1686,7 @@ function renderContact() {
             </div>
             <span class="form-dots" aria-hidden="true">•••</span>
           </div>
-          <form class="demo-form" data-demo-form>
+          <form class="demo-form" data-demo-form data-msg-sending="${escapeHtml(formLabels.sending)}" data-msg-status="${escapeHtml(formLabels.status)}" data-msg-error="${escapeHtml(formLabels.error)}">
             <div class="hp-field" aria-hidden="true"><label>Website<input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
             <div class="form-grid">
               <label>
@@ -1981,13 +1981,15 @@ function initWhatDoesMenu() {
 
     const toggle = menu.querySelector(".nav-dropdown-toggle");
     const panel = menu.querySelector(".nav-dropdown-panel");
-    const assistantLink = menu.querySelector("[data-assistant-link]");
-    const caseLinks = menu.querySelector("[data-case-links]");
-    menu.querySelector("[data-does-label]").textContent = uiText().nav.does;
-    menu.querySelector("[data-cases-label]").textContent = currentLanguage === "en" ? "Use cases" : "Casos de uso";
-    assistantLink.textContent = currentLanguage === "en" ? "Intelligent Platform" : "Plataforma Inteligente";
-    assistantLink.href = `${rootPath()}/index.html#casos-de-uso`;
-    caseLinks.innerHTML = (siteTexts.useCases || []).map((item) => `<a href="${rootPath()}/${pageHref(item.slug)}">${escapeHtml(item.title)}</a>`).join("");
+    if (!isPrerenderedPage()) {
+      const assistantLink = menu.querySelector("[data-assistant-link]");
+      const caseLinks = menu.querySelector("[data-case-links]");
+      menu.querySelector("[data-does-label]").textContent = uiText().nav.does;
+      menu.querySelector("[data-cases-label]").textContent = currentLanguage === "en" ? "Use cases" : "Casos de uso";
+      assistantLink.textContent = currentLanguage === "en" ? "Intelligent Platform" : "Plataforma Inteligente";
+      assistantLink.href = `${rootPath()}/index.html#casos-de-uso`;
+      caseLinks.innerHTML = (siteTexts.useCases || []).map((item) => `<a href="${rootPath()}/${pageHref(item.slug)}">${escapeHtml(item.title)}</a>`).join("");
+    }
 
     if (menu.dataset.ready === "true") return;
     menu.dataset.ready = "true";
@@ -2046,10 +2048,12 @@ function initMobileNavigation() {
     if (!toggle || !links || toggle.dataset.ready === "true") return;
 
     toggle.dataset.ready = "true";
+    const openLabel = () => toggle.dataset.openLabel || uiText().aria.openMenu;
+    const closeLabel = () => toggle.dataset.closeLabel || uiText().aria.closeMenu;
     const close = () => {
       nav.classList.remove("menu-open");
       toggle.setAttribute("aria-expanded", "false");
-      toggle.setAttribute("aria-label", uiText().aria.openMenu);
+      toggle.setAttribute("aria-label", openLabel());
       const symbol = toggle.querySelector(".menu-glyph");
       if (symbol) symbol.textContent = "☰";
     };
@@ -2057,7 +2061,7 @@ function initMobileNavigation() {
     toggle.addEventListener("click", () => {
       const isOpen = nav.classList.toggle("menu-open");
       toggle.setAttribute("aria-expanded", String(isOpen));
-      toggle.setAttribute("aria-label", isOpen ? uiText().aria.closeMenu : uiText().aria.openMenu);
+      toggle.setAttribute("aria-label", isOpen ? closeLabel() : openLabel());
       const symbol = toggle.querySelector(".menu-glyph");
       if (symbol) symbol.textContent = isOpen ? "×" : "☰";
     });
@@ -2081,8 +2085,11 @@ function initDemoForm() {
     const status = form.querySelector("[data-form-status]");
     const submit = form.querySelector('button[type="submit"]');
     const data = new FormData(form);
+    const msgSending = form.dataset.msgSending || uiText().form.sending;
+    const msgStatus = form.dataset.msgStatus || uiText().form.status;
+    const msgError = form.dataset.msgError || uiText().form.error;
 
-    if (status) status.textContent = uiText().form.sending;
+    if (status) status.textContent = msgSending;
     if (submit) submit.disabled = true;
 
     try {
@@ -2102,14 +2109,14 @@ function initDemoForm() {
 
       const result = await response.json().catch(() => ({}));
       if (!response.ok || result.error) {
-        throw new Error(result.error || uiText().form.error);
+        throw new Error(result.error || msgError);
       }
 
-      if (status) status.textContent = uiText().form.status;
+      if (status) status.textContent = msgStatus;
       form.reset();
     } catch (error) {
       if (status) {
-        status.textContent = uiText().form.error;
+        status.textContent = msgError;
       }
     } finally {
       if (submit) submit.disabled = false;
@@ -2374,8 +2381,32 @@ function parseTextFile(raw) {
   return JSON.parse(raw.replace(/^\uFEFF/, ""));
 }
 
+function isPrerenderedPage() {
+  return document.body.dataset.prerendered === "true";
+}
+
+function prerenderAlternateHref(language) {
+  const link = document.querySelector(`link[rel="alternate"][hreflang="${language}"]`);
+  return link ? link.getAttribute("href") || "" : "";
+}
+
 function resolveInitialLanguage() {
   const urlLanguage = normalizeLanguage(new URLSearchParams(location.search).get("lang"));
+  if (isPrerenderedPage()) {
+    const pageLang = normalizeLanguage(document.body.dataset.pageLang || document.documentElement.lang) || "es";
+    if (urlLanguage && urlLanguage !== pageLang) {
+      localStorage.setItem(LANGUAGE_STORAGE_KEY, urlLanguage);
+      const altHref = prerenderAlternateHref(urlLanguage);
+      if (altHref) {
+        const dest = new URL(altHref, location.href);
+        if (dest.pathname !== location.pathname) {
+          location.replace(`${dest.pathname}${location.hash}`);
+        }
+      }
+    }
+    return pageLang;
+  }
+
   if (urlLanguage) {
     localStorage.setItem(LANGUAGE_STORAGE_KEY, urlLanguage);
     return urlLanguage;
@@ -2398,6 +2429,18 @@ function resolveInitialLanguage() {
 async function setLanguage(language, persist = false) {
   const nextLanguage = normalizeLanguage(language) || "es";
   if (persist) localStorage.setItem(LANGUAGE_STORAGE_KEY, nextLanguage);
+  if (isPrerenderedPage()) {
+    const altHref = prerenderAlternateHref(nextLanguage);
+    if (altHref) {
+      const dest = new URL(altHref, location.href);
+      if (dest.pathname !== location.pathname) {
+        location.href = `${dest.pathname}${location.hash}`;
+        return;
+      }
+      initLanguageSwitcher();
+      return;
+    }
+  }
   if (currentLanguage === nextLanguage && lastLoadedTextFile === currentTextFile()) {
     initLanguageSwitcher();
     return;
@@ -2448,6 +2491,18 @@ async function boot() {
   if ("scrollRestoration" in window.history) window.history.scrollRestoration = "manual";
   currentLanguage = resolveInitialLanguage();
   setDocumentLanguage();
+  if (isPrerenderedPage()) {
+    initLanguageSwitcher();
+    initWhatDoesMenu();
+    initFloatingHeader();
+    initMobileNavigation();
+    initIntroVideo();
+    initDemoForm();
+    initBenefitCards();
+    initHashNavigation();
+    markActiveNavigation();
+    return;
+  }
   await loadTextsFromTxt();
   if (!lastLoadedText) renderAll();
   if (isLocalDevEnvironment()) {
