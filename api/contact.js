@@ -12,10 +12,13 @@ module.exports = async (req, res) => {
     return res.status(405).json({ error: 'Method not allowed' });
   }
 
-  const { name, email, company, category, message } = req.body || {};
+  const { name, email, company, category, message, lang } = req.body || {};
+  const isEn = String(lang || '').toLowerCase().startsWith('en');
 
   if (!name || !email) {
-    return res.status(400).json({ error: 'Faltan campos obligatorios: nombre y email' });
+    return res.status(400).json({
+      error: isEn ? 'Missing required fields: name and email' : 'Faltan campos obligatorios: nombre y email'
+    });
   }
 
   try {
@@ -28,7 +31,9 @@ module.exports = async (req, res) => {
     if (!RESEND_API_KEY) {
       return res.status(200).json({
         success: true,
-        message: 'MODO SIMULACIÓN: Configura la RESEND_API_KEY en Vercel para activar el envío real.'
+        message: isEn
+          ? 'SIMULATION MODE: Configure RESEND_API_KEY on Vercel to enable live email delivery.'
+          : 'MODO SIMULACIÓN: Configura la RESEND_API_KEY en Vercel para activar el envío real.'
       });
     }
 
@@ -63,18 +68,21 @@ module.exports = async (req, res) => {
     const data = await response.json();
 
     if (response.ok) {
-      return res.status(200).json({ success: true, message: 'Email enviado correctamente' });
+      return res.status(200).json({
+        success: true,
+        message: isEn ? 'Email sent successfully' : 'Email enviado correctamente'
+      });
     } else {
       console.error('Resend API Error:', data);
       return res.status(response.status).json({
-        error: 'Error de la API de Resend',
-        details: data.message || 'Error desconocido',
+        error: isEn ? 'Resend API error' : 'Error de la API de Resend',
+        details: data.message || (isEn ? 'Unknown error' : 'Error desconocido'),
         v: '1.2'
       });
     }
   } catch (error) {
     return res.status(500).json({
-      error: 'Error interno del servidor',
+      error: isEn ? 'Internal server error' : 'Error interno del servidor',
       details: error.message
     });
   }

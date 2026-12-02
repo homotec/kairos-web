@@ -160,7 +160,7 @@ const DEFAULT_TEXTS = {
   },
   "common": {
     "brand": "Kairós IA",
-    "footerCopy": "Kairós IA - © 2026. ALL RIGHTS RESERVED.",
+    "footerCopy": "Kairós IA - © 2026. Todos los derechos reservados.",
     "termsLabel": "Términos",
     "privacyLabel": "Privacidad",
     "capabilityEyebrowSuffix": "Capacidad Kairós IA",
@@ -597,7 +597,7 @@ const DEFAULT_TEXTS = {
         {
           "title": "PGD · Plataforma de Gobernanza de Datos",
           "subtitle": "Una capa integrada para centralizar, estructurar y gobernar la información.",
-          "description": "Kairós cuenta con una PGD, su Plataforma de Gobernanza de Datos, integrada dentro de esta capacidad. PGD centraliza, estructura y gobierna la información, permitiendo además su control, monitorización, sanitación y explotación. No es solo un almacén de datos: proporciona una visión más completa sobre el dato y facilita que la información pueda utilizarse de forma coherente y transversal.",
+          "description": "Kairós cuenta con una PGD, su Plataforma de Gobernanza de Datos, integrada dentro de esta capacidad. PGD centraliza, estructura y gobierna la información, permitiendo además su control, monitorización, depuración y explotación. No es solo un almacén de datos: proporciona una visión más completa sobre el dato y facilita que la información pueda utilizarse de forma coherente y transversal.",
           "image": "assets/casos-de-uso/informacion-decision/pgd-plataforma-gobernanza-datos.png",
           "caption": "Gobernanza, estructura y control de la información empresarial.",
           "alt": "Pantalla de Kairós IA con plataforma de gobernanza de datos e información estructurada.",
@@ -651,7 +651,7 @@ const DEFAULT_TEXTS = {
     "eyebrow": "Solicitar demo",
     "title": "Cuéntanos qué necesitas y te mostramos cómo puede ayudarte Kairós.",
     "lead": "Completa el formulario y prepararemos una reunión orientada a tus documentos, procesos, aplicaciones y necesidades de automatización.",
-    "cardEyebrow": "Kairós IA Contact",
+    "cardEyebrow": "Contacto Kairós IA",
     "cardText": "Un asistente empresarial preparado para comprender la información de tu negocio, automatizar procesos y ayudar a tus equipos a trabajar y decidir mejor.",
     "benefitsEyebrow": "Por qué elegir Kairós IA",
     "benefitsTitle": "Beneficios que se traducen en operación diaria."
@@ -936,7 +936,7 @@ const DEFAULT_TEXTS = {
         {
           "icon": "database",
           "title": "PGD · Plataforma de Gobernanza de Datos",
-          "text": "Centraliza, estructura y gobierna la información, permitiendo su control, monitorización, sanitación y explotación."
+          "text": "Centraliza, estructura y gobierna la información, permitiendo su control, monitorización, depuración y explotación."
         },
         {
           "icon": "dashboard",
@@ -963,8 +963,6 @@ const DEFAULT_TEXTS = {
     }
   }
 };
-const INLINE_ASSETS = window.KAIROS_INLINE_ASSETS || {};
-
 let siteTexts = clone(DEFAULT_TEXTS);
 let lastLoadedText = "";
 let lastLoadedTextFile = "";
@@ -977,17 +975,18 @@ const SUPPORTED_LANGUAGES = ["es", "en"];
 
 const DEFAULT_UI = {
   nav: {
-    home: "Home",
+    home: "Inicio",
     what: "Qué es Kairós",
     does: "Conoce Kairós",
     kaito: "Conoce Kaito",
     benefits: "Beneficios",
-    ethic: "Ethic by design",
+    ethic: "Ethics by Design",
     blog: "Blog",
     demo: "Solicitar demo"
   },
   footer: {
     about: "¿Quiénes somos?",
+    ethic: "Ethics by Design",
     terms: "Términos",
     privacy: "Privacidad"
   },
@@ -996,7 +995,8 @@ const DEFAULT_UI = {
     combinedProcess: "Proceso combinado",
     nextEyebrow: "Siguiente paso",
     nextTitle: "Analizamos cómo encaja este caso de uso en tu operativa.",
-    nextButton: "Solicitar demo"
+    nextButton: "Solicitar demo",
+    galleryTitleFallback: "Una visión unificada para consultar, controlar y decidir."
   },
   form: {
     eyebrow: "Formulario",
@@ -1005,14 +1005,18 @@ const DEFAULT_UI = {
     name: "Nombre",
     namePlaceholder: "Nombre completo",
     email: "Email",
+    emailPlaceholder: "email@empresa.com",
     company: "Empresa",
     companyPlaceholder: "Nombre de tu empresa",
     category: "Categoría",
     message: "Mensaje",
     messagePlaceholder: "Describe los requerimientos específicos del sistema...",
     privacy: "Al enviar esta solicitud, confirmo que acepto la política de privacidad.",
+    privacyLinkText: "Ver política de privacidad",
     submit: "Enviar solicitud",
+    sending: "Enviando solicitud…",
     status: "Solicitud registrada en la web. Te contactaremos para coordinar la demo.",
+    error: "No se ha podido enviar la solicitud. Inténtalo de nuevo o contacta con nosotros por email.",
     options: [
       "Solicitar demo técnica",
       "Digitalización inteligente",
@@ -1022,6 +1026,21 @@ const DEFAULT_UI = {
       "Integraciones",
       "Información y decisión"
     ]
+  },
+  aria: {
+    mainNav: "Navegación principal",
+    openMenu: "Abrir menú",
+    closeMenu: "Cerrar menú",
+    legalNav: "Información legal",
+    heroVisual: "Panel visual Kairós IA",
+    heroVideo: "Vídeo corporativo de Kairós IA con controles de reproducción, volumen y pantalla completa",
+    benefitDetailSuffix: "Ver detalle del beneficio.",
+    ethicDiagram: "Diagrama Ethics by Design de Kairós IA",
+    ethicImageAlt: "Kairós IA Ethics by Design"
+  },
+  kaitoLinks: {
+    decisionCase: "Ver caso de uso: Información y decisión",
+    ethicPage: "Conoce nuestros principios de Ethics by Design"
   }
 };
 
@@ -1029,7 +1048,7 @@ const DEFAULT_ABOUT = {
   metaTitle: "¿Quiénes somos? | Kairós IA",
   eyebrow: "Quiénes somos",
   title: "Tecnología, conocimiento de negocio y capacidad de desarrollo trabajando juntos.",
-  lead: "Serra-tech Europe y Homotec Servicios Informáticos SLU llevamos tiempo colaborando bajo un modelo de Joint Venture, uniendo experiencia, conocimiento de negocio y capacidad tecnológica para desarrollar soluciones conjuntas. Fruto de esta colaboración nace una de nuestras principales spin-off: Kairós IA, el primer agente empresarial de back office diseñado para adaptarse a los procesos, aplicaciones y necesidades reales de cada negocio.",
+  lead: "Serra-Tech Europe y Homotec Servicios Informáticos SLU llevamos tiempo colaborando bajo un modelo de Joint Venture, uniendo experiencia, conocimiento de negocio y capacidad tecnológica para desarrollar soluciones conjuntas. Fruto de esta colaboración nace una de nuestras principales spin-off: Kairós IA, el primer agente empresarial de back office diseñado para adaptarse a los procesos, aplicaciones y necesidades reales de cada negocio.",
   cards: [
     {
       number: "01",
@@ -1044,7 +1063,7 @@ const DEFAULT_ABOUT = {
       title: "Una alianza preparada para evolucionar",
       paragraphs: [
         "La Joint Venture amplía nuestra capacidad para abordar proyectos de desarrollo de software, integración de sistemas, gobernanza del dato, automatización e Inteligencia Artificial, desde soluciones específicas hasta iniciativas transversales.",
-        "Este marco ha permitido evolucionar soluciones como Kairós IA y otras iniciativas tecnológicas de Serra-tech, con una filosofía común: crear soluciones escalables, sostenibles y capaces de crecer con cada cliente."
+        "Este marco ha permitido evolucionar soluciones como Kairós IA y otras iniciativas tecnológicas de Serra-Tech, con una filosofía común: crear soluciones escalables, sostenibles y capaces de crecer con cada cliente."
       ]
     },
     {
@@ -1056,7 +1075,7 @@ const DEFAULT_ABOUT = {
       ]
     }
   ],
-  claimBrand: "Serra-tech Europe + Homotec",
+  claimBrand: "Serra-Tech Europe + Homotec",
   claimText: "Dos capacidades. Una misma visión: hacer que la tecnología trabaje para tu negocio."
 };
 
@@ -1074,8 +1093,8 @@ function assetUrl(path) {
     ? "20261118-video-corporativo-es"
     : assetPath === "assets/kaito/video-kaito-agente-ia-16x9.mp4"
       ? "20261118-kaito-video"
-      : "20260812-1549";
-  return INLINE_ASSETS[assetPath] || `${rootPath()}/${escapeHtml(assetPath)}?v=${assetVersion}`;
+      : "20261202-phase1";
+  return `${rootPath()}/${escapeHtml(assetPath)}?v=${assetVersion}`;
 }
 
 function escapeHtml(value) {
@@ -1190,8 +1209,9 @@ function BenefitFlipCard(item, index) {
   const title = item.title || item.text || "";
   const backTitle = item.backTitle || title;
   const description = item.description || item.text || "";
+  const detailSuffix = uiText().aria.benefitDetailSuffix;
   return `
-    <article class="benefit-card" tabindex="0" role="button" aria-pressed="false" aria-label="${escapeHtml(title)}. Ver detalle del beneficio." data-benefit-card>
+    <article class="benefit-card" tabindex="0" role="button" aria-pressed="false" aria-label="${escapeHtml(title)}. ${escapeHtml(detailSuffix)}" data-benefit-card>
       <div class="benefit-card-inner">
         <div class="benefit-face benefit-front">
           <span class="benefit-number">${escapeHtml(number)}</span>
@@ -1293,11 +1313,11 @@ function renderHome() {
             <a class="btn secondary" href="#que-hace-kaito">${icon("psychology")}${escapeHtml(h.secondaryButton)}</a>
           </div>
         </div>
-        <div class="hero-visual" aria-label="Panel visual Kairós IA">
+        <div class="hero-visual" aria-label="${escapeHtml(uiText().aria.heroVisual)}">
           <div class="tech-card assistant-panel">
             <span class="corner-b"></span><span class="corner-c"></span>
             <div class="assistant-screen video-screen">
-              <video class="hero-video" data-intro-video controls playsinline preload="metadata" controlslist="nodownload" poster="${assetUrl("assets/hero-principal.png")}" aria-label="Vídeo corporativo de Kairós IA con controles de reproducción, volumen y pantalla completa">
+              <video class="hero-video" data-intro-video controls playsinline preload="metadata" controlslist="nodownload" poster="${assetUrl("assets/hero-principal.png")}" aria-label="${escapeHtml(uiText().aria.heroVideo)}">
                 <source src="${assetUrl("assets/videos/video-home-kairos.mp4")}" type="video/mp4">
               </video>
             </div>
@@ -1395,7 +1415,7 @@ function renderKaitoPage() {
           </div>
         </div>
         <figure class="kaito-hero-visual">
-          <video class="kaito-hero-video" data-intro-video controls playsinline preload="metadata" controlslist="nodownload" aria-label="${escapeHtml(k.heroVideoAlt)}">
+          <video class="kaito-hero-video" data-intro-video controls playsinline preload="metadata" controlslist="nodownload" poster="${assetUrl("assets/kaito/kaito-dashboard-grupo-nevaro.png")}" aria-label="${escapeHtml(k.heroVideoAlt)}">
             <source src="${assetUrl("assets/kaito/video-kaito-agente-ia-16x9.mp4")}" type="video/mp4">
           </video>
           ${k.heroVideoCta ? `<figcaption class="hero-video-cta kaito-video-cta">${escapeHtml(k.heroVideoCta)}</figcaption>` : ""}
@@ -1446,6 +1466,12 @@ function renderKaitoPage() {
             </div>
           </div>
         </div>
+        <div class="kaito-contextual-link">
+          <a class="use-case-link" href="${root}/casos-de-uso/informacion-decision/index.html">
+            <span>${escapeHtml(uiText().kaitoLinks.decisionCase)}</span>
+            ${icon("arrow_forward")}
+          </a>
+        </div>
       </div>
     </section>
 
@@ -1495,6 +1521,10 @@ function renderKaitoPage() {
             <div class="kaito-governance-controls">
               ${(k.governanceControls || []).map((control) => `<span>${icon("check_circle")}${escapeHtml(control)}</span>`).join("")}
             </div>
+            <a class="use-case-link kaito-ethic-link" href="${root}/ethic-by-design.html">
+              <span>${escapeHtml(uiText().kaitoLinks.ethicPage)}</span>
+              ${icon("arrow_forward")}
+            </a>
           </div>
           <div class="kaito-governance-main">
             <div class="kaito-governance-questions">
@@ -1565,7 +1595,7 @@ function useCaseGallery(useCase) {
   const items = useCase.galleryItems;
   if (!Array.isArray(items) || !items.length) return "";
   const eyebrow = useCase.galleryEyebrow || useCase.title;
-  const title = useCase.galleryTitle || "Una visión unificada para consultar, controlar y decidir.";
+  const title = useCase.galleryTitle || uiText().useCase.galleryTitleFallback;
   const intro = useCase.galleryIntro || "";
   return `
     <section class="section-tight use-case-gallery-section">
@@ -1666,7 +1696,7 @@ function renderContact() {
               </label>
               <label>
                 <span>${escapeHtml(formLabels.email)} <strong>*</strong></span>
-                <input type="email" name="email" autocomplete="email" placeholder="email@empresa.com" required>
+                <input type="email" name="email" autocomplete="email" placeholder="${escapeHtml(formLabels.emailPlaceholder)}" required>
               </label>
             </div>
             <label>
@@ -1686,7 +1716,7 @@ function renderContact() {
             <div class="form-footer">
               <label class="privacy-check">
                 <input type="checkbox" name="privacidad" required>
-                <span>${escapeHtml(formLabels.privacy)} <a href="${rootPath()}/privacidad.html">${currentLanguage === "en" ? "Read privacy policy" : "Ver política de privacidad"}</a>.</span>
+                <span>${escapeHtml(formLabels.privacy)} <a href="${rootPath()}/privacidad.html">${escapeHtml(formLabels.privacyLinkText)}</a>.</span>
               </label>
               <button class="btn submit-btn" type="submit">${escapeHtml(formLabels.submit)} ${icon("arrow_forward")}</button>
             </div>
@@ -1731,9 +1761,9 @@ function renderEthic() {
             <a class="btn secondary" href="index.html#beneficios">${icon("arrow_back")}${escapeHtml(siteTexts.home.benefitsEyebrow)}</a>
           </div>
         </div>
-        <aside class="tech-card ethic-visual-card" aria-label="Diagrama Ethics by Design de Kair&oacute;s IA" style="${heroImageStyle}">
+        <aside class="tech-card ethic-visual-card" aria-label="${escapeHtml(uiText().aria.ethicDiagram)}" style="${heroImageStyle}">
           <span class="corner-b"></span><span class="corner-c"></span>
-          <img src="${assetUrl(e.heroImage || "assets/ethics/ethic-7-explanation.png")}" alt="Kair&oacute;s IA Ethics by Design" loading="lazy" class="ethic-hero-image">
+          <img src="${assetUrl(e.heroImage || "assets/ethics/ethic-7-explanation.png")}" alt="${escapeHtml(uiText().aria.ethicImageAlt)}" loading="lazy" class="ethic-hero-image">
         </aside>
       </div>
     </section>
@@ -1851,7 +1881,8 @@ function renderLegalPage() {
   const translations = window.KAIROS_LEGAL_TRANSLATIONS;
   if (!translations) return;
 
-  const page = location.pathname.split("/").pop() || "index.html";
+  let page = location.pathname.split("/").pop() || "index.html";
+  if (page && !page.includes(".")) page = `${page}.html`;
   const translation = translations[page];
   if (!translation) return;
 
@@ -1935,7 +1966,7 @@ function initWhatDoesMenu() {
     menu.querySelector("[data-cases-label]").textContent = currentLanguage === "en" ? "Use cases" : "Casos de uso";
     assistantLink.textContent = currentLanguage === "en" ? "Intelligent Platform" : "Plataforma Inteligente";
     assistantLink.href = `${rootPath()}/index.html#casos-de-uso`;
-    caseLinks.innerHTML = visibleUseCases().map((item) => `<a href="${rootPath()}/${pageHref(item.slug)}">${escapeHtml(item.title)}</a>`).join("");
+    caseLinks.innerHTML = (siteTexts.useCases || []).map((item) => `<a href="${rootPath()}/${pageHref(item.slug)}">${escapeHtml(item.title)}</a>`).join("");
 
     if (menu.dataset.ready === "true") return;
     menu.dataset.ready = "true";
@@ -1997,6 +2028,7 @@ function initMobileNavigation() {
     const close = () => {
       nav.classList.remove("menu-open");
       toggle.setAttribute("aria-expanded", "false");
+      toggle.setAttribute("aria-label", uiText().aria.openMenu);
       const symbol = toggle.querySelector(".menu-glyph");
       if (symbol) symbol.textContent = "☰";
     };
@@ -2004,11 +2036,14 @@ function initMobileNavigation() {
     toggle.addEventListener("click", () => {
       const isOpen = nav.classList.toggle("menu-open");
       toggle.setAttribute("aria-expanded", String(isOpen));
+      toggle.setAttribute("aria-label", isOpen ? uiText().aria.closeMenu : uiText().aria.openMenu);
       const symbol = toggle.querySelector(".menu-glyph");
       if (symbol) symbol.textContent = isOpen ? "×" : "☰";
     });
 
-    links.querySelectorAll("a").forEach((link) => link.addEventListener("click", close));
+    links.addEventListener("click", (event) => {
+      if (event.target.closest("a")) close();
+    });
     window.addEventListener("resize", () => {
       if (window.innerWidth > 900) close();
     });
@@ -2026,7 +2061,7 @@ function initDemoForm() {
     const submit = form.querySelector('button[type="submit"]');
     const data = new FormData(form);
 
-    if (status) status.textContent = "Enviando solicitud…";
+    if (status) status.textContent = uiText().form.sending;
     if (submit) submit.disabled = true;
 
     try {
@@ -2038,20 +2073,21 @@ function initDemoForm() {
           email: data.get("email"),
           company: data.get("empresa"),
           category: data.get("categoria"),
-          message: data.get("mensaje")
+          message: data.get("mensaje"),
+          lang: currentLanguage
         })
       });
 
       const result = await response.json().catch(() => ({}));
       if (!response.ok || result.error) {
-        throw new Error(result.error || "No se pudo enviar la solicitud");
+        throw new Error(result.error || uiText().form.error);
       }
 
       if (status) status.textContent = uiText().form.status;
       form.reset();
     } catch (error) {
       if (status) {
-        status.textContent = "No se ha podido enviar la solicitud. Inténtalo de nuevo o contacta con nosotros por email.";
+        status.textContent = uiText().form.error;
       }
     } finally {
       if (submit) submit.disabled = false;
@@ -2116,6 +2152,15 @@ function renderStaticText() {
     node.textContent = siteTexts.common.brand;
   });
 
+  document.querySelectorAll("nav.nav").forEach((navEl) => {
+    navEl.setAttribute("aria-label", labels.aria.mainNav);
+    const toggle = navEl.querySelector(".mobile-menu-toggle");
+    if (toggle) {
+      const isOpen = navEl.classList.contains("menu-open");
+      toggle.setAttribute("aria-label", isOpen ? labels.aria.closeMenu : labels.aria.openMenu);
+    }
+  });
+
   document.querySelectorAll(".nav-links").forEach((nav) => {
     const links = Array.from(nav.querySelectorAll("a"));
     links.forEach((link) => {
@@ -2133,13 +2178,26 @@ function renderStaticText() {
 
   document.querySelectorAll(".footer .container").forEach((footer) => {
     const copy = footer.querySelector(".footer-copy");
+    const footerNav = footer.querySelector(".footer-links");
+    if (footerNav) footerNav.setAttribute("aria-label", labels.aria.legalNav);
     const about = footer.querySelector('a[href$="quienes-somos.html"]');
     const terms = footer.querySelector("[data-footer-terms]");
     const privacy = footer.querySelector("[data-footer-privacy]");
+    let ethic = footer.querySelector("[data-footer-ethic]");
+    if (!ethic && footerNav) {
+      ethic = document.createElement("a");
+      ethic.setAttribute("data-footer-ethic", "");
+      if (terms) footerNav.insertBefore(ethic, terms);
+      else footerNav.appendChild(ethic);
+    }
     if (copy) copy.textContent = siteTexts.common.footerCopy;
     if (about) {
       about.textContent = labels.footer.about;
       about.href = `${rootPath()}/quienes-somos.html`;
+    }
+    if (ethic) {
+      ethic.textContent = labels.footer.ethic;
+      ethic.href = `${rootPath()}/ethic-by-design.html`;
     }
     if (terms) {
       terms.textContent = labels.footer.terms || siteTexts.common.termsLabel;
@@ -2205,8 +2263,7 @@ function scrollToHash(hash, behavior = "instant") {
 }
 
 function syncHomeNavigationWithScroll() {
-  const page = location.pathname.split("/").pop() || "index.html";
-  if (page !== "index.html") return;
+  if (!document.querySelector('[data-page="home"]')) return;
 
   const header = document.querySelector(".site-header");
   const threshold = (header ? header.getBoundingClientRect().height : 0) + 48;
@@ -2275,7 +2332,7 @@ function initHashNavigation() {
 
 function markActiveNavigation(activeHash = location.hash) {
   const currentUrl = new URL(location.href);
-  const currentIsBlog = currentUrl.pathname.includes("/blog/");
+  const currentIsBlog = /\/blog(\/|$)/.test(currentUrl.pathname);
   document.querySelectorAll(".nav-links a").forEach((link) => {
     const href = link.getAttribute("href") || "";
     const destination = new URL(href, currentUrl);
@@ -2295,19 +2352,7 @@ function parseTextFile(raw) {
   return JSON.parse(raw.replace(/^\uFEFF/, ""));
 }
 
-async function detectLanguageByIp() {
-  if (location.protocol === "file:") return "";
-  try {
-    const response = await fetch("https://ipapi.co/json/", { cache: "no-store" });
-    if (!response.ok) return "";
-    const data = await response.json();
-    return String(data.country_code || data.country || "").toUpperCase() === "ES" ? "es" : "en";
-  } catch (error) {
-    return "";
-  }
-}
-
-async function resolveInitialLanguage() {
+function resolveInitialLanguage() {
   const urlLanguage = normalizeLanguage(new URLSearchParams(location.search).get("lang"));
   if (urlLanguage) {
     localStorage.setItem(LANGUAGE_STORAGE_KEY, urlLanguage);
@@ -2317,10 +2362,15 @@ async function resolveInitialLanguage() {
   const storedLanguage = normalizeLanguage(localStorage.getItem(LANGUAGE_STORAGE_KEY));
   if (storedLanguage) return storedLanguage;
 
-  const ipLanguage = await detectLanguageByIp();
-  if (ipLanguage) return ipLanguage;
+  const browserLanguages = Array.isArray(navigator.languages) && navigator.languages.length
+    ? navigator.languages
+    : [navigator.language];
+  for (const lang of browserLanguages) {
+    const matched = normalizeLanguage(lang);
+    if (matched) return matched;
+  }
 
-  return navigator.language && navigator.language.toLowerCase().startsWith("es") ? "es" : "en";
+  return "es";
 }
 
 async function setLanguage(language, persist = false) {
@@ -2338,10 +2388,19 @@ async function setLanguage(language, persist = false) {
   await loadTextsFromTxt();
 }
 
+function isLocalDevEnvironment() {
+  return location.protocol === "file:"
+    || location.hostname === "localhost"
+    || location.hostname === "127.0.0.1";
+}
+
 async function loadTextsFromTxt() {
   try {
     const textFile = currentTextFile();
-    const response = await fetch(`${rootPath()}/${textFile}?ts=${Date.now()}`, { cache: "no-store" });
+    const isLocalDev = isLocalDevEnvironment();
+    const query = isLocalDev ? `ts=${Date.now()}` : "v=20261202-phase1";
+    const fetchOptions = isLocalDev ? { cache: "no-store" } : {};
+    const response = await fetch(`${rootPath()}/${textFile}?${query}`, fetchOptions);
     if (!response.ok) throw new Error(`No se pudo leer ${textFile} (${response.status})`);
     const raw = new TextDecoder("utf-8").decode(await response.arrayBuffer());
     if (raw === lastLoadedText && textFile === lastLoadedTextFile) return false;
@@ -2365,11 +2424,13 @@ async function loadTextsFromTxt() {
 
 async function boot() {
   if ("scrollRestoration" in window.history) window.history.scrollRestoration = "manual";
-  currentLanguage = await resolveInitialLanguage();
+  currentLanguage = resolveInitialLanguage();
   setDocumentLanguage();
   await loadTextsFromTxt();
   if (!lastLoadedText) renderAll();
-  textReloadTimer = setInterval(loadTextsFromTxt, 1500);
+  if (isLocalDevEnvironment()) {
+    textReloadTimer = setInterval(loadTextsFromTxt, 1500);
+  }
 }
 
 boot();

@@ -98,7 +98,7 @@ window.KAIROS_LEGAL_TRANSLATIONS = {
             <div class="legal-entity">
               <p><strong>Company name:</strong> Serra-Tech Europe ESPJ</p>
               <p><strong>Tax ID (CIF):</strong> E24841587</p>
-              <p><strong>Registered office:</strong> Calle Cuesta del Hospital, 7 bajos, 0712 Palma de Mallorca, Balearic Islands, Spain</p>
+              <p><strong>Registered office:</strong> Calle Cuesta del Hospital, 7 bajos, 07012 Palma de Mallorca, Balearic Islands, Spain</p>
             </div>
 
             <p><strong>Contact email:</strong> <a href="mailto:info@kairosia.digital">info@kairosia.digital</a></p>
@@ -123,7 +123,7 @@ window.KAIROS_LEGAL_TRANSLATIONS = {
             <p>Where applicable, data subjects may exercise their rights of access, rectification, erasure, data portability, restriction of and objection to processing, as well as the right not to be subject to decisions based solely on automated processing. They may contact either of the joint controllers:</p>
             <ul>
               <li>Homotec Servicios Informáticos SLU, Carrer d'Alfons el Magnànim, 38, Palma de Mallorca, or by email at <a href="mailto:info@kairosia.digital">info@kairosia.digital</a>.</li>
-              <li>Serra-Tech Europe ESPJ, at the postal address indicated above or at its corporate email address.</li>
+              <li>Serra-Tech Europe ESPJ, at the postal address indicated above or by email at <a href="mailto:info@kairosia.digital">info@kairosia.digital</a>.</li>
             </ul>
             <p>The joint controllers shall respond in a coordinated manner to ensure the effective exercise of the data subject's rights.</p>
             <p>Data subjects also have the right to lodge a complaint with the Spanish Data Protection Agency (AEPD) if they consider that the processing of their data does not comply with applicable regulations.</p>

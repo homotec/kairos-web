@@ -249,7 +249,7 @@ window.KAIROS_BLOG_POSTS = [
               {
                 parts: [
                   { text: "Por eso, la " },
-                  { text: "centralización documental y de datos", href: "https://www.kairosia.digital/casos-de-uso/centralizacion-documental-datos/index.html", strong: true },
+                  { text: "centralización documental y de datos", href: "../casos-de-uso/centralizacion-documental-datos/index.html", strong: true },
                   { text: " es una capacidad fundamental de Kairós IA y la base sobre la que se apoyan sus demás aplicaciones y capacidades.", strong: true },
                   { text: " Permite reunir y estructurar información de distintas fuentes, vincularla con proveedores, contratos y operaciones, y conservar su trazabilidad." }
                 ]
@@ -270,12 +270,12 @@ window.KAIROS_BLOG_POSTS = [
             heading: "Dónde se aplica Kairós IA",
             paragraphs: ["Nuestra propuesta se organiza en seis ámbitos que pueden combinarse según las necesidades de cada empresa:"],
             bullets: [
-              { parts: [{ text: "Centralización documental y de datos.", href: "https://www.kairosia.digital/casos-de-uso/centralizacion-documental-datos/index.html", strong: true }, { text: " Reunir, estructurar y relacionar información procedente de documentos y aplicaciones para facilitar su consulta y utilización en otros procesos." }] },
-              { parts: [{ text: "Gestión inteligente de albaranes.", href: "https://www.kairosia.digital/casos-de-uso/automatizacion-registro-albaranes/index.html", strong: true }, { text: " Interpretar la información recibida, organizar artículos y precios, aplicar criterios de validación y señalar diferencias que requieren revisión." }] },
-              { parts: [{ text: "Gestión inteligente de facturas.", href: "https://www.kairosia.digital/casos-de-uso/automatizacion-facturas/index.html", strong: true }, { text: " Extraer y estructurar datos, realizar comprobaciones y preparar su incorporación al sistema de gestión según el circuito acordado." }] },
-              { parts: [{ text: "Conciliación de información.", href: "https://www.kairosia.digital/casos-de-uso/conciliacion/index.html", strong: true }, { text: " Contrastar datos de documentos y registros relacionados, como pedidos, albaranes y facturas, para detectar discrepancias antes de continuar el proceso." }] },
-              { parts: [{ text: "Gestión inteligente de contratos.", href: "https://www.kairosia.digital/casos-de-uso/gestion-contratos/index.html", strong: true }, { text: " Organizar contratos, anexos y listas de precios, facilitar la consulta de sus condiciones y realizar el seguimiento de vencimientos y compromisos." }] },
-              { parts: [{ text: "Información para la toma de decisiones.", href: "https://www.kairosia.digital/casos-de-uso/informacion-decision/index.html", strong: true }, { text: " Aprovechar los datos organizados para elaborar indicadores e informes que aporten visibilidad sobre la actividad de la empresa." }] }
+              { parts: [{ text: "Centralización documental y de datos.", href: "../casos-de-uso/centralizacion-documental-datos/index.html", strong: true }, { text: " Reunir, estructurar y relacionar información procedente de documentos y aplicaciones para facilitar su consulta y utilización en otros procesos." }] },
+              { parts: [{ text: "Gestión inteligente de albaranes.", href: "../casos-de-uso/automatizacion-registro-albaranes/index.html", strong: true }, { text: " Interpretar la información recibida, organizar artículos y precios, aplicar criterios de validación y señalar diferencias que requieren revisión." }] },
+              { parts: [{ text: "Gestión inteligente de facturas.", href: "../casos-de-uso/automatizacion-facturas/index.html", strong: true }, { text: " Extraer y estructurar datos, realizar comprobaciones y preparar su incorporación al sistema de gestión según el circuito acordado." }] },
+              { parts: [{ text: "Conciliación de información.", href: "../casos-de-uso/conciliacion/index.html", strong: true }, { text: " Contrastar datos de documentos y registros relacionados, como pedidos, albaranes y facturas, para detectar discrepancias antes de continuar el proceso." }] },
+              { parts: [{ text: "Gestión inteligente de contratos.", href: "../casos-de-uso/gestion-contratos/index.html", strong: true }, { text: " Organizar contratos, anexos y listas de precios, facilitar la consulta de sus condiciones y realizar el seguimiento de vencimientos y compromisos." }] },
+              { parts: [{ text: "Información para la toma de decisiones.", href: "../casos-de-uso/informacion-decision/index.html", strong: true }, { text: " Aprovechar los datos organizados para elaborar indicadores e informes que aporten visibilidad sobre la actividad de la empresa." }] }
             ]
           },
           {
@@ -290,7 +290,7 @@ window.KAIROS_BLOG_POSTS = [
               "Este trabajo puede abordarse progresivamente. Una empresa puede comenzar por un tipo de documento, un circuito de revisión o una necesidad de control, organizando y conectando la información necesaria para ese primer caso de uso.",
               "A partir de ahí, puede comprobar cuánto trabajo manual se reduce, qué incidencias se detectan y qué ajustes necesita el equipo. Los datos, las reglas y las conexiones preparados pueden aprovecharse después para incorporar nuevas capacidades y extender el alcance a otros procesos.",
               { parts: [{ text: "Ahí situamos el trabajo de Kairós IA: " }, { text: "construir una base de información conectada que permita llevar la inteligencia artificial a la operativa diaria", strong: true }, { text: ", con implantaciones progresivas, supervisión humana y resultados que puedan comprobarse." }] },
-              { parts: [{ text: "¿Qué proceso de tu empresa necesita más tiempo de revisión, más control o información mejor conectada? ", strong: true }, { text: "Cuéntanos tu caso", href: "https://www.kairosia.digital/contacto.html", strong: true }, { text: " y analizaremos cómo puede ayudarte Kairós IA.", strong: true }] },
+              { parts: [{ text: "¿Qué proceso de tu empresa necesita más tiempo de revisión, más control o información mejor conectada? ", strong: true }, { text: "Cuéntanos tu caso", href: "../contacto.html", strong: true }, { text: " y analizaremos cómo puede ayudarte Kairós IA.", strong: true }] },
               { parts: [{ text: "Fuente de referencia: " }, { text: "Gartner identifica cuatro cambios que marcarán el futuro del trabajo, 9 de septiembre de 2026.", href: "https://www.gartner.com/en/newsroom/press-releases/2026-09-09-gartner-identifies-four-shifts-shaping-the-future-of-work" }] }
             ]
           }
@@ -328,7 +328,7 @@ window.KAIROS_BLOG_POSTS = [
             heading: "Centralising documents and data: the foundation for applying AI",
             paragraphs: [
               "When information is scattered across emails, folders, spreadsheets, and applications, it becomes harder to find, check for consistency, and use reliably. Organising and connecting that information is the first step towards applying AI with context and control.",
-              { parts: [{ text: "That is why " }, { text: "document and data centralisation", href: "https://www.kairosia.digital/casos-de-uso/centralizacion-documental-datos/index.html", strong: true }, { text: " is a core Kairós IA capability and the foundation for its other applications and capabilities.", strong: true }, { text: " It brings together and structures information from different sources, links it to suppliers, contracts, and operations, and preserves traceability." }] },
+              { parts: [{ text: "That is why " }, { text: "document and data centralisation", href: "../casos-de-uso/centralizacion-documental-datos/index.html", strong: true }, { text: " is a core Kairós IA capability and the foundation for its other applications and capabilities.", strong: true }, { text: " It brings together and structures information from different sources, links it to suppliers, contracts, and operations, and preserves traceability." }] },
               { parts: [{ text: "This centralised foundation can be built by connecting existing systems, without replacing them or moving all information into a single application.", strong: true }, { text: " The objective is an accessible, organised, and consistent information base that can support the company's different processes." }] },
               "Validations, reconciliations, contract controls, indicators, and other AI applications can then be added on top. Their usefulness depends substantially on the quality and availability of the data that feeds them."
             ]
@@ -345,12 +345,12 @@ window.KAIROS_BLOG_POSTS = [
             heading: "Where Kairós IA is applied",
             paragraphs: ["Our proposition is organised into six areas that can be combined according to each company's needs:"],
             bullets: [
-              { parts: [{ text: "Document and data centralisation.", href: "https://www.kairosia.digital/casos-de-uso/centralizacion-documental-datos/index.html", strong: true }, { text: " Bring together, structure, and connect information from documents and applications so it can be consulted and used in other processes." }] },
-              { parts: [{ text: "Intelligent delivery note management.", href: "https://www.kairosia.digital/casos-de-uso/automatizacion-registro-albaranes/index.html", strong: true }, { text: " Interpret incoming information, organise items and prices, apply validation criteria, and flag differences that require review." }] },
-              { parts: [{ text: "Intelligent invoice management.", href: "https://www.kairosia.digital/casos-de-uso/automatizacion-facturas/index.html", strong: true }, { text: " Extract and structure data, perform checks, and prepare it for entry into the management system through the agreed workflow." }] },
-              { parts: [{ text: "Information reconciliation.", href: "https://www.kairosia.digital/casos-de-uso/conciliacion/index.html", strong: true }, { text: " Compare data from related documents and records, such as orders, delivery notes, and invoices, to identify discrepancies before the process continues." }] },
-              { parts: [{ text: "Intelligent contract management.", href: "https://www.kairosia.digital/casos-de-uso/gestion-contratos/index.html", strong: true }, { text: " Organise contracts, appendices, and price lists, make their terms easier to consult, and track expiry dates and commitments." }] },
-              { parts: [{ text: "Information for decision-making.", href: "https://www.kairosia.digital/casos-de-uso/informacion-decision/index.html", strong: true }, { text: " Use organised data to produce indicators and reports that make the company's activity more visible." }] }
+              { parts: [{ text: "Document and data centralisation.", href: "../casos-de-uso/centralizacion-documental-datos/index.html", strong: true }, { text: " Bring together, structure, and connect information from documents and applications so it can be consulted and used in other processes." }] },
+              { parts: [{ text: "Intelligent delivery note management.", href: "../casos-de-uso/automatizacion-registro-albaranes/index.html", strong: true }, { text: " Interpret incoming information, organise items and prices, apply validation criteria, and flag differences that require review." }] },
+              { parts: [{ text: "Intelligent invoice management.", href: "../casos-de-uso/automatizacion-facturas/index.html", strong: true }, { text: " Extract and structure data, perform checks, and prepare it for entry into the management system through the agreed workflow." }] },
+              { parts: [{ text: "Information reconciliation.", href: "../casos-de-uso/conciliacion/index.html", strong: true }, { text: " Compare data from related documents and records, such as orders, delivery notes, and invoices, to identify discrepancies before the process continues." }] },
+              { parts: [{ text: "Intelligent contract management.", href: "../casos-de-uso/gestion-contratos/index.html", strong: true }, { text: " Organise contracts, appendices, and price lists, make their terms easier to consult, and track expiry dates and commitments." }] },
+              { parts: [{ text: "Information for decision-making.", href: "../casos-de-uso/informacion-decision/index.html", strong: true }, { text: " Use organised data to produce indicators and reports that make the company's activity more visible." }] }
             ]
           },
           {
@@ -365,7 +365,7 @@ window.KAIROS_BLOG_POSTS = [
               "This work can be approached progressively. A company can begin with one document type, review workflow, or control requirement, organising and connecting the information needed for that first use case.",
               "It can then measure how much manual work is reduced, which issues are identified, and what adjustments the team needs. The data, rules, and connections already prepared can later support new capabilities and extend the approach to other processes.",
               { parts: [{ text: "This is where we position Kairós IA's work: " }, { text: "building a connected information foundation that brings artificial intelligence into everyday operations", strong: true }, { text: ", through progressive implementations, human oversight, and measurable results." }] },
-              { parts: [{ text: "Which process in your company needs more review time, stronger control, or better-connected information? ", strong: true }, { text: "Tell us about your case", href: "https://www.kairosia.digital/contacto.html", strong: true }, { text: " and we will explore how Kairós IA can help.", strong: true }] },
+              { parts: [{ text: "Which process in your company needs more review time, stronger control, or better-connected information? ", strong: true }, { text: "Tell us about your case", href: "../contacto.html", strong: true }, { text: " and we will explore how Kairós IA can help.", strong: true }] },
               { parts: [{ text: "Reference: " }, { text: "Gartner identifies four shifts shaping the future of work, 9 September 2026.", href: "https://www.gartner.com/en/newsroom/press-releases/2026-09-09-gartner-identifies-four-shifts-shaping-the-future-of-work" }] }
             ]
           }

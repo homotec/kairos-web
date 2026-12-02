@@ -37,9 +37,18 @@
     "whatLead": "Kairós IA governs information and runs the process. Kaito turns that connected foundation into a useful conversation for querying, analyzing, and assigning follow-up actions.",
     "togetherExampleLabel": "Purchasing example",
     "togetherSteps": [
-      { "title": "Kairós IA detects the difference.", "text": "The platform compares packing-slip prices with the agreed rate and identifies the lines that require review." },
-      { "title": "The purchasing manager asks Kaito.", "text": "Kaito analyzes the information available through the Kairós IA Intelligent Connector and presents the difference by supplier." },
-      { "title": "The team decides the follow-up.", "text": "The manager can request an alert and a review task without leaving the conversation." }
+      {
+        "title": "Kairós IA detects the difference.",
+        "text": "The platform compares packing-slip prices with the agreed rate and identifies the lines that require review."
+      },
+      {
+        "title": "The purchasing manager asks Kaito.",
+        "text": "Kaito analyzes the information available through the Kairós IA Intelligent Connector and presents the difference by supplier."
+      },
+      {
+        "title": "The team decides the follow-up.",
+        "text": "The manager can request an alert and a review task without leaving the conversation."
+      }
     ],
     "conversationLabel": "Query example",
     "conversationPrompt": "Which suppliers charged us above the agreed price this month? Show me the difference by supplier.",
@@ -76,17 +85,26 @@
     "capabilitiesCtaButton": "View use cases",
     "useCasesEyebrow": "Intelligent platform",
     "useCasesTitle": "What Kairós does",
-    "useCasesIntroTitle": "The intelligent platform adapts to each company's processes, applications, and pace.",
-    "useCasesIntroText": "These six capabilities combine document management, automation, integration, and governed data to solve real business processes.",
+    "useCasesIntroTitle": "",
+    "useCasesIntroText": "Kairós IA digitizes and centralizes all your company's documents (contracts, quotes, delivery notes, invoices, timesheets, bank receipts...) alongside data from your business applications. From that information, its intelligent layer applies your control rules to validate prices and quantities, reconcile documents, and post data into your systems securely and transparently. Kairós adapts to your processes and evolves at the pace your business needs.",
     "useCasesSubtitle": "",
     "useCasesClaim": "",
     "kaitoSectionEyebrow": "Cross-functional business agent",
     "kaitoSectionTitle": "What Kaito does",
     "kaitoSectionLead": "Kaito is the Kairós IA business agent. Through the Intelligent Connector, it works with your documents and data from your applications. You can ask it questions by text or voice from your mobile or computer, listen to its answers, prepare reports and schedule alerts according to your company's criteria.",
     "kaitoCards": [
-      { "title": "Query and verify", "text": "“How far in advance do we have to give notice to cancel this contract? Show me the document and page.”" },
-      { "title": "Reuse an analysis", "text": "“Compare this month's purchases with the previous month, by supplier and location.” Save the query and run it again with one click at the next close." },
-      { "title": "Schedule a follow-up", "text": "“Every Monday at 10:00, send me a summary of the locations that have exceeded their purchasing budget. Sort them by the amount of the variance.”" }
+      {
+        "title": "Query and verify",
+        "text": "“How far in advance do we have to give notice to cancel this contract? Show me the document and page.”"
+      },
+      {
+        "title": "Reuse an analysis",
+        "text": "“Compare this month's purchases with the previous month, by supplier and location.” Save the query and run it again with one click at the next close."
+      },
+      {
+        "title": "Schedule a follow-up",
+        "text": "“Every Monday at 10:00, send me a summary of the locations that have exceeded their purchasing budget. Sort them by the amount of the variance.”"
+      }
     ],
     "kaitoSectionButton": "Discover Kaito",
     "benefitsEyebrow": "Benefits",
@@ -112,31 +130,76 @@
     "connectionText": "Kaito connects to Kairós to work with documents and data from the platform and information from integrated business applications.",
     "architectureAudienceTitle": "AI business agent · 100% cross-functional",
     "architectureAreas": [
-      { "title": "Administration", "icon": "receipt_long" },
-      { "title": "Purchasing", "icon": "inventory_2" },
-      { "title": "Sales and Marketing", "icon": "trending_up" },
-      { "title": "Management", "icon": "query_stats" }
+      {
+        "title": "Administration",
+        "icon": "receipt_long"
+      },
+      {
+        "title": "Purchasing",
+        "icon": "inventory_2"
+      },
+      {
+        "title": "Sales and Marketing",
+        "icon": "trending_up"
+      },
+      {
+        "title": "Management",
+        "icon": "query_stats"
+      }
     ],
     "architectureKaitoTitle": "Kaito",
     "architectureKaitoSubtitle": "Business agent",
     "architectureKairosTitle": "Kairós IA",
     "architectureDataTitle": "Document and data management",
     "architectureCapabilitiesTitle": "Intelligent capabilities",
-    "architectureCapabilities": ["Automation", "Document RAG", "Reconciliation", "Validation"],
+    "architectureCapabilities": [
+      "Automation",
+      "Document RAG",
+      "Reconciliation",
+      "Validation"
+    ],
     "architectureAppsTitle": "Connected applications",
     "architecturePrimaryApps": "ERP · PMS · CRM",
     "architectureOtherApps": "Other applications",
     "connectionNodes": [
-      { "title": "Kairós IA", "label": "Intelligent platform", "text": "Centralizes documents and data, validates operations, and automates processes.", "icon": "database" },
-      { "title": "Kaito", "label": "Business agent", "text": "Connects to Kairós, enabling natural-language queries, reports, and automated task scheduling.", "icon": "psychology" }
+      {
+        "title": "Kairós IA",
+        "label": "Intelligent platform",
+        "text": "Centralizes documents and data, validates operations, and automates processes.",
+        "icon": "database"
+      },
+      {
+        "title": "Kaito",
+        "label": "Business agent",
+        "text": "Connects to Kairós, enabling natural-language queries, reports, and automated task scheduling.",
+        "icon": "psychology"
+      }
     ],
     "examplesEyebrow": "Conversations that activate work",
     "examplesTitle": "Three ways to work with Kaito",
     "examplesLead": "Save the queries you repeat, teach Kaito your company's criteria and decide when you want it to run a task.",
     "examples": [
-      { "title": "Chips to repeat queries in one click", "prompts": ["Show me how hotel bookings have evolved over the last week."], "text": "A chip is a shortcut you can create yourself. Save, for example, this query. Next time, click the chip to repeat the analysis with updated data." },
-      { "title": "Skills for applying your business criteria", "prompts": ["Review forecast occupancy and recommend which rates to adjust according to our pricing policy."], "text": "A skill contains the instructions Kaito must follow to perform a task. For example, add your pricing policy to Kairós's document repository and ask it to apply those criteria." },
-      { "title": "Rules for scheduling tasks and alerts", "prompts": ["Email me if forecast occupancy for any hotel falls below the threshold we have set."], "text": "Define when Kaito should act. You can schedule a report for every Monday or create an alert such as this one. Once the rule is configured, Kaito monitors it automatically." }
+      {
+        "title": "Chips to repeat queries in one click",
+        "prompts": [
+          "Show me how hotel bookings have evolved over the last week."
+        ],
+        "text": "A chip is a shortcut you can create yourself. Save, for example, this query. Next time, click the chip to repeat the analysis with updated data."
+      },
+      {
+        "title": "Skills for applying your business criteria",
+        "prompts": [
+          "Review forecast occupancy and recommend which rates to adjust according to our pricing policy."
+        ],
+        "text": "A skill contains the instructions Kaito must follow to perform a task. For example, add your pricing policy to Kairós's document repository and ask it to apply those criteria."
+      },
+      {
+        "title": "Rules for scheduling tasks and alerts",
+        "prompts": [
+          "Email me if forecast occupancy for any hotel falls below the threshold we have set."
+        ],
+        "text": "Define when Kaito should act. You can schedule a report for every Monday or create an alert such as this one. Once the rule is configured, Kaito monitors it automatically."
+      }
     ],
     "managementExampleEyebrow": "Example for Management",
     "managementExampleTitle": "Which variances require attention, and who should review them?",
@@ -146,13 +209,31 @@
     "governanceTitle": "Kaito: AI governance",
     "governanceLead": "Enterprise AI needs real governance: secure, traceable, and 100% controllable. Kaito lets you define which models may be used, what information each one can access, and under which permissions, rules, and human oversight.",
     "governanceFreedom": "Its architecture preserves each company's technological freedom: it supports paid AI engines through APIs and, coming soon, local models running within the organization's own infrastructure.",
-    "governanceControls": ["Permissions and access", "Traceability", "Human oversight", "Freedom of model choice"],
+    "governanceControls": [
+      "Permissions and access",
+      "Traceability",
+      "Human oversight",
+      "Freedom of model choice"
+    ],
     "governanceQuestions": [
-      { "title": "Who can access each source?", "text": "Your company defines permissions by company, property, department, user and information source. Each user has their own history of queries and reports." }
+      {
+        "title": "Who can access each source?",
+        "text": "Your company defines permissions by company, property, department, user and information source. Each user has their own history of queries and reports."
+      }
     ],
     "governanceOptions": [
-      { "title": "Paid AI engines (API)", "status": "Available", "text": "Connect Kaito with Kairós and select the engine best suited to the business based on cost or preference, while keeping permissions, usage criteria, and traceability centralized.", "icon": "hub" },
-      { "title": "Local AI engines", "status": "Coming soon", "text": "Run models within the organization's infrastructure for scenarios requiring greater sovereignty, privacy, or operational control.", "icon": "database" }
+      {
+        "title": "Paid AI engines (API)",
+        "status": "Available",
+        "text": "Connect Kaito with Kairós and select the engine best suited to the business based on cost or preference, while keeping permissions, usage criteria, and traceability centralized.",
+        "icon": "hub"
+      },
+      {
+        "title": "Local AI engines",
+        "status": "Coming soon",
+        "text": "Run models within the organization's infrastructure for scenarios requiring greater sovereignty, privacy, or operational control.",
+        "icon": "database"
+      }
     ],
     "governanceScopeNote": "Access to new sources and custom reconciliations depends on the contracted scope.",
     "ctaEyebrow": "Kairós IA + Kaito",
@@ -162,7 +243,7 @@
   },
   "common": {
     "brand": "Kairós IA",
-    "footerCopy": "Kairós IA - © 2026. ALL RIGHTS RESERVED.",
+    "footerCopy": "Kairós IA - © 2026. All rights reserved.",
     "termsLabel": "Terms",
     "privacyLabel": "Privacy",
     "capabilityEyebrowSuffix": "Kairós IA capability",
@@ -235,7 +316,7 @@
       "number": "10",
       "icon": "account_tree",
       "title": "Cross-functional visibility",
-      "backTitle": "Visibilidad y control transversal",
+      "backTitle": "Cross-functional visibility and control",
       "description": "Provides a more complete view of information and processes that span different business areas, documents, and applications."
     },
     {
@@ -328,7 +409,8 @@
       "title": "Intelligent invoice management",
       "microclaim": "Reads, validates, alerts, and routes invoices for review or approval.",
       "paragraphs": [
-        "Kairós reads invoices and bank receipts, extracts their data, and checks it against the business rules defined by your company. It detects issues, generates alerts, and automates the handling of recurring invoices, while routing invoices that require review or approval to the Administration team before they are finally posted to the ERP."
+        "Kairós reads invoices and bank receipts, extracts their data, and checks it against the business rules defined by your company.",
+        "It detects issues, generates alerts, and automates the handling of recurring invoices, while routing invoices that require review or approval to the Administration team before they are finally posted to the ERP."
       ],
       "capabilities": [
         "Intelligent digitization",
@@ -434,7 +516,8 @@
       "title": "Document reconciliation",
       "microclaim": "Compare, validate, and detect differences before continuing the process.",
       "paragraphs": [
-        "Kairós supports document reconciliation across packing slips, purchase orders, and invoices by automatically comparing the information available in each document and connected application. The system can compare references, items, quantities, prices, taxes, totals, and other relevant process data, helping verify that the information matches before moving to the next stage."
+        "Kairós supports document reconciliation across packing slips, purchase orders, and invoices by automatically comparing the information available in each document and connected application.",
+        "The system can compare references, items, quantities, prices, taxes, totals, and other relevant process data, helping verify that the information matches before moving to the next stage."
       ],
       "capabilities": [
         "Intelligent digitization",
@@ -667,7 +750,7 @@
     "lead": "Kairós incorporates ethical principles into both its design and its purpose. It is built to help organizations digitize, automate, and improve their processes while keeping people in control, maintaining human oversight, and preserving human decision-making.",
     "introTitle": "AI designed responsibly from the ground up",
     "introText": "Kairós was created as an augmentative, collaborative AI designed to connect people, processes, documents, and data while respecting each organization's operations and technology ecosystem.",
-    "introText2": "Su arquitectura transversal y flexible permite ampliar progresivamente sus capacidades y trabajar con diferentes motores de IA, cloud o locales, ofreciendo a la empresa mayor control, independencia y capacidad de adaptación.",
+    "introText2": "Its cross-functional, flexible architecture allows you to progressively expand its capabilities and work with different AI engines, cloud or local, giving the company greater control, independence, and adaptability.",
     "homeEyebrow": "Ethics by Design",
     "homeTitle": "Responsible AI from the ground up",
     "homeText": "Kairós IA incorporates ethical principles into its design and purpose, prioritizing collaborative AI that enhances the capabilities of teams and individuals.",
@@ -714,7 +797,7 @@
     "middleTitle": "Understands. Acts. Informs.",
     "middleText": "Kairós connects information with processes and people to help organizations work with greater productivity, more control, and stronger decision-making capabilities.",
     "governanceEyebrow": "Principles",
-    "governanceTitle": "Una IA colaborativa que se integra en los procesos teniendo en cuenta los equipos, y las personas.",
+    "governanceTitle": "Collaborative AI that integrates into processes with teams and people in mind.",
     "governanceText": "Technology with purpose. Intelligence with responsibility.",
     "finalText": "We designed Kairós to help organizations move toward the new AI paradigm progressively and flexibly, in a way that aligns with their own needs.",
     "finalButton": "Request a demo",
@@ -1059,7 +1142,7 @@
         {
           "icon": "database",
           "title": "PGD · Plataforma de Gobernanza de Datos",
-          "text": "Centraliza, estructura y gobierna la información, permitiendo su control, monitorización, sanitación y explotación."
+          "text": "Centraliza, estructura y gobierna la información, permitiendo su control, monitorización, depuración y explotación."
         },
         {
           "icon": "dashboard",
@@ -1113,7 +1196,7 @@
     "metaTitle": "About Us | Kairós IA",
     "eyebrow": "About Us",
     "title": "Technology, business expertise, and development capabilities working together.",
-    "lead": "Serra-tech Europe and Homotec Servicios Informáticos SLU have been working together for some time under a Joint Venture model, combining business expertise, technological know-how, and development capabilities to create joint solutions.\n\nOne of the main spin-offs resulting from this collaboration is Kairós IA, the first back-office business AI agent designed to adapt to the processes, applications, and real operational needs of each organization.",
+    "lead": "Serra-Tech Europe and Homotec Servicios Informáticos SLU have been working together for some time under a Joint Venture model, combining business expertise, technological know-how, and development capabilities to create joint solutions.\n\nOne of the main spin-offs resulting from this collaboration is Kairós IA, the first back-office business AI agent designed to adapt to the processes, applications, and real operational needs of each organization.",
     "cards": [
       {
         "number": "01",
@@ -1128,7 +1211,7 @@
         "title": "A partnership built to evolve",
         "paragraphs": [
           "The Joint Venture expands our ability to take on software development, systems integration, data governance, automation, and Artificial Intelligence projects, from focused solutions to cross-functional initiatives.",
-          "This framework has enabled us to evolve solutions such as Kairós IA and other Serra-tech technology initiatives around a shared philosophy: creating scalable, sustainable solutions that can grow with each customer."
+          "This framework has enabled us to evolve solutions such as Kairós IA and other Serra-Tech technology initiatives around a shared philosophy: creating scalable, sustainable solutions that can grow with each customer."
         ]
       },
       {
@@ -1140,7 +1223,7 @@
         ]
       }
     ],
-    "claimBrand": "Serra-tech Europe + Homotec",
+    "claimBrand": "Serra-Tech Europe + Homotec",
     "claimText": "Two capabilities. One vision: make technology work for your business."
   },
   "ui": {
@@ -1157,9 +1240,9 @@
     "footer": {
       "about": "About Us",
       "terms": "Terms",
-      "privacy": "Privacy"
+      "privacy": "Privacy",
+      "ethic": "Ethics by Design"
     },
-    "useCaseEyebrowSuffix": "Kairós IA use case",
     "form": {
       "eyebrow": "Form",
       "title": "Request a demo",
@@ -1183,7 +1266,34 @@
         "Contracts",
         "Integrations",
         "Information and decision-making"
-      ]
+      ],
+      "emailPlaceholder": "email@company.com",
+      "privacyLinkText": "Read privacy policy",
+      "sending": "Sending request…",
+      "error": "Could not send your request. Please try again or contact us by email."
+    },
+    "useCase": {
+      "eyebrowSuffix": "Kairós IA use case",
+      "combinedProcess": "Combined process",
+      "nextEyebrow": "Next step",
+      "nextTitle": "Let's analyse how this use case fits your operations.",
+      "nextButton": "Request a demo",
+      "galleryTitleFallback": "A unified view to query, control, and decide."
+    },
+    "aria": {
+      "mainNav": "Main navigation",
+      "openMenu": "Open menu",
+      "closeMenu": "Close menu",
+      "legalNav": "Legal information",
+      "heroVisual": "Kairós IA visual panel",
+      "heroVideo": "Kairós IA corporate video with playback, volume, and fullscreen controls",
+      "benefitDetailSuffix": "View benefit details.",
+      "ethicDiagram": "Kairós IA Ethics by Design diagram",
+      "ethicImageAlt": "Kairós IA Ethics by Design"
+    },
+    "kaitoLinks": {
+      "decisionCase": "View use case: Information and decision-making",
+      "ethicPage": "Explore our Ethics by Design principles"
     }
   }
 }

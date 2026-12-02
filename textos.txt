@@ -37,9 +37,18 @@
     "whatLead": "Kairós IA gobierna la información y ejecuta el proceso. Kaito convierte esa base conectada en una conversación útil para consultar, analizar y encargar seguimientos.",
     "togetherExampleLabel": "Ejemplo de compras",
     "togetherSteps": [
-      { "title": "Kairós IA detecta la diferencia.", "text": "La plataforma compara los precios del albarán con la tarifa pactada e identifica las líneas que requieren revisión." },
-      { "title": "El responsable de compras consulta a Kaito.", "text": "Kaito analiza la información disponible a través del Conector Inteligente de Kairós IA y presenta la diferencia por proveedor." },
-      { "title": "El equipo decide el seguimiento.", "text": "La persona responsable puede pedir una alerta y una tarea de revisión sin salir de la conversación." }
+      {
+        "title": "Kairós IA detecta la diferencia.",
+        "text": "La plataforma compara los precios del albarán con la tarifa pactada e identifica las líneas que requieren revisión."
+      },
+      {
+        "title": "El responsable de compras consulta a Kaito.",
+        "text": "Kaito analiza la información disponible a través del Conector Inteligente de Kairós IA y presenta la diferencia por proveedor."
+      },
+      {
+        "title": "El equipo decide el seguimiento.",
+        "text": "La persona responsable puede pedir una alerta y una tarea de revisión sin salir de la conversación."
+      }
     ],
     "conversationLabel": "Ejemplo de consulta",
     "conversationPrompt": "¿Qué proveedores nos han cobrado por encima del precio pactado este mes? Muéstrame la diferencia por proveedor.",
@@ -84,9 +93,18 @@
     "kaitoSectionTitle": "Qué hace Kaito",
     "kaitoSectionLead": "Kaito es el agente empresarial de Kairós IA. A través del Conector Inteligente, trabaja con tus documentos y con los datos de tus aplicaciones. Puedes preguntarle por texto o voz desde el móvil o el ordenador, escuchar sus respuestas, preparar informes y programar avisos según los criterios de tu empresa.",
     "kaitoCards": [
-      { "title": "Consultar y comprobar", "text": "«¿Con cuánta antelación tenemos que avisar para cancelar este contrato? Indícame el documento y la página»." },
-      { "title": "Reutilizar un análisis", "text": "«Compara las compras de este mes con las del anterior, por proveedor y centro». Guarda la consulta y repítela con un clic en el próximo cierre." },
-      { "title": "Programar un seguimiento", "text": "«Cada lunes a las 10:00, envíame un resumen de los centros que han superado su presupuesto de compras. Ordénalos por el importe de la desviación»." }
+      {
+        "title": "Consultar y comprobar",
+        "text": "«¿Con cuánta antelación tenemos que avisar para cancelar este contrato? Indícame el documento y la página»."
+      },
+      {
+        "title": "Reutilizar un análisis",
+        "text": "«Compara las compras de este mes con las del anterior, por proveedor y centro». Guarda la consulta y repítela con un clic en el próximo cierre."
+      },
+      {
+        "title": "Programar un seguimiento",
+        "text": "«Cada lunes a las 10:00, envíame un resumen de los centros que han superado su presupuesto de compras. Ordénalos por el importe de la desviación»."
+      }
     ],
     "kaitoSectionButton": "Descubrir Kaito",
     "benefitsEyebrow": "Beneficios",
@@ -112,31 +130,76 @@
     "connectionText": "Kaito se conecta a Kairós para trabajar con los documentos y datos de la plataforma y con la información de las aplicaciones corporativas integradas.",
     "architectureAudienceTitle": "Agente empresarial de IA · 100 % transversal",
     "architectureAreas": [
-      { "title": "Administración", "icon": "receipt_long" },
-      { "title": "Compras", "icon": "inventory_2" },
-      { "title": "Comercial y Marketing", "icon": "trending_up" },
-      { "title": "Dirección", "icon": "query_stats" }
+      {
+        "title": "Administración",
+        "icon": "receipt_long"
+      },
+      {
+        "title": "Compras",
+        "icon": "inventory_2"
+      },
+      {
+        "title": "Comercial y Marketing",
+        "icon": "trending_up"
+      },
+      {
+        "title": "Dirección",
+        "icon": "query_stats"
+      }
     ],
     "architectureKaitoTitle": "Kaito",
     "architectureKaitoSubtitle": "Agente empresarial",
     "architectureKairosTitle": "Kairós IA",
     "architectureDataTitle": "Gestión documental y de datos",
     "architectureCapabilitiesTitle": "Capacidades inteligentes",
-    "architectureCapabilities": ["Automatizaciones", "RAG documental", "Conciliaciones", "Validaciones"],
+    "architectureCapabilities": [
+      "Automatizaciones",
+      "RAG documental",
+      "Conciliaciones",
+      "Validaciones"
+    ],
     "architectureAppsTitle": "Aplicaciones conectadas",
     "architecturePrimaryApps": "ERP · PMS · CRM",
     "architectureOtherApps": "Otras aplicaciones",
     "connectionNodes": [
-      { "title": "Kairós IA", "label": "Plataforma inteligente", "text": "Centraliza documentos y datos, valida operaciones y automatiza procesos.", "icon": "database" },
-      { "title": "Kaito", "label": "Agente empresarial", "text": "Se conecta a Kairós permitiendo consultar, preparar informes y programar tareas automatizadas en lenguaje natural.", "icon": "psychology" }
+      {
+        "title": "Kairós IA",
+        "label": "Plataforma inteligente",
+        "text": "Centraliza documentos y datos, valida operaciones y automatiza procesos.",
+        "icon": "database"
+      },
+      {
+        "title": "Kaito",
+        "label": "Agente empresarial",
+        "text": "Se conecta a Kairós permitiendo consultar, preparar informes y programar tareas automatizadas en lenguaje natural.",
+        "icon": "psychology"
+      }
     ],
     "examplesEyebrow": "Conversaciones que activan el trabajo",
     "examplesTitle": "Tres formas de trabajar con Kaito",
     "examplesLead": "Guarda las consultas que repites, enseña a Kaito los criterios de tu empresa y decide cuándo quieres que ejecute una tarea.",
     "examples": [
-      { "title": "Chips para repetir consultas con un clic", "prompts": ["Muéstrame cómo han evolucionado las reservas por hotel durante la última semana."], "text": "Un chip es un acceso directo que tú mismo puedes crear. Guarda, por ejemplo, esta consulta. La próxima vez, pulsa el chip para repetir el análisis con los datos actualizados." },
-      { "title": "Skills para aplicar tus criterios de negocio", "prompts": ["Revisa la ocupación prevista y recomiéndame qué tarifas ajustar según nuestra política de precios."], "text": "Una skill recoge las instrucciones que Kaito debe seguir para realizar una tarea. Por ejemplo, incorpora tu política de precios al repositorio documental de Kairós y pídele que aplique esos criterios." },
-      { "title": "Reglas para programar tareas y alertas", "prompts": ["Avísame por correo si la ocupación prevista de algún hotel baja del umbral que hemos fijado."], "text": "Define cuándo debe actuar Kaito. Puedes programar un informe para cada lunes o crear una alerta como esta. Una vez configurada la regla, Kaito hace el seguimiento automáticamente." }
+      {
+        "title": "Chips para repetir consultas con un clic",
+        "prompts": [
+          "Muéstrame cómo han evolucionado las reservas por hotel durante la última semana."
+        ],
+        "text": "Un chip es un acceso directo que tú mismo puedes crear. Guarda, por ejemplo, esta consulta. La próxima vez, pulsa el chip para repetir el análisis con los datos actualizados."
+      },
+      {
+        "title": "Skills para aplicar tus criterios de negocio",
+        "prompts": [
+          "Revisa la ocupación prevista y recomiéndame qué tarifas ajustar según nuestra política de precios."
+        ],
+        "text": "Una skill recoge las instrucciones que Kaito debe seguir para realizar una tarea. Por ejemplo, incorpora tu política de precios al repositorio documental de Kairós y pídele que aplique esos criterios."
+      },
+      {
+        "title": "Reglas para programar tareas y alertas",
+        "prompts": [
+          "Avísame por correo si la ocupación prevista de algún hotel baja del umbral que hemos fijado."
+        ],
+        "text": "Define cuándo debe actuar Kaito. Puedes programar un informe para cada lunes o crear una alerta como esta. Una vez configurada la regla, Kaito hace el seguimiento automáticamente."
+      }
     ],
     "managementExampleEyebrow": "Ejemplo para Dirección",
     "managementExampleTitle": "¿Qué desviaciones requieren atención y quién debería revisarlas?",
@@ -146,13 +209,31 @@
     "governanceTitle": "Kaito: gobernabilidad de la IA",
     "governanceLead": "La IA empresarial necesita una gobernabilidad real: segura, trazable y 100 % controlable. Kaito permite definir qué modelos pueden utilizarse, qué información puede consultar cada uno y bajo qué permisos, reglas y supervisión humana.",
     "governanceFreedom": "Su arquitectura preserva la libertad tecnológica de cada empresa: permite trabajar con motores de IA de pago mediante API y, próximamente, con modelos locales dentro de la propia infraestructura.",
-    "governanceControls": ["Permisos y acceso", "Trazabilidad", "Supervisión humana", "Libertad de motor"],
+    "governanceControls": [
+      "Permisos y acceso",
+      "Trazabilidad",
+      "Supervisión humana",
+      "Libertad de motor"
+    ],
     "governanceQuestions": [
-      { "title": "¿Quién puede consultar cada fuente?", "text": "Tu empresa define los permisos por sociedad, establecimiento, departamento, usuario y fuente de información. Cada usuario dispone de su propio historial de consultas e informes." }
+      {
+        "title": "¿Quién puede consultar cada fuente?",
+        "text": "Tu empresa define los permisos por sociedad, establecimiento, departamento, usuario y fuente de información. Cada usuario dispone de su propio historial de consultas e informes."
+      }
     ],
     "governanceOptions": [
-      { "title": "Motores de IA de pago (API)", "status": "Disponible", "text": "Conecta Kaito con Kairós y selecciona el motor más adecuado para el negocio según criterios económicos o de preferencia, manteniendo centralizados los permisos, los criterios de uso y la trazabilidad.", "icon": "hub" },
-      { "title": "Motores de IA locales", "status": "Próximamente", "text": "Ejecuta modelos dentro de la infraestructura de la organización para escenarios que requieren mayor soberanía, privacidad o control operativo.", "icon": "database" }
+      {
+        "title": "Motores de IA de pago (API)",
+        "status": "Disponible",
+        "text": "Conecta Kaito con Kairós y selecciona el motor más adecuado para el negocio según criterios económicos o de preferencia, manteniendo centralizados los permisos, los criterios de uso y la trazabilidad.",
+        "icon": "hub"
+      },
+      {
+        "title": "Motores de IA locales",
+        "status": "Próximamente",
+        "text": "Ejecuta modelos dentro de la infraestructura de la organización para escenarios que requieren mayor soberanía, privacidad o control operativo.",
+        "icon": "database"
+      }
     ],
     "governanceScopeNote": "El acceso a nuevas fuentes y las conciliaciones a medida dependen del alcance contratado.",
     "ctaEyebrow": "Kairós IA + Kaito",
@@ -162,7 +243,7 @@
   },
   "common": {
     "brand": "Kairós IA",
-    "footerCopy": "Kairós IA - © 2026. ALL RIGHTS RESERVED.",
+    "footerCopy": "Kairós IA - © 2026. Todos los derechos reservados.",
     "termsLabel": "Términos",
     "privacyLabel": "Privacidad",
     "capabilityEyebrowSuffix": "Capacidad Kairós IA",
@@ -599,7 +680,7 @@
         {
           "title": "PGD · Plataforma de Gobernanza de Datos",
           "subtitle": "Una capa integrada para centralizar, estructurar y gobernar la información.",
-          "description": "Kairós cuenta con una PGD, su Plataforma de Gobernanza de Datos, integrada dentro de esta capacidad. PGD centraliza, estructura y gobierna la información, permitiendo además su control, monitorización, sanitación y explotación. No es solo un almacén de datos: proporciona una visión más completa sobre el dato y facilita que la información pueda utilizarse de forma coherente y transversal.",
+          "description": "Kairós cuenta con una PGD, su Plataforma de Gobernanza de Datos, integrada dentro de esta capacidad. PGD centraliza, estructura y gobierna la información, permitiendo además su control, monitorización, depuración y explotación. No es solo un almacén de datos: proporciona una visión más completa sobre el dato y facilita que la información pueda utilizarse de forma coherente y transversal.",
           "image": "assets/casos-de-uso/informacion-decision/pgd-plataforma-gobernanza-datos.png",
           "caption": "Gobernanza, estructura y control de la información empresarial.",
           "alt": "Pantalla de Kairós IA con plataforma de gobernanza de datos e información estructurada.",
@@ -653,7 +734,7 @@
     "eyebrow": "Solicitar demo",
     "title": "Cuéntanos qué necesitas y te mostramos cómo puede ayudarte Kairós.",
     "lead": "Completa el formulario y prepararemos una reunión orientada a tus documentos, procesos, aplicaciones y necesidades de automatización.",
-    "cardEyebrow": "Kairós IA Contact",
+    "cardEyebrow": "Contacto Kairós IA",
     "cardText": "Un asistente empresarial preparado para comprender la información de tu negocio, automatizar procesos y ayudar a tus equipos a trabajar y decidir mejor.",
     "benefitsEyebrow": "Por qué elegir Kairós IA",
     "benefitsTitle": "Beneficios que se traducen en operación diaria."
@@ -938,7 +1019,7 @@
         {
           "icon": "database",
           "title": "PGD · Plataforma de Gobernanza de Datos",
-          "text": "Centraliza, estructura y gobierna la información, permitiendo su control, monitorización, sanitación y explotación."
+          "text": "Centraliza, estructura y gobierna la información, permitiendo su control, monitorización, depuración y explotación."
         },
         {
           "icon": "dashboard",
