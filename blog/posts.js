@@ -6,13 +6,17 @@ window.KAIROS_BLOG_POSTS = [
     category: "kairos-ia",
     tags: ["kairos-ia", "ia-aplicada", "datos", "procesos"],
     featured: false,
+    coverImage: "../assets/blog/gobernabilidad-dato-ia/hoteles-mediterraneos-acceso-conectado.png",
     content: {
       es: {
         title: "La importancia de la gobernabilidad del dato, del acceso a la información y de la IA",
         excerpt: "Una estrategia común para integrar las fuentes de información, definir quién puede consultar cada dato y supervisar cómo se utiliza la inteligencia artificial en el negocio.",
+        coverAlt: "Directivo hotelero gestionando el acceso conectado a la información de varios hoteles mediterráneos",
         readingTime: "8 min de lectura",
         sections: [
           {
+            image: "../assets/blog/gobernabilidad-dato-ia/hoteles-mediterraneos-acceso-conectado.png",
+            imageAlt: "Directivo hotelero gestionando el acceso conectado a la información de varios hoteles mediterráneos",
             paragraphs: [
               {
                 parts: [
@@ -97,9 +101,12 @@ window.KAIROS_BLOG_POSTS = [
       en: {
         title: "The importance of data, information access, and AI governance",
         excerpt: "A shared strategy for integrating information sources, defining who can access each data set, and overseeing how artificial intelligence is used across the business.",
+        coverAlt: "Hotel executive managing connected access to information across several Mediterranean hotels",
         readingTime: "8 min read",
         sections: [
           {
+            image: "../assets/blog/gobernabilidad-dato-ia/hoteles-mediterraneos-acceso-conectado.png",
+            imageAlt: "Hotel executive managing connected access to information across several Mediterranean hotels",
             paragraphs: [
               {
                 parts: [
