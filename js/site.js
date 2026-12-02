@@ -2093,6 +2093,7 @@ function initDemoForm() {
     if (submit) submit.disabled = true;
 
     try {
+      const searchParams = new URLSearchParams(window.location.search || "");
       const response = await fetch(`${rootPath()}/api/contact`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
@@ -2103,7 +2104,11 @@ function initDemoForm() {
           category: data.get("categoria"),
           message: data.get("mensaje"),
           website: data.get("website") || "",
-          lang: currentLanguage
+          lang: currentLanguage,
+          source_path: window.location.pathname || "/contacto.html",
+          utm_source: searchParams.get("utm_source") || "",
+          utm_medium: searchParams.get("utm_medium") || "",
+          utm_campaign: searchParams.get("utm_campaign") || ""
         })
       });
 
