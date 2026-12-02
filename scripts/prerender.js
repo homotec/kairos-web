@@ -275,7 +275,10 @@ function main() {
     const p = langPrefix(lang);
     return `<footer class="footer">
       <div class="container">
-        <span class="footer-copy">${escapeHtml(texts.common.footerCopy)}</span>
+        <div class="footer-meta">
+          <span class="footer-copy">${escapeHtml(texts.common.footerCopy)}</span>
+          <address class="footer-location">Palma de Mallorca · Illes Balears</address>
+        </div>
         <nav class="footer-links" aria-label="${escapeHtml(ui.aria.legalNav)}">
           <a href="${p}/quienes-somos.html">${escapeHtml(ui.footer.about)}</a>
           <a href="${p}/ethic-by-design.html" data-footer-ethic>${escapeHtml(ui.footer.ethic)}</a>
@@ -295,6 +298,7 @@ function main() {
     ogImage = DEFAULT_OG_IMAGE,
     publishedTime = "",
     noindex = false,
+    preloadHero = false,
     includeBlogAssets = false,
     jsonLd = null,
     mainHtml,
@@ -312,7 +316,11 @@ function main() {
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>${escapeHtml(title)}</title>
   <meta name="description" content="${escapeHtml(description)}">
-  ${noindex ? '<meta name="robots" content="noindex">' : `<link rel="canonical" href="${escapeHtml(selfUrl)}">`}
+  ${noindex ? '<meta name="robots" content="noindex">' : `<meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">\n  <link rel="canonical" href="${escapeHtml(selfUrl)}">`}
+  <meta name="geo.region" content="ES-PM">
+  <meta name="geo.placename" content="Palma de Mallorca">
+  <meta name="geo.position" content="39.5696;2.6502">
+  <meta name="ICBM" content="39.5696, 2.6502">
   <link rel="alternate" hreflang="es" href="${escapeHtml(esUrl)}">
   <link rel="alternate" hreflang="en" href="${escapeHtml(enUrl)}">
   <link rel="alternate" hreflang="x-default" href="${escapeHtml(esUrl)}">
@@ -328,6 +336,7 @@ function main() {
   <meta name="twitter:title" content="${escapeHtml(title)}">
   <meta name="twitter:description" content="${escapeHtml(description)}">
   <meta name="twitter:image" content="${escapeHtml(ogImage)}">
+  ${preloadHero ? `<link rel="preload" as="image" href="${assetUrl("assets/hero-principal.webp")}">` : ""}
   <link rel="stylesheet" href="/_external/fonts.googleapis.com/css2__174028bd7d.css">
   <link rel="stylesheet" href="/css/styles.css?v=${BUILD_VERSION}">
   <link rel="stylesheet" href="/css/current-design.css?v=${BUILD_VERSION}">
@@ -454,6 +463,48 @@ function main() {
             <h2>${escapeHtml(h.benefitsTitle)}</h2>
           </div>
           ${benefitGrid(texts.benefits, lang)}
+        </div>
+      </section>
+
+      <section id="recursos-y-faq" class="section home-seo-section">
+        <div class="container">
+          ${blogData.posts.length ? `
+            <div class="section-head">
+              <span class="eyebrow">${escapeHtml(h.resourcesEyebrow || (lang === "en" ? "Applied knowledge" : "Conocimiento aplicado"))}</span>
+              <h2>${escapeHtml(h.resourcesTitle || (lang === "en" ? "Featured applied AI resources" : "Recursos destacados de IA aplicada"))}</h2>
+            </div>
+            <div class="home-resources-grid">
+              ${blogData.posts.slice(0, 3).map((post) => {
+                const pc = post.content[lang] || post.content.es;
+                const readCta = lang === "en" ? "Read guide" : "Leer guía";
+                return `
+                  <article class="home-resource-card">
+                    <span class="home-resource-meta">${escapeHtml(blogTagLabel(post.category, lang))} · ${escapeHtml(pc.readingTime || "")}</span>
+                    <h3>${escapeHtml(pc.title)}</h3>
+                    <p>${escapeHtml(pc.excerpt)}</p>
+                    <a class="use-case-link" href="${p}/blog/${escapeHtml(post.slug)}/">
+                      <span>${escapeHtml(readCta)}</span>
+                      ${icon("arrow_forward")}
+                    </a>
+                  </article>
+                `;
+              }).join("")}
+            </div>
+          ` : ""}
+          ${Array.isArray(h.faqItems) && h.faqItems.length ? `
+            <div class="section-head home-faq-head">
+              <span class="eyebrow">${escapeHtml(h.faqEyebrow || "FAQ")}</span>
+              <h2>${escapeHtml(h.faqTitle || "")}</h2>
+            </div>
+            <div class="home-faq-list">
+              ${h.faqItems.map((item, idx) => `
+                <details class="home-faq-item"${idx === 0 ? " open" : ""}>
+                  <summary>${escapeHtml(item.question)}</summary>
+                  <p>${escapeHtml(item.answer)}</p>
+                </details>
+              `).join("")}
+            </div>
+          ` : ""}
         </div>
       </section>
 
@@ -1137,29 +1188,75 @@ function main() {
     subPath: "",
     distRel: "index.html",
     priority: "1.0",
-    buildForLang: (lang, texts) => ({
-      title: texts.home.metaTitle,
-      description: texts.home.metaDescription,
-      mainHtml: renderHomeMain(lang, texts),
-      jsonLd: {
-        "@context": "https://schema.org",
-        "@graph": [
-          {
-            "@type": "Organization",
-            "name": "Kairós IA",
-            "url": SITE_ORIGIN,
-            "logo": `${SITE_ORIGIN}/logo2.png`,
-            "email": "info@kairosia.digital"
+    buildForLang: (lang, texts) => {
+      const faqEntities = (texts.home.faqItems || []).map((item) => ({
+        "@type": "Question",
+        "name": item.question,
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": item.answer
+        }
+      }));
+      const graph = [
+        {
+          "@type": ["Organization", "ProfessionalService"],
+          "@id": `${SITE_ORIGIN}/#organization`,
+          "name": "Kairós IA",
+          "url": SITE_ORIGIN,
+          "logo": `${SITE_ORIGIN}/logo2.png`,
+          "image": DEFAULT_OG_IMAGE,
+          "email": "info@kairosia.digital",
+          "description": texts.home.metaDescription,
+          "address": {
+            "@type": "PostalAddress",
+            "addressLocality": "Palma",
+            "addressRegion": "Illes Balears",
+            "addressCountry": "ES"
           },
-          {
-            "@type": "WebSite",
-            "name": "Kairós IA",
-            "url": canonicalUrl(lang, ""),
-            "inLanguage": lang
-          }
-        ]
+          "geo": {
+            "@type": "GeoCoordinates",
+            "latitude": 39.5696,
+            "longitude": 2.6502
+          },
+          "areaServed": [
+            { "@type": "City", "name": "Palma de Mallorca" },
+            { "@type": "AdministrativeArea", "name": "Illes Balears" },
+            { "@type": "Country", "name": "España" }
+          ]
+        },
+        {
+          "@type": "SoftwareApplication",
+          "name": "Kaito - Agente Empresarial de IA",
+          "applicationCategory": "BusinessApplication",
+          "operatingSystem": "Web",
+          "url": `${SITE_ORIGIN}/kaito/`,
+          "provider": { "@id": `${SITE_ORIGIN}/#organization` }
+        },
+        {
+          "@type": "WebSite",
+          "name": "Kairós IA",
+          "url": canonicalUrl(lang, ""),
+          "inLanguage": lang,
+          "publisher": { "@id": `${SITE_ORIGIN}/#organization` }
+        }
+      ];
+      if (faqEntities.length) {
+        graph.push({
+          "@type": "FAQPage",
+          "mainEntity": faqEntities
+        });
       }
-    })
+      return {
+        title: texts.home.metaTitle,
+        description: texts.home.metaDescription,
+        preloadHero: true,
+        mainHtml: renderHomeMain(lang, texts),
+        jsonLd: {
+          "@context": "https://schema.org",
+          "@graph": graph
+        }
+      };
+    }
   });
 
   // 2. Kaito

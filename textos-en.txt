@@ -7,13 +7,13 @@
     "Para ajustar la imagen del hero de Ethics by Design, cambia heroImageZoom, heroImageOffsetX, heroImageOffsetY y heroImagePadding."
   ],
   "home": {
-    "metaTitle": "Kairós IA and Kaito | Intelligent platform and business agent",
-    "metaDescription": "Kairós IA centralizes documents and data, automates processes, and connects applications. Kaito lets teams query, prepare reports, and schedule automated tasks in natural language.",
-    "heroEyebrow": "Intelligent platform + business agent",
-    "heroTitleLine1": "Your documents, your data and your applications, connected with Kaito",
+    "metaTitle": "AI Consultancy & Automation in Mallorca | Kairós IA & Kaito",
+    "metaDescription": "Enterprise AI consultancy in Palma de Mallorca. Document automation, Odoo/ERP integration, and the Kaito AI agent for businesses and hotels in Spain.",
+    "heroEyebrow": "Palma de Mallorca · Balearic Islands · Intelligent platform + AI agent",
+    "heroTitleLine1": "AI Consultancy in Mallorca: your documents, data and ERP connected with Kaito",
     "heroTitleLine2": "",
     "heroStatement": "",
-    "heroLead": "Kairós IA is our intelligent platform that centralizes your documents and data, validates operations and automates processes. Through the Intelligent Connector®, Kaito accesses that information and data from your corporate applications as your AI business agent.",
+    "heroLead": "Kairós IA designs and implements process automation and intelligent document digitization for businesses and hotel chains in Palma de Mallorca and across Spain. Centralize your documents and data, integrate with Odoo or your ERP, and work in natural language with Kaito, your enterprise AI agent.",
     "heroExample": "Ask Kaito how production is progressing, request a purchasing report by supplier, or have it cross-reference information across different applications. You can now oversee every business area from a 100% secure, cross-functional platform using natural language.",
     "heroExampleEmphasis": "",
     "heroVideoCta": "Press play and discover, in under two minutes, what Kairós IA and Kaito can do for your business.",
@@ -80,14 +80,14 @@
     "capabilitiesIntro": "Combine the capabilities you need to solve each process.",
     "capabilitiesCtaText": "See how these capabilities combine to solve real business processes.",
     "capabilitiesCtaButton": "View use cases",
-    "useCasesEyebrow": "Intelligent platform",
-    "useCasesTitle": "What Kairós does",
+    "useCasesEyebrow": "AI & Automation Solutions · Mallorca & Spain",
+    "useCasesTitle": "Document automation and Odoo/ERP integration with Kairós IA",
     "useCasesIntroTitle": "",
     "useCasesIntroText": "Kairós IA digitizes and centralizes all your company's documents (contracts, quotes, delivery notes, invoices, timesheets, bank receipts...) alongside data from your business applications. From that information, its intelligent layer applies your control rules to validate prices and quantities, reconcile documents, and post data into your systems securely and transparently. Kairós adapts to your processes and evolves at the pace your business needs.",
     "useCasesSubtitle": "",
     "useCasesClaim": "",
     "kaitoSectionEyebrow": "Cross-functional business agent",
-    "kaitoSectionTitle": "What Kaito does",
+    "kaitoSectionTitle": "Kaito: the enterprise AI agent connected to your data",
     "kaitoSectionLead": "Kaito is the Kairós IA business agent. Through the Intelligent Connector, it works with your documents and data from your applications. You can ask it questions by text or voice from your mobile or computer, listen to its answers, prepare reports and schedule alerts according to your company's criteria.",
     "kaitoCards": [
       {
@@ -110,7 +110,29 @@
     "ctaTitle": "Which process would you like to see in a demo?",
     "ctaText": "Tell us which documents you use and which applications you work with. We will show you how Kairós IA and Kaito fit into your operations.",
     "ctaButton": "Request a demo",
-    "whatDiagramAlt": "Kairós IA as an intelligent layer between applications, processes, documents, teams, and decision-making."
+    "whatDiagramAlt": "Kairós IA as an intelligent layer between applications, processes, documents, teams, and decision-making.",
+    "resourcesEyebrow": "Applied knowledge",
+    "resourcesTitle": "Featured applied AI resources",
+    "faqEyebrow": "Frequently asked questions",
+    "faqTitle": "AI consultancy and automation for businesses in Mallorca and Balearic Islands",
+    "faqItems": [
+      {
+        "question": "What services does Kairós IA offer as an AI consultancy in Mallorca?",
+        "answer": "Kairós IA designs and implements AI document digitization solutions (invoices, delivery notes, and contracts), process automation in Odoo and corporate ERPs, and deployment of the Kaito enterprise agent for companies in Mallorca and the Balearic Islands."
+      },
+      {
+        "question": "Can AI automation be integrated directly into our existing Odoo or ERP?",
+        "answer": "Yes. Our AI workflows connect via API and native connectors with Odoo and other corporate ERPs to automate accounting entries, purchase order and delivery note reconciliation, and operational reporting without replacing your core infrastructure."
+      },
+      {
+        "question": "How does the Kaito enterprise agent help hotels and companies in the Balearic Islands?",
+        "answer": "Kaito works as an agentic assistant securely connected to your organization's documents, contracts, and ERP, drastically reducing back-office administrative work in hospitality and enabling instant executive queries."
+      },
+      {
+        "question": "Is it safe to process corporate invoices and contracts with artificial intelligence?",
+        "answer": "Yes. All our architectures operate under strict data governance, European GDPR compliance, and isolated environments where corporate data is never used to train external public models."
+      }
+    ]
   },
   "kaito": {
     "metaTitle": "Kaito | The Kairós IA business agent",
