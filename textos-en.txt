@@ -679,8 +679,57 @@
       ]
     },
     {
-      "id": "informacion-decision",
+      "id": "automatizacion-validacion-medida",
       "number": "06",
+      "icon": "rule",
+      "title": "Custom automation and validation",
+      "microclaim": "Adapt workflows, business rules, and approvals to your company's real operations.",
+      "paragraphs": [
+        "Kairós IA tailors automation and validation checks to each organization's real operating rules: verifying documents, master data, amounts, thresholds, and business conditions before pushing data into your ERP, PMS, or corporate systems.",
+        "Whenever a record meets every criterion it moves forward automatically; if an exception appears or authorization is required, Kairós routes it to the right owner with full validation traceability."
+      ],
+      "capabilities": [
+        "Data governance",
+        "Validations",
+        "Integrations"
+      ],
+      "slug": "casos-de-uso/automatizacion-validacion-medida/index.html",
+      "ctaText": "View use case",
+      "description": "Kairós IA adapts automation flows, business rules, cross-checks, and approvals to your company's real operations before updating any connected ERP, PMS, or corporate system, with full traceability and exception-based review.",
+      "galleryEyebrow": "Custom automation and validation",
+      "galleryTitle": "Automated processes governed by your business rules and always under control.",
+      "galleryIntro": "Every company has its own thresholds, review criteria, and approval levels. Kairós IA automates repetitive work and escalates only what requires a decision.",
+      "galleryItems": [
+        {
+          "title": "Custom business and validation rules",
+          "subtitle": "Tailored criteria for each workflow, property, or department.",
+          "description": "Define which fields, tolerances, amounts, tax conditions, or cross-checks must be verified automatically before accepting any document or transaction."
+        },
+        {
+          "title": "Approval workflows and exception handling",
+          "subtitle": "Automate compliant records and focus only on real discrepancies.",
+          "description": "Items that pass all checks move forward without manual effort, while mismatches or out-of-threshold amounts are routed to the appropriate owner."
+        },
+        {
+          "title": "Human-in-the-loop oversight at critical steps",
+          "subtitle": "Control and review before consolidating any operation.",
+          "description": "Combine automated execution with review or sign-off checkpoints wherever your organization needs direct operational or financial oversight."
+        },
+        {
+          "title": "Integration with any ERP, PMS, or application",
+          "subtitle": "Consistent governance without being tied to a single system.",
+          "description": "Run custom rules and workflows on top of your existing ERP, PMS, purchasing tools, or internal systems so only clean, validated data enters your records."
+        },
+        {
+          "title": "End-to-end traceability and continuous adaptation",
+          "subtitle": "Every applied rule and approval is logged.",
+          "description": "Track who approved each step, under what rule, and when, while adapting automations smoothly as your company's operations evolve."
+        }
+      ]
+    },
+    {
+      "id": "informacion-decision",
+      "number": "07",
       "icon": "query_stats",
       "title": "AI, information and decision-making",
       "microclaim": "Turn your company's information into useful knowledge for better decisions.",
