@@ -572,8 +572,57 @@ const DEFAULT_TEXTS = {
       ]
     },
     {
-      "id": "informacion-decision",
+      "id": "automatizacion-validacion-medida",
       "number": "06",
+      "icon": "rule",
+      "title": "Automatización y validación a medida",
+      "microclaim": "Adapta flujos, reglas de negocio y aprobaciones a la operativa real de tu empresa.",
+      "paragraphs": [
+        "Kairós IA adapta la automatización y las validaciones a las reglas reales de cada organización: comprueba documentos, datos maestros, importes, umbrales y condiciones operativas antes de trasladar la información a tu ERP, PMS o aplicación corporativa.",
+        "Cuando un registro cumple todos los criterios avanza de forma automática; si aparece una incidencia o requiere autorización específica, Kairós la escala al responsable adecuado dejando trazabilidad completa de cada validación."
+      ],
+      "capabilities": [
+        "Gobierno del dato",
+        "Validaciones",
+        "Integraciones"
+      ],
+      "slug": "casos-de-uso/automatizacion-validacion-medida/index.html",
+      "ctaText": "Ver caso de uso",
+      "description": "Kairós IA adapta flujos de automatización, reglas de negocio, comprobaciones y aprobaciones a la operativa real de cada empresa antes de actualizar cualquier ERP, PMS o sistema conectado, con trazabilidad completa y trabajo por excepción.",
+      "galleryEyebrow": "Automatización y validación a medida",
+      "galleryTitle": "Procesos automatizados bajo tus reglas de negocio y siempre bajo control.",
+      "galleryIntro": "Cada empresa tiene sus propios umbrales, criterios de revisión y niveles de aprobación. Kairós IA automatiza lo repetitivo y escala solo lo que requiere decisión.",
+      "galleryItems": [
+        {
+          "title": "Reglas de negocio y validación personalizadas",
+          "subtitle": "Criterios propios adaptados a cada proceso, centro o departamento.",
+          "description": "Define qué campos, tolerancias, importes, condiciones fiscales o comprobaciones cruzadas deben verificarse automáticamente antes de aceptar un documento o movimiento."
+        },
+        {
+          "title": "Flujos de aprobación y trabajo por excepción",
+          "subtitle": "Automatiza lo correcto y revisa solo las incidencias reales.",
+          "description": "Los casos que superan todas las validaciones continúan sin intervención manual, mientras que las discrepancias o importes por encima de umbral se enrutan al responsable correspondiente."
+        },
+        {
+          "title": "Supervisión humana en puntos críticos",
+          "subtitle": "Control y criterio antes de consolidar cualquier operación.",
+          "description": "Combina pasos automáticos con puntos de revisión o confirmación manual donde la empresa necesita mantener el control operativo o financiero."
+        },
+        {
+          "title": "Integración con cualquier ERP, PMS o aplicación",
+          "subtitle": "Gobierno homogéneo sin depender de un único software de gestión.",
+          "description": "Conecta reglas y flujos sobre tu ERP, PMS, herramienta de compras o sistemas internos actuales para garantizar que solo entren datos limpios y validados."
+        },
+        {
+          "title": "Trazabilidad completa y evolución continua",
+          "subtitle": "Cada regla aplicada y cada aprobación quedan registradas.",
+          "description": "Consulta quién validó qué, bajo qué criterio y en qué momento, ajustando las automatizaciones conforme cambia la operativa de la empresa."
+        }
+      ]
+    },
+    {
+      "id": "informacion-decision",
+      "number": "07",
       "icon": "query_stats",
       "title": "Información y decisión",
       "microclaim": "Convierte la información de tu empresa en conocimiento útil para decidir mejor.",

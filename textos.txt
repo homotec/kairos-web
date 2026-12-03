@@ -7,13 +7,13 @@
     "Para ajustar la imagen del hero de Ethics by Design, cambia heroImageZoom, heroImageOffsetX, heroImageOffsetY y heroImagePadding."
   ],
   "home": {
-    "metaTitle": "Kairós IA y Kaito | Plataforma inteligente y agente empresarial",
-    "metaDescription": "Kairós IA centraliza documentos y datos, automatiza procesos y conecta aplicaciones. Kaito permite consultar, preparar informes y programar tareas automatizadas en lenguaje natural.",
-    "heroEyebrow": "Plataforma inteligente + agente empresarial",
-    "heroTitleLine1": "Tus documentos, tus datos y tus aplicaciones, conectados con Kaito",
+    "metaTitle": "Kairós IA y Kaito | Gobierno del Dato y de la IA Empresarial",
+    "metaDescription": "Gobierno del dato con Kairós IA y gobierno de la IA empresarial con Kaito. Conecta documentos y cualquier ERP o PMS desde Palma de Mallorca y España.",
+    "heroEyebrow": "Gobierno del dato (Kairós) + Gobierno de la IA (Kaito) · Palma de Mallorca",
+    "heroTitleLine1": "Kairós gobierna tus datos. Kaito gobierna la IA que accede a ellos.",
     "heroTitleLine2": "",
     "heroStatement": "",
-    "heroLead": "Kairós IA es nuestra plataforma inteligente que centraliza tus documentos y datos, valida operaciones y automatiza procesos. A través del Conector Inteligente®, Kaito accede a esa información y a la de tus aplicaciones corporativas como tu agente empresarial de IA.",
+    "heroLead": "Dos productos complementarios para empresas y grupos hoteleros de Mallorca, Baleares y España. Kairós IA centraliza documentos, valida operaciones y gobierna la información de cualquier ERP, PMS o aplicación corporativa. Kaito es el agente empresarial que controla quién, cómo y con qué permisos consulta y actúa con IA sobre esos datos.",
     "heroExample": "Pregúntale a Kaito cómo evoluciona la producción, pídele un informe de compras por proveedor o solicita que cruce información entre distintas aplicaciones. Ahora puedes controlar las distintas áreas de negocio desde una plataforma 100 % segura y transversal, utilizando lenguaje natural.",
     "heroExampleEmphasis": "",
     "heroVideoCta": "Dale al play y descubre, en menos de dos minutos, qué hacen Kairós IA y Kaito por tu empresa.",
@@ -80,14 +80,14 @@
     "capabilitiesIntro": "Combina las capacidades que necesitas para resolver cada proceso.",
     "capabilitiesCtaText": "Descubre cómo se combinan estas capacidades para resolver procesos empresariales reales.",
     "capabilitiesCtaButton": "Ver casos de uso",
-    "useCasesEyebrow": "Plataforma inteligente",
-    "useCasesTitle": "Qué hace Kairós",
+    "useCasesEyebrow": "Producto 1 · Gobierno del dato y procesos",
+    "useCasesTitle": "Kairós IA: gobierno del dato, documentos y automatización conectada a tu ERP, PMS y aplicaciones corporativas",
     "useCasesIntroTitle": "",
     "useCasesIntroText": "Kairós IA digitaliza y centraliza todos los documentos de tu empresa (contratos, presupuestos, albaranes, facturas, partes de trabajo, recibos bancarios...) junto con los datos de tus aplicaciones de negocio. A partir de esa información, su capa inteligente aplica tus reglas de control para validar, por ejemplo, precios y cantidades, conciliar documentos y registrar los datos en tus sistemas de forma segura y transparente. Además, Kairós se adapta a tus procesos y evoluciona al ritmo que necesite tu negocio.",
     "useCasesSubtitle": "",
     "useCasesClaim": "",
-    "kaitoSectionEyebrow": "Agente empresarial transversal",
-    "kaitoSectionTitle": "Qué hace Kaito",
+    "kaitoSectionEyebrow": "Producto 2 · Gobierno de la IA empresarial",
+    "kaitoSectionTitle": "Kaito: gobierno de la IA que accede a tus datos con permisos y trazabilidad",
     "kaitoSectionLead": "Kaito es el agente empresarial de Kairós IA. A través del Conector Inteligente, trabaja con tus documentos y con los datos de tus aplicaciones. Puedes preguntarle por texto o voz desde el móvil o el ordenador, escuchar sus respuestas, preparar informes y programar avisos según los criterios de tu empresa.",
     "kaitoCards": [
       {
@@ -110,7 +110,29 @@
     "ctaTitle": "¿Qué proceso te gustaría ver en una demo?",
     "ctaText": "Cuéntanos qué documentos utilizas y con qué aplicaciones trabajas. Te mostraremos cómo encajan Kairós IA y Kaito en tu operativa.",
     "ctaButton": "Solicitar demo",
-    "whatDiagramAlt": "Kairós IA como capa inteligente entre aplicaciones, procesos, documentos y equipos."
+    "whatDiagramAlt": "Kairós IA como capa inteligente entre aplicaciones, procesos, documentos y equipos.",
+    "resourcesEyebrow": "Gobierno del dato e IA aplicada",
+    "resourcesTitle": "Guías sobre gobernabilidad del dato, acceso e IA empresarial",
+    "faqEyebrow": "Preguntas frecuentes",
+    "faqTitle": "Gobierno del dato con Kairós y gobierno de la IA con Kaito",
+    "faqItems": [
+      {
+        "question": "¿Cuál es la diferencia entre Kairós IA y Kaito?",
+        "answer": "Son dos productos complementarios. Kairós IA resuelve el gobierno del dato: centraliza documentos (facturas, albaranes, contratos, recibos), aplica reglas de validación, concilia operaciones y conecta con tus sistemas de gestión. Kaito resuelve el gobierno de la IA que accede a esos datos: permite consultar, analizar, generar informes y programar seguimientos en lenguaje natural bajo permisos por usuario, centro y rol."
+      },
+      {
+        "question": "¿Con qué ERPs, PMS o sistemas empresariales se integran Kairós IA y Kaito?",
+        "answer": "La plataforma es agnóstica respecto al software base. A través del Conector Inteligente®, Kairós IA y Kaito se conectan con cualquier ERP, PMS hotelero, sistema de compras, CRM o herramienta de Business Intelligence sin obligarte a sustituir tus aplicaciones actuales."
+      },
+      {
+        "question": "¿Cómo garantizan el gobierno, la seguridad y los permisos de acceso a la IA?",
+        "answer": "Cada usuario solo consulta con Kaito los datos, establecimientos y documentos autorizados para su rol. Toda la operación sigue el marco Ethics by Design con trazabilidad completa, control de costes y consumo de modelos, cumplimiento RGPD y aislamiento para no entrenar modelos públicos con información corporativa."
+      },
+      {
+        "question": "¿Para qué empresas están pensados Kairós IA y Kaito?",
+        "answer": "Están diseñados para empresas medianas, grupos empresariales y cadenas hoteleras de Palma de Mallorca, Baleares y España que manejan alto volumen documental o múltiples sistemas de gestión y necesitan gobernar tanto sus datos como el uso corporativo de la inteligencia artificial."
+      }
+    ]
   },
   "kaito": {
     "metaTitle": "Kaito | El agente empresarial de Kairós IA",
@@ -654,8 +676,57 @@
       ]
     },
     {
-      "id": "informacion-decision",
+      "id": "automatizacion-validacion-medida",
       "number": "06",
+      "icon": "rule",
+      "title": "Automatización y validación a medida",
+      "microclaim": "Adapta flujos, reglas de negocio y aprobaciones a la operativa real de tu empresa.",
+      "paragraphs": [
+        "Kairós IA adapta la automatización y las validaciones a las reglas reales de cada organización: comprueba documentos, datos maestros, importes, umbrales y condiciones operativas antes de trasladar la información a tu ERP, PMS o aplicación corporativa.",
+        "Cuando un registro cumple todos los criterios avanza de forma automática; si aparece una incidencia o requiere autorización específica, Kairós la escala al responsable adecuado dejando trazabilidad completa de cada validación."
+      ],
+      "capabilities": [
+        "Gobierno del dato",
+        "Validaciones",
+        "Integraciones"
+      ],
+      "slug": "casos-de-uso/automatizacion-validacion-medida/index.html",
+      "ctaText": "Ver caso de uso",
+      "description": "Kairós IA adapta flujos de automatización, reglas de negocio, comprobaciones y aprobaciones a la operativa real de cada empresa antes de actualizar cualquier ERP, PMS o sistema conectado, con trazabilidad completa y trabajo por excepción.",
+      "galleryEyebrow": "Automatización y validación a medida",
+      "galleryTitle": "Procesos automatizados bajo tus reglas de negocio y siempre bajo control.",
+      "galleryIntro": "Cada empresa tiene sus propios umbrales, criterios de revisión y niveles de aprobación. Kairós IA automatiza lo repetitivo y escala solo lo que requiere decisión.",
+      "galleryItems": [
+        {
+          "title": "Reglas de negocio y validación personalizadas",
+          "subtitle": "Criterios propios adaptados a cada proceso, centro o departamento.",
+          "description": "Define qué campos, tolerancias, importes, condiciones fiscales o comprobaciones cruzadas deben verificarse automáticamente antes de aceptar un documento o movimiento."
+        },
+        {
+          "title": "Flujos de aprobación y trabajo por excepción",
+          "subtitle": "Automatiza lo correcto y revisa solo las incidencias reales.",
+          "description": "Los casos que superan todas las validaciones continúan sin intervención manual, mientras que las discrepancias o importes por encima de umbral se enrutan al responsable correspondiente."
+        },
+        {
+          "title": "Supervisión humana en puntos críticos",
+          "subtitle": "Control y criterio antes de consolidar cualquier operación.",
+          "description": "Combina pasos automáticos con puntos de revisión o confirmación manual donde la empresa necesita mantener el control operativo o financiero."
+        },
+        {
+          "title": "Integración con cualquier ERP, PMS o aplicación",
+          "subtitle": "Gobierno homogéneo sin depender de un único software de gestión.",
+          "description": "Conecta reglas y flujos sobre tu ERP, PMS, herramienta de compras o sistemas internos actuales para garantizar que solo entren datos limpios y validados."
+        },
+        {
+          "title": "Trazabilidad completa y evolución continua",
+          "subtitle": "Cada regla aplicada y cada aprobación quedan registradas.",
+          "description": "Consulta quién validó qué, bajo qué criterio y en qué momento, ajustando las automatizaciones conforme cambia la operativa de la empresa."
+        }
+      ]
+    },
+    {
+      "id": "informacion-decision",
+      "number": "07",
       "icon": "query_stats",
       "title": "Información y decisión",
       "microclaim": "Convierte la información de tu empresa en conocimiento útil para decidir mejor.",
