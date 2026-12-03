@@ -1,0 +1,49 @@
+# Kairós IA y Kaito
+
+> Plataforma empresarial de gobierno del dato (Kairós IA) y gobierno de la inteligencia artificial (Kaito), desarrollada en Palma de Mallorca (Illes Balears, España) para organizaciones y grupos empresariales en España e internacionales.
+
+## Qué hace cada producto
+
+- **Kairós IA (Producto 1 · Gobierno del dato y procesos):** Digitaliza, centraliza, concilia y valida documentación operativa y datos maestros (contratos, albaranes, facturas, pedidos, partes de trabajo, recibos bancarios) antes de integrarlos en cualquier **ERP, PMS, CRM o aplicación corporativa** mediante el Conector Inteligente®, con automatización y reglas de validación a medida y supervisión humana por excepción.
+- **Kaito (Producto 2 · Gobierno de la IA empresarial):** Capa gobernada de acceso conversacional, consultas en lenguaje natural, análisis ejecutivos, alertas y tareas programadas sobre los datos previamente estructurados y validados por Kairós IA, con control de permisos por rol y trazabilidad completa.
+
+## Arquitectura e integraciones
+
+- Software **agnóstico de ERP y PMS**: se integra sobre los sistemas existentes sin obligar a sustituirlos (ERP, PMS hotelero, compras, contabilidad, inventario, herramientas internas o de BI).
+- Enfoque **Ethics by Design**: control de acceso por perfil, trazabilidad de validaciones, separación entre automatización segura y supervisión humana.
+- Sede: Palma de Mallorca, Illes Balears, España.
+
+## Páginas principales (Español)
+
+- [Inicio: Kairós IA y Kaito](https://www.kairosia.digital/): Presentación de ambos productos, casos de uso y preguntas frecuentes.
+- [Kaito: Agente y gobierno de IA](https://www.kairosia.digital/kaito/): Arquitectura, permisos, consultas en lenguaje natural y ejemplos de uso.
+- [Centralización documental y de datos](https://www.kairosia.digital/casos-de-uso/centralizacion-documental-datos/): Unificación de documentos y datos de ERP o PMS.
+- [Gestión inteligente de facturas](https://www.kairosia.digital/casos-de-uso/automatizacion-facturas/): Lectura, validación, detección de incidencias e integración en sistemas de gestión.
+- [Gestión inteligente de albaranes](https://www.kairosia.digital/casos-de-uso/automatizacion-registro-albaranes/): Digitalización y validación operativa desde la entrada del albarán.
+- [Conciliación](https://www.kairosia.digital/casos-de-uso/conciliacion/): Contrastación de pedidos, albaranes y facturas y gestión por excepción.
+- [Gestión inteligente de contratos](https://www.kairosia.digital/casos-de-uso/gestion-contratos/): Extracción estructurada, vencimientos, renovaciones y alertas contractuales.
+- [Automatización y validación a medida](https://www.kairosia.digital/casos-de-uso/automatizacion-validacion-medida/): Reglas de negocio, flujos de aprobación y trazabilidad sobre cualquier ERP o PMS.
+- [Información y decisión (PGD)](https://www.kairosia.digital/casos-de-uso/informacion-decision/): Plataforma de Gobernanza de Datos, indicadores y reporting transversal.
+- [Ethics by Design](https://www.kairosia.digital/ethic-by-design.html): Principios de gobierno responsable de datos e inteligencia artificial.
+- [Quiénes somos](https://www.kairosia.digital/quienes-somos.html): Equipo y trayectoria desde Palma de Mallorca.
+- [Solicitar demo / Contacto](https://www.kairosia.digital/contacto.html): Formulario de demostración y contacto.
+
+## Publicaciones y guías del Blog
+
+- [Blog de Kairós IA](https://www.kairosia.digital/blog/): Guías técnicas y ejecutivas sobre gobierno del dato, automatización de back-office e IA empresarial.
+- [La importancia de la gobernabilidad del dato, del acceso a la información y de la IA](https://www.kairosia.digital/blog/gobernabilidad-dato-acceso-informacion-ia/)
+- [Kairós IA: una base de información conectada para llevar la IA a procesos reales](https://www.kairosia.digital/blog/base-informacion-conectada-ia-procesos-reales/)
+- [IA en el back-office hotelero: 6 procesos que ya pueden automatizarse en 2026](https://www.kairosia.digital/blog/ia-back-office-hotelero-6-procesos-automatizables-2026/)
+- [Conciliación automática de pedidos, albaranes y facturas con IA (3-Way Matching)](https://www.kairosia.digital/blog/conciliacion-automatica-pedidos-albaranes-facturas-ia-erp/)
+
+## Key Pages (English)
+
+- [Home: Kairós IA & Kaito](https://www.kairosia.digital/en/): Data governance platform and enterprise AI governance overview.
+- [Kaito: Enterprise AI Agent](https://www.kairosia.digital/en/kaito/): Permission-controlled natural language analytics and scheduled monitoring.
+- [Use Cases Overview & Automation](https://www.kairosia.digital/en/casos-de-uso/automatizacion-validacion-medida/): Custom workflows, validation rules, and ERP/PMS integrations.
+- [Blog (EN)](https://www.kairosia.digital/en/blog/): Articles on enterprise data governance and AI operations.
+- [Request a Demo](https://www.kairosia.digital/en/contacto.html): Contact and live product demonstration.
+
+## Sitemap
+
+- [XML Sitemap (ES + EN hreflang)](https://www.kairosia.digital/sitemap.xml)

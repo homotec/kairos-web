@@ -1917,8 +1917,8 @@ function renderNotFound() {
         <h1>${escapeHtml(nf.title)}</h1>
         <p class="lead">${escapeHtml(nf.lead)}</p>
         <div class="button-row">
-          <a class="btn" href="${root}/index.html">${icon("arrow_back")}${escapeHtml(nf.homeButton)}</a>
-          <a class="btn secondary" href="${root}/blog/index.html">${escapeHtml(nf.blogButton)}</a>
+          <a class="btn" href="${root || ""}/">${icon("arrow_back")}${escapeHtml(nf.homeButton)}</a>
+          <a class="btn secondary" href="${root || ""}/blog/">${escapeHtml(nf.blogButton)}</a>
         </div>
       </div>
     </section>
@@ -2250,7 +2250,7 @@ function renderStaticText() {
       const href = link.getAttribute("href") || "";
       if (link.hasAttribute("data-nav-blog")) link.textContent = labels.nav.blog;
       else if (link.hasAttribute("data-nav-kaito")) link.textContent = labels.nav.kaito;
-      else if (href.includes("index.html") && !href.includes("#")) link.textContent = labels.nav.home;
+      else if (href === "/" || href === "/en/" || (href.includes("index.html") && !href.includes("#"))) link.textContent = labels.nav.home;
       else if (href.includes("#que-es-kairos")) link.textContent = labels.nav.what;
       else if (href.includes("#casos-de-uso")) link.textContent = labels.nav.does;
       else if (href.includes("#beneficios")) link.textContent = labels.nav.benefits;
