@@ -81,7 +81,7 @@
     "capabilitiesCtaText": "See how these capabilities combine to solve real business processes.",
     "capabilitiesCtaButton": "View use cases",
     "useCasesEyebrow": "Product 1 · Data & process governance",
-    "useCasesTitle": "Kairós IA: data governance, documents, and automation connected to your ERP",
+    "useCasesTitle": "Kairós IA: data governance, documents, and automation connected to your ERP, PMS, and corporate applications",
     "useCasesIntroTitle": "",
     "useCasesIntroText": "Kairós IA digitizes and centralizes all your company's documents (contracts, quotes, delivery notes, invoices, timesheets, bank receipts...) alongside data from your business applications. From that information, its intelligent layer applies your control rules to validate prices and quantities, reconcile documents, and post data into your systems securely and transparently. Kairós adapts to your processes and evolves at the pace your business needs.",
     "useCasesSubtitle": "",

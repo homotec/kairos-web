@@ -81,7 +81,7 @@
     "capabilitiesCtaText": "Descubre cómo se combinan estas capacidades para resolver procesos empresariales reales.",
     "capabilitiesCtaButton": "Ver casos de uso",
     "useCasesEyebrow": "Producto 1 · Gobierno del dato y procesos",
-    "useCasesTitle": "Kairós IA: gobierno del dato, documentos y automatización conectada a tu ERP",
+    "useCasesTitle": "Kairós IA: gobierno del dato, documentos y automatización conectada a tu ERP, PMS y aplicaciones corporativas",
     "useCasesIntroTitle": "",
     "useCasesIntroText": "Kairós IA digitaliza y centraliza todos los documentos de tu empresa (contratos, presupuestos, albaranes, facturas, partes de trabajo, recibos bancarios...) junto con los datos de tus aplicaciones de negocio. A partir de esa información, su capa inteligente aplica tus reglas de control para validar, por ejemplo, precios y cantidades, conciliar documentos y registrar los datos en tus sistemas de forma segura y transparente. Además, Kairós se adapta a tus procesos y evoluciona al ritmo que necesite tu negocio.",
     "useCasesSubtitle": "",
