@@ -341,8 +341,10 @@ function main() {
   <link rel="stylesheet" href="/css/styles.css?v=${BUILD_VERSION}">
   <link rel="stylesheet" href="/css/current-design.css?v=${BUILD_VERSION}">
   ${includeBlogAssets ? `<link rel="stylesheet" href="/css/blog.css?v=${BUILD_VERSION}">` : ""}
-  <link rel="icon" type="image/png" href="/logo2.png?v=${BUILD_VERSION}">
-  <link rel="apple-touch-icon" href="/logo2.png?v=${BUILD_VERSION}">
+  <link rel="icon" href="/favicon.ico?v=${BUILD_VERSION}" sizes="any">
+  <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png?v=${BUILD_VERSION}">
+  <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192x192.png?v=${BUILD_VERSION}">
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=${BUILD_VERSION}">
   ${jsonLd ? `<script type="application/ld+json">${JSON.stringify(jsonLd)}</script>` : ""}
 </head>
 <body data-root="" data-prerendered="true" data-page-lang="${lang}">
@@ -1151,7 +1153,7 @@ function main() {
   for (const dir of ["assets", "css", "js", "_external"]) {
     copyRecursive(dir);
   }
-  for (const file of ["blog/blog.js", "blog/posts.js", "logo2.png", "favicon.ico", "robots.txt", "textos.txt", "textos-en.txt"]) {
+  for (const file of ["blog/blog.js", "blog/posts.js", "logo2.png", "favicon.ico", "favicon-48x48.png", "favicon-192x192.png", "apple-touch-icon.png", "robots.txt", "textos.txt", "textos-en.txt"]) {
     copyRecursive(file);
   }
 
