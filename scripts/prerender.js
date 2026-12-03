@@ -8,7 +8,7 @@ const vm = require("vm");
 const ROOT = path.resolve(__dirname, "..");
 const DIST = path.join(ROOT, "dist");
 const SITE_ORIGIN = "https://www.kairosia.digital";
-const BUILD_VERSION = "20261202-phase3";
+const BUILD_VERSION = "20261203-seo-tech";
 const DEFAULT_OG_IMAGE = `${SITE_ORIGIN}/assets/og-kairos.jpg`;
 
 function readText(relPath) {
@@ -228,7 +228,7 @@ function main() {
 
   function pageHref(slugPath) {
     if (!slugPath) return "contacto.html";
-    return slugPath.endsWith("/") ? `${slugPath}index.html` : slugPath;
+    return String(slugPath).replace(/(?:^|\/)index\.html$/, (m) => (m.startsWith("/") ? "/" : ""));
   }
 
   function renderHeader(lang, texts) {
@@ -242,24 +242,24 @@ function main() {
 
     return `<header class="site-header">
       <nav class="nav" aria-label="${escapeHtml(ui.aria.mainNav)}">
-        <a class="brand" href="${p}/index.html" aria-label="${escapeHtml(texts.common.brand)}">
+        <a class="brand" href="${p}/" aria-label="${escapeHtml(texts.common.brand)}">
           <img src="/logo2.png?v=${BUILD_VERSION}" alt="${escapeHtml(texts.common.brand)}">
           <span>${escapeHtml(texts.common.brand)}</span>
         </a>
         <button class="mobile-menu-toggle" type="button" aria-label="${escapeHtml(ui.aria.openMenu)}" data-open-label="${escapeHtml(ui.aria.openMenu)}" data-close-label="${escapeHtml(ui.aria.closeMenu)}" aria-expanded="false"><span class="menu-glyph" aria-hidden="true">☰</span></button>
         <div class="nav-links">
-          <a href="${p}/index.html">${escapeHtml(ui.nav.home)}</a>
+          <a href="${p}/">${escapeHtml(ui.nav.home)}</a>
           <div class="nav-dropdown" data-what-does-menu>
             <button class="nav-dropdown-toggle" type="button" aria-expanded="false" aria-controls="what-does-menu-panel-0"><span data-does-label>${escapeHtml(ui.nav.does)}</span><span class="nav-dropdown-caret" aria-hidden="true">⌄</span></button>
             <div class="nav-dropdown-panel" id="what-does-menu-panel-0">
-              <a class="nav-dropdown-primary" href="${p}/index.html#casos-de-uso" data-assistant-link>${escapeHtml(assistantLabel)}</a>
+              <a class="nav-dropdown-primary" href="${p}/#casos-de-uso" data-assistant-link>${escapeHtml(assistantLabel)}</a>
               <span class="nav-dropdown-heading" data-cases-label>${escapeHtml(casesHeading)}</span>
               <div class="nav-dropdown-cases" data-case-links>${useCaseLinks}</div>
             </div>
           </div>
-          <a href="${p}/kaito/index.html" data-nav-kaito>${escapeHtml(ui.nav.kaito)}</a>
-          <a href="${p}/index.html#beneficios">${escapeHtml(ui.nav.benefits)}</a>
-          <a href="${p}/blog/index.html" data-nav-blog>${escapeHtml(ui.nav.blog)}</a>
+          <a href="${p}/kaito/" data-nav-kaito>${escapeHtml(ui.nav.kaito)}</a>
+          <a href="${p}/#beneficios">${escapeHtml(ui.nav.benefits)}</a>
+          <a href="${p}/blog/" data-nav-blog>${escapeHtml(ui.nav.blog)}</a>
           <a href="${p}/contacto.html">${escapeHtml(ui.nav.demo)}</a>
           <div class="language-switcher" data-language-switcher>
             <button type="button" data-lang-choice="es" aria-label="Ver web en español"${lang === "es" ? ' class="active" aria-pressed="true"' : ' aria-pressed="false"'}>ES</button>
@@ -391,7 +391,7 @@ function main() {
         <div class="use-case-icon">${icon(["query_stats", "monitoring", "timer"][index] || "psychology")}</div>
         <h3>${escapeHtml(example.title)}</h3>
         <p class="use-case-microclaim">${escapeHtml(example.text || example.prompts?.[0])}</p>
-        <a class="use-case-link" href="${p}/kaito/index.html">
+        <a class="use-case-link" href="${p}/kaito/">
           <span>${escapeHtml(h.kaitoSectionButton)}</span>
           ${icon("arrow_forward")}
         </a>
@@ -453,7 +453,7 @@ function main() {
           </div>
           <div class="use-case-grid">${kaitoCards}</div>
           <div class="kaito-home-actions">
-            <a class="btn secondary" href="${p}/kaito/index.html">${icon("arrow_forward")}${escapeHtml(h.kaitoSectionButton)}</a>
+            <a class="btn secondary" href="${p}/kaito/">${icon("arrow_forward")}${escapeHtml(h.kaitoSectionButton)}</a>
           </div>
         </div>
       </section>
@@ -536,7 +536,7 @@ function main() {
             <p class="lead">${escapeHtml(k.lead)}</p>
             <div class="button-row">
               <a class="btn" href="${p}/contacto.html">${icon("calendar_month")}${escapeHtml(k.primaryButton)}</a>
-              <a class="btn secondary" href="${p}/index.html#que-hace-kaito">${icon("arrow_back")}${escapeHtml(texts.home.secondaryButton)}</a>
+              <a class="btn secondary" href="${p}/#que-hace-kaito">${icon("arrow_back")}${escapeHtml(texts.home.secondaryButton)}</a>
             </div>
           </div>
           <figure class="kaito-hero-visual">
@@ -592,7 +592,7 @@ function main() {
             </div>
           </div>
           <div class="kaito-contextual-link">
-            <a class="use-case-link" href="${p}/casos-de-uso/informacion-decision/index.html">
+            <a class="use-case-link" href="${p}/casos-de-uso/informacion-decision/">
               <span>${escapeHtml(ui.kaitoLinks.decisionCase)}</span>
               ${icon("arrow_forward")}
             </a>
@@ -746,7 +746,7 @@ function main() {
               : `<div class="chip-row">${chipList(item.capabilities)}</div>`}
             <div class="button-row">
               <a class="btn" href="${p}/contacto.html">${icon("calendar_month")}${escapeHtml(texts.common.demoButton)}</a>
-              <a class="btn secondary" href="${p}/index.html#casos-de-uso">${icon("arrow_back")}${escapeHtml(texts.home.useCasesEyebrow)}</a>
+              <a class="btn secondary" href="${p}/#casos-de-uso">${icon("arrow_back")}${escapeHtml(texts.home.useCasesEyebrow)}</a>
             </div>
           </div>
           <div id="proceso-combinado" class="cap-visual">
@@ -862,7 +862,7 @@ function main() {
             <p class="lead">${escapeHtml(e.lead)}</p>
             <div class="button-row">
               <a class="btn" href="${p}/contacto.html">${icon("calendar_month")}${escapeHtml(texts.common.demoButton)}</a>
-              <a class="btn secondary" href="${p}/index.html#beneficios">${icon("arrow_back")}${escapeHtml(texts.home.benefitsEyebrow)}</a>
+              <a class="btn secondary" href="${p}/#beneficios">${icon("arrow_back")}${escapeHtml(texts.home.benefitsEyebrow)}</a>
             </div>
           </div>
           <aside class="tech-card ethic-visual-card" aria-label="${escapeHtml(ui.aria.ethicDiagram)}" style="${heroImageStyle}">
@@ -965,7 +965,7 @@ function main() {
       if (part?.strong) markup = `<strong>${markup}</strong>`;
       if (part?.href) {
         let href = String(part.href || "").trim();
-        if (href.startsWith("../")) href = `${p}/${href.slice(3)}`;
+        if (href.startsWith("../")) href = `${p}/${href.slice(3)}`.replace(/\/index\.html(?=$|#|\?)/, "/");
         else if (!/^https?:\/\//i.test(href) && !/^(?:\/|#)/.test(href)) href = "#";
         const external = /^https?:\/\//i.test(href);
         markup = `<a href="${escapeHtml(href)}"${external ? ' target="_blank" rel="noopener noreferrer"' : ""}>${markup}</a>`;
@@ -1153,7 +1153,7 @@ function main() {
   for (const dir of ["assets", "css", "js", "_external"]) {
     copyRecursive(dir);
   }
-  for (const file of ["blog/blog.js", "blog/posts.js", "logo2.png", "favicon.ico", "favicon-48x48.png", "favicon-192x192.png", "apple-touch-icon.png", "robots.txt", "textos.txt", "textos-en.txt"]) {
+  for (const file of ["blog/blog.js", "blog/posts.js", "logo2.png", "favicon.ico", "favicon-48x48.png", "favicon-192x192.png", "apple-touch-icon.png", "robots.txt", "llms.txt", "textos.txt", "textos-en.txt"]) {
     copyRecursive(file);
   }
 

@@ -10,9 +10,11 @@
 
   function buildPayload(eventType, meta) {
     const extra = meta && typeof meta === "object" ? meta : {};
+    const rawPath = extra.path || window.location.pathname || "/";
+    const cleanPath = rawPath.replace(/\/index\.html$/, "/") || "/";
     return {
       event_type: eventType || "pageview",
-      path: extra.path || window.location.pathname || "/",
+      path: cleanPath,
       title: (extra.title || document.title || "").slice(0, 220),
       lang: (document.documentElement.lang || "es").toLowerCase().startsWith("en") ? "en" : "es",
       referrer: document.referrer || "",
