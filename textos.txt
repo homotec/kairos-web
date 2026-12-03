@@ -7,13 +7,13 @@
     "Para ajustar la imagen del hero de Ethics by Design, cambia heroImageZoom, heroImageOffsetX, heroImageOffsetY y heroImagePadding."
   ],
   "home": {
-    "metaTitle": "Consultora de Inteligencia Artificial Mallorca | Kairós IA",
-    "metaDescription": "Consultora de IA en Palma de Mallorca. Digitalización documental, integración Odoo/ERP y el agente Kaito para empresas y hoteles de Baleares.",
-    "heroEyebrow": "Palma de Mallorca · Illes Balears · Plataforma inteligente + agente IA",
-    "heroTitleLine1": "Consultora de Inteligencia Artificial en Mallorca: tus documentos, datos y ERP conectados con Kaito",
+    "metaTitle": "Kairós IA y Kaito | Gobierno del Dato y de la IA Empresarial",
+    "metaDescription": "Gobierno del dato con Kairós IA y gobierno de la IA empresarial con Kaito. Conecta documentos y cualquier ERP o PMS desde Palma de Mallorca y España.",
+    "heroEyebrow": "Gobierno del dato (Kairós) + Gobierno de la IA (Kaito) · Palma de Mallorca",
+    "heroTitleLine1": "Kairós gobierna tus datos. Kaito gobierna la IA que accede a ellos.",
     "heroTitleLine2": "",
     "heroStatement": "",
-    "heroLead": "Kairós IA diseña e implementa automatización de procesos y digitalización documental para empresas y cadenas hoteleras de Palma de Mallorca y Baleares. Centraliza tus documentos y datos, intégralos con Odoo o tu ERP y trabaja en lenguaje natural con Kaito, tu agente empresarial de IA.",
+    "heroLead": "Dos productos complementarios para empresas y grupos hoteleros de Mallorca, Baleares y España. Kairós IA centraliza documentos, valida operaciones y gobierna la información de cualquier ERP, PMS o aplicación corporativa. Kaito es el agente empresarial que controla quién, cómo y con qué permisos consulta y actúa con IA sobre esos datos.",
     "heroExample": "Pregúntale a Kaito cómo evoluciona la producción, pídele un informe de compras por proveedor o solicita que cruce información entre distintas aplicaciones. Ahora puedes controlar las distintas áreas de negocio desde una plataforma 100 % segura y transversal, utilizando lenguaje natural.",
     "heroExampleEmphasis": "",
     "heroVideoCta": "Dale al play y descubre, en menos de dos minutos, qué hacen Kairós IA y Kaito por tu empresa.",
@@ -80,14 +80,14 @@
     "capabilitiesIntro": "Combina las capacidades que necesitas para resolver cada proceso.",
     "capabilitiesCtaText": "Descubre cómo se combinan estas capacidades para resolver procesos empresariales reales.",
     "capabilitiesCtaButton": "Ver casos de uso",
-    "useCasesEyebrow": "Soluciones de IA y automatización · Mallorca y Baleares",
-    "useCasesTitle": "Automatización documental e integración Odoo/ERP con Kairós IA",
+    "useCasesEyebrow": "Producto 1 · Gobierno del dato y procesos",
+    "useCasesTitle": "Kairós IA: gobierno del dato, documentos y automatización conectada a tu ERP",
     "useCasesIntroTitle": "",
     "useCasesIntroText": "Kairós IA digitaliza y centraliza todos los documentos de tu empresa (contratos, presupuestos, albaranes, facturas, partes de trabajo, recibos bancarios...) junto con los datos de tus aplicaciones de negocio. A partir de esa información, su capa inteligente aplica tus reglas de control para validar, por ejemplo, precios y cantidades, conciliar documentos y registrar los datos en tus sistemas de forma segura y transparente. Además, Kairós se adapta a tus procesos y evoluciona al ritmo que necesite tu negocio.",
     "useCasesSubtitle": "",
     "useCasesClaim": "",
-    "kaitoSectionEyebrow": "Agente empresarial transversal",
-    "kaitoSectionTitle": "Kaito: el agente empresarial de IA conectado a tus datos",
+    "kaitoSectionEyebrow": "Producto 2 · Gobierno de la IA empresarial",
+    "kaitoSectionTitle": "Kaito: gobierno de la IA que accede a tus datos con permisos y trazabilidad",
     "kaitoSectionLead": "Kaito es el agente empresarial de Kairós IA. A través del Conector Inteligente, trabaja con tus documentos y con los datos de tus aplicaciones. Puedes preguntarle por texto o voz desde el móvil o el ordenador, escuchar sus respuestas, preparar informes y programar avisos según los criterios de tu empresa.",
     "kaitoCards": [
       {
@@ -111,26 +111,26 @@
     "ctaText": "Cuéntanos qué documentos utilizas y con qué aplicaciones trabajas. Te mostraremos cómo encajan Kairós IA y Kaito en tu operativa.",
     "ctaButton": "Solicitar demo",
     "whatDiagramAlt": "Kairós IA como capa inteligente entre aplicaciones, procesos, documentos y equipos.",
-    "resourcesEyebrow": "Conocimiento aplicado",
-    "resourcesTitle": "Recursos destacados de IA aplicada",
+    "resourcesEyebrow": "Gobierno del dato e IA aplicada",
+    "resourcesTitle": "Guías sobre gobernabilidad del dato, acceso e IA empresarial",
     "faqEyebrow": "Preguntas frecuentes",
-    "faqTitle": "Consultoría de IA y automatización para empresas de Mallorca y Baleares",
+    "faqTitle": "Gobierno del dato con Kairós y gobierno de la IA con Kaito",
     "faqItems": [
       {
-        "question": "¿Qué servicios ofrece Kairós IA como consultora de inteligencia artificial en Mallorca?",
-        "answer": "Kairós IA diseña e implementa soluciones de digitalización documental con IA (facturas, albaranes y contratos), automatización de procesos en Odoo y ERPs, y el despliegue del agente empresarial Kaito para compañías de Mallorca e Illes Balears."
+        "question": "¿Cuál es la diferencia entre Kairós IA y Kaito?",
+        "answer": "Son dos productos complementarios. Kairós IA resuelve el gobierno del dato: centraliza documentos (facturas, albaranes, contratos, recibos), aplica reglas de validación, concilia operaciones y conecta con tus sistemas de gestión. Kaito resuelve el gobierno de la IA que accede a esos datos: permite consultar, analizar, generar informes y programar seguimientos en lenguaje natural bajo permisos por usuario, centro y rol."
       },
       {
-        "question": "¿Se puede integrar la automatización con IA directamente en nuestro Odoo o ERP actual?",
-        "answer": "Sí. Nuestros flujos de IA se conectan vía API y conectores nativos con Odoo y otros ERPs corporativos para automatizar el registro contable, la conciliación de pedidos con albaranes y el reporting operativo sin cambiar tu infraestructura base."
+        "question": "¿Con qué ERPs, PMS o sistemas empresariales se integran Kairós IA y Kaito?",
+        "answer": "La plataforma es agnóstica respecto al software base. A través del Conector Inteligente®, Kairós IA y Kaito se conectan con cualquier ERP, PMS hotelero, sistema de compras, CRM o herramienta de Business Intelligence sin obligarte a sustituir tus aplicaciones actuales."
       },
       {
-        "question": "¿Cómo ayuda el agente empresarial Kaito a hoteles y empresas de Baleares?",
-        "answer": "Kaito actúa como un asistente agéntico conectado de forma segura a los documentos, contratos y ERP de la organización, reduciendo drásticamente los tiempos administrativos del back-office hotelero y permitiendo consultas directivas instantáneas."
+        "question": "¿Cómo garantizan el gobierno, la seguridad y los permisos de acceso a la IA?",
+        "answer": "Cada usuario solo consulta con Kaito los datos, establecimientos y documentos autorizados para su rol. Toda la operación sigue el marco Ethics by Design con trazabilidad completa, control de costes y consumo de modelos, cumplimiento RGPD y aislamiento para no entrenar modelos públicos con información corporativa."
       },
       {
-        "question": "¿Es seguro procesar facturas y contratos corporativos con inteligencia artificial?",
-        "answer": "Sí. Todas nuestras arquitecturas operan bajo estricta gobernabilidad del dato, cumplimiento RGPD europeo y entornos aislados donde la información corporativa nunca se utiliza para entrenar modelos públicos externos."
+        "question": "¿Para qué empresas están pensados Kairós IA y Kaito?",
+        "answer": "Están diseñados para empresas medianas, grupos empresariales y cadenas hoteleras de Palma de Mallorca, Baleares y España que manejan alto volumen documental o múltiples sistemas de gestión y necesitan gobernar tanto sus datos como el uso corporativo de la inteligencia artificial."
       }
     ]
   },

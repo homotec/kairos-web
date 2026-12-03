@@ -474,7 +474,7 @@ function main() {
               <h2>${escapeHtml(h.resourcesTitle || (lang === "en" ? "Featured applied AI resources" : "Recursos destacados de IA aplicada"))}</h2>
             </div>
             <div class="home-resources-grid">
-              ${blogData.posts.slice(0, 3).map((post) => {
+              ${blogData.posts.filter((post) => !post.slug.includes("odoo")).slice(0, 3).map((post) => {
                 const pc = post.content[lang] || post.content.es;
                 const readCta = lang === "en" ? "Read guide" : "Leer guía";
                 return `
@@ -1199,7 +1199,7 @@ function main() {
       }));
       const graph = [
         {
-          "@type": ["Organization", "ProfessionalService"],
+          "@type": "Organization",
           "@id": `${SITE_ORIGIN}/#organization`,
           "name": "Kairós IA",
           "url": SITE_ORIGIN,
@@ -1226,7 +1226,21 @@ function main() {
         },
         {
           "@type": "SoftwareApplication",
-          "name": "Kaito - Agente Empresarial de IA",
+          "name": "Kairós IA",
+          "description": lang === "en"
+            ? "Enterprise data governance platform: document digitization, operational validation, and ERP/PMS integration."
+            : "Plataforma de gobierno del dato empresarial: centralización documental, validación operativa e integración con cualquier ERP o PMS.",
+          "applicationCategory": "BusinessApplication",
+          "operatingSystem": "Web",
+          "url": SITE_ORIGIN,
+          "provider": { "@id": `${SITE_ORIGIN}/#organization` }
+        },
+        {
+          "@type": "SoftwareApplication",
+          "name": "Kaito",
+          "description": lang === "en"
+            ? "Enterprise AI governance agent: role-based permissions, traceability, natural language queries, reporting, and task automation."
+            : "Agente para el gobierno de la IA empresarial: permisos por rol y centro, trazabilidad, consultas en lenguaje natural, informes y tareas.",
           "applicationCategory": "BusinessApplication",
           "operatingSystem": "Web",
           "url": `${SITE_ORIGIN}/kaito/`,
