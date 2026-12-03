@@ -1,5 +1,168 @@
 window.KAIROS_BLOG_POSTS = [
   {
+    "slug": "conciliacion-automatica-pedidos-albaranes-facturas-ia-erp",
+    "publishedAt": "2026-12-03",
+    "published": true,
+    "category": "ia-aplicada",
+    "tags": [
+      "documentos",
+      "automatizacion",
+      "procesos",
+      "ia-aplicada",
+      "hoteles-y-cadenas"
+    ],
+    "featured": true,
+    "coverImage": "../assets/blog/conciliacion-automatica-pedidos-albaranes-facturas-ia-erp/cover.webp",
+    "content": {
+      "es": {
+        "title": "Conciliación automática de pedidos, albaranes y facturas con IA: guía práctica para Odoo y ERP",
+        "excerpt": "Descubre cómo implementar el 3-way matching automático con IA documental, supervisión humana por umbrales de riesgo e integración con Odoo y Kaito para eliminar errores de facturación en hoteles y empresas.",
+        "coverAlt": "Esquema de conciliación automática de pedidos, albaranes y facturas con inteligencia artificial conectada al ERP",
+        "readingTime": "7 min de lectura",
+        "sections": [
+          {
+            "heading": "Por qué digitalizar solo pedidos no resuelve el caos administrativo",
+            "paragraphs": [
+              "Muchas empresas comienzan su automatización capturando pedidos por email o WhatsApp hacia el ERP. Aunque ese paso ahorra tecleo inicial, el verdadero coste oculto del departamento de administración y compras aparece días después: cuando llega la mercancía con albaranes manuscritos, entregas parciales, sustituciones de referencias y, finalmente, facturas consolidadas de proveedores que no coinciden con lo pactado.",
+              "En sectores de alta rotación como cadenas hoteleras, distribuidores HORECA o compañías industriales en Palma de Mallorca y toda España, el punteado manual entre pedido, albarán y factura consume decenas de horas semanales por centro. Además, provoca pagos duplicados, fugas de margen por subidas silenciosas de tarifa y bloqueos en el cierre contable mensual."
+            ],
+            "bullets": [
+              "Desviaciones frecuentes entre cantidad pedida, cantidad recibida en muelle y cantidad facturada a final de mes.",
+              "Albaranes fotografiados con móvil, sellados a mano o con formatos distintos por cada proveedor local.",
+              "Tiempos medios de validación de 8 a 15 minutos por factura compleja cuando existen incidencias de precio o rapeles.",
+              "Falta de trazabilidad auditable cuando dirección financiera necesita justificar una discrepancia ante auditoría o compras."
+            ]
+          },
+          {
+            "heading": "Cómo funciona el 3-Way Matching inteligente con IA documental y OCR semántico",
+            "paragraphs": [
+              "A diferencia del OCR tradicional basado en plantillas rígidas —que se rompe en cuanto un proveedor cambia el diseño de su PDF—, el procesamiento inteligente de documentos (IDP) combina visión computacional con modelos lingüísticos entrenados para comprender la estructura semántica de cada línea de compra. El sistema no solo lee texto: entiende unidades de medida, impuestos, descuentos en cascada, recargos logísticos y referencias cruzadas.",
+              "Durante la conciliación automática a tres bandas (3-way matching), el motor de IA cruza en tiempo real tres fuentes de verdad dentro de tu arquitectura corporativa: la orden de compra emitida en el ERP, el albarán de recepción validado en almacén y la factura recibida por correo, portal o EDI. Cada línea se empareja incluso cuando el proveedor utiliza descripciones comerciales distintas a las de tu catálogo interno."
+            ],
+            "bullets": [
+              "Normalización automática de SKUs y equivalencias de producto (cajas frente a unidades, kilos frente a lotes).",
+              "Cruce automático de múltiples albaranes parciales contra una única factura recapitulativa mensual.",
+              "Detección instantánea de sobrecostes respecto a la tarifa vigente en el contrato de proveedor.",
+              "Validación fiscal y contable previa (NIF, bases imponibles, tipos de IVA, retenciones y fechas de vencimiento)."
+            ]
+          },
+          {
+            "heading": "Supervisión humana (Human-in-the-Loop) basada en umbrales de riesgo",
+            "paragraphs": [
+              "Automatizar finanzas y compras no significa perder el control. El error habitual en proyectos genéricos de IA es plantear un falso dilema entre validación 100% manual o automatización ciega sin supervisión. En Kairós IA diseñamos arquitecturas de gobernanza con supervisión humana inteligente (Human-in-the-Loop) estructurada en niveles de confianza y reglas de negocio explícitas.",
+              "Con este enfoque, entre el 75% y el 90% de los documentos que cumplen exactamente con las tolerancias configuradas se concilian y contabilizan en Odoo o en tu ERP sin intervención humana (Straight-Through Processing). El equipo financiero solo revisa las excepciones reales, con la discrepancia ya subrayada línea por línea y una propuesta de acción lista para aprobar o reclamar en un clic."
+            ],
+            "bullets": [
+              "Nivel 1 — Aprobación autónoma: coincidencia exacta de cantidades y precios dentro de tolerancia mínima (por ejemplo, redondeos inferiores a 1 euro o 0,5%).",
+              "Nivel 2 — Revisión asistida por excepción: alertas automáticas cuando un precio sube fuera de contrato o falta un albarán vinculado.",
+              "Nivel 3 — Bloqueo y escalado jerárquico: facturas por encima de un importe umbral, proveedores nuevos o discrepancias graves que requieren firma de Dirección.",
+              "Registro inmutable de auditoría: cada decisión de la IA y de cada usuario queda trazada con fecha, documento origen y motivo."
+            ]
+          },
+          {
+            "heading": "Integración nativa con Odoo, ERP y el agente empresarial Kaito",
+            "paragraphs": [
+              "La conciliación documental multiplica su valor cuando deja de ser un archivo muerto y alimenta una base de información conectada. Al integrarse mediante API con Odoo u otros ERP empresariales, los borradores de asientos contables, la actualización de inventarios y los estados de pago se sincronizan sin duplicar bases de datos ni sacrificar la soberanía del dato.",
+              "Sobre esta capa estructurada opera Kaito, el agente empresarial de Kairós IA. En lugar de navegar por diez carpetas o exportar hojas de cálculo, un director de compras o controller financiero puede preguntar a Kaito en lenguaje natural qué proveedores acumulan más roturas de precio este trimestre, qué hoteles tienen albaranes pendientes de facturar o generar automáticamente un borrador de reclamación con los documentos adjuntos."
+            ],
+            "bullets": [
+              "Sincronización bidireccional con módulos de Compras, Inventario y Contabilidad en Odoo y ERP a medida.",
+              "Consultas conversacionales seguras con permisos por rol: cada departamento ve solo los centros y datos autorizados.",
+              "Generación automática de avisos de reclamación al proveedor cuando se detecta una diferencia de cantidad o tarifa.",
+              "Cero entrenamiento de modelos públicos con tus facturas: tus datos permanecen bajo control estricto de tu empresa."
+            ]
+          },
+          {
+            "heading": "Hoja de ruta de despliegue en 30 días y métricas reales de impacto",
+            "paragraphs": [
+              "Implantar la conciliación automática de pedidos, albaranes y facturas con IA no requiere detener la operativa diaria ni cambiar de ERP. Una puesta en producción ordenada en empresas de Baleares y España suele arrancar con los 20 proveedores que concentran el 80% del volumen documental, validando tasas de precisión en paralelo antes de activar la contabilización directa.",
+              "Desde el primer mes, el retorno se mide tanto en horas administrativas liberadas como en dinero recuperado directamente por detección de errores de facturación que antes pasaban desapercibidos por falta de tiempo."
+            ],
+            "bullets": [
+              "Semana 1: Auditoría de formatos documentales, mapeo de reglas de tolerancia y conexión segura en entorno de pruebas con Odoo/ERP.",
+              "Semana 2: Calibración del motor de extracción semántica y reglas de cruce 3-way matching sobre histórico real de albaranes y facturas.",
+              "Semana 3: Piloto en producción con supervisión humana asistida y ajuste de permisos de consulta en Kaito.",
+              "KPIs objetivo tras el despliegue: reducción superior al 70% en tiempo de cierre administrativo, tasa de precisión superior al 98% en campos críticos y recuperación inmediata de desviaciones de tarifa."
+            ]
+          }
+        ]
+      },
+      "en": {
+        "title": "Automated 3-Way Matching of Orders, Delivery Notes, and Invoices with AI for Odoo & ERP",
+        "excerpt": "Learn how to deploy AI-powered 3-way matching with semantic document extraction, risk-based human-in-the-loop governance, and native Odoo and Kaito integration to eliminate back-office billing leakage.",
+        "coverAlt": "Diagram of automated 3-way matching between purchase orders, delivery notes, and invoices connected to ERP with AI",
+        "readingTime": "7 min read",
+        "sections": [
+          {
+            "heading": "Why Digitizing Purchase Orders Alone Does Not Eliminate Back-Office Bottlenecks",
+            "paragraphs": [
+              "Many companies start their AI journey by pushing incoming email or WhatsApp orders into an ERP. While that removes initial typing, the highest operational cost in finance and procurement happens days later: when goods arrive with handwritten delivery notes, partial shipments, item substitutions, and consolidated monthly supplier invoices that fail to match agreed pricing.",
+              "In high-volume sectors such as hotel chains, HORECA distribution, and multi-site operations in Palma de Mallorca and across Europe, manual reconciliation across orders, delivery notes, and invoices consumes dozens of hours per property every week. Worse still, it causes duplicate payments, silent margin erosion from unapproved price hikes, and delayed monthly closings."
+            ],
+            "bullets": [
+              "Recurring mismatches between ordered quantities, warehouse-received quantities, and final invoiced amounts.",
+              "Mobile-photographed, stamped, or handwritten delivery notes with inconsistent supplier layouts.",
+              "Average validation times of 8 to 15 minutes per complex invoice whenever pricing or rebate discrepancies appear.",
+              "Weak audit trails when finance leadership needs proof to dispute charges or pass external audits."
+            ]
+          },
+          {
+            "heading": "How Intelligent 3-Way Matching Works with Document AI and Semantic OCR",
+            "paragraphs": [
+              "Unlike legacy template-based OCR—which breaks the moment a vendor tweaks a PDF layout—Intelligent Document Processing (IDP) combines computer vision with language models that understand commercial line-item semantics. The engine does not merely extract raw strings; it interprets units of measure, tax rules, tiered discounts, surcharges, and SKU mappings.",
+              "During automated 3-way matching, the AI reconciles three live sources of truth inside your enterprise stack: the purchase order stored in the ERP, the signed delivery receipt from receiving docks, and the vendor invoice received via email, portal, or EDI. Line items are matched accurately even when vendor descriptions differ from your internal catalog."
+            ],
+            "bullets": [
+              "Automated SKU normalization and unit conversion (cases to individual units, kilograms to batches).",
+              "Multi-to-one matching of several partial delivery notes against a single consolidated monthly invoice.",
+              "Instant detection of unit price overcharges compared to active supplier framework contracts.",
+              "Pre-accounting tax and compliance checks (VAT IDs, tax bases, withholding rates, and payment terms)."
+            ]
+          },
+          {
+            "heading": "Risk-Based Human-in-the-Loop Governance Without Losing Speed",
+            "paragraphs": [
+              "Automating finance and procurement never means surrendering control. Generic AI implementations often force a false choice between 100% manual checking and blind full automation. At Kairós IA, we architect Human-in-the-Loop supervision structured around explicit business tolerances and confidence thresholds.",
+              "Under this model, 75% to 90% of compliant documents flow straight through into Odoo or your ERP without manual touch (Straight-Through Processing). Your finance team focuses exclusively on genuine exceptions—reviewing highlighted line-by-line variances with a ready-to-approve resolution or dispute action in a single click."
+            ],
+            "bullets": [
+              "Tier 1 — Autonomous Posting: exact quantity and price alignment within strict micro-tolerances (e.g., rounding under EUR 1 or 0.5%).",
+              "Tier 2 — Exception-Assisted Review: instant flags when prices exceed contracted rates or a linked delivery note is missing.",
+              "Tier 3 — Hard Stop & Escalation: high-value invoices, newly onboarded vendors, or major discrepancies routed for executive sign-off.",
+              "Immutable audit log: every automated match and human override is timestamped with source document evidence."
+            ]
+          },
+          {
+            "heading": "Native Integration with Odoo, Custom ERPs, and the Kaito Enterprise Agent",
+            "paragraphs": [
+              "Document reconciliation delivers exponential value when it feeds a governed, connected knowledge base rather than static folders. Through secure API connectors into Odoo and enterprise ERPs, draft journal entries, stock valuations, and payment statuses update automatically without data duplication or loss of data sovereignty.",
+              "Sitting on top of this structured operational layer is Kaito, Kairós IA's enterprise AI agent. Instead of exporting spreadsheets across departments, procurement directors or financial controllers can ask Kaito in natural language which vendors triggered the most price variances this quarter, which properties hold uninvoiced delivery notes, or generate a supplier claim email with supporting files attached."
+            ],
+            "bullets": [
+              "Bi-directional integration with Purchasing, Inventory, and Accounting modules in Odoo and custom ERPs.",
+              "Role-based conversational access ensuring each team member queries only authorized properties and cost centers.",
+              "Automated vendor dispute drafts whenever quantity shortages or tariff overcharges are confirmed.",
+              "Zero training of public AI models on your invoices: full data ownership stays strictly inside your organization."
+            ]
+          },
+          {
+            "heading": "30-Day Rollout Roadmap and Measurable Operational ROI",
+            "paragraphs": [
+              "Deploying AI-driven 3-way matching does not require halting operations or replacing your core ERP. A structured implementation starts with the top 20 suppliers representing 80% of invoice and delivery note volume, running shadow validation metrics before enabling direct accounting posting.",
+              "Within the first 30 days, ROI becomes visible on two fronts: reclaimed administrative hours for high-value financial analysis and hard cash recovered from vendor billing errors that previously slipped through manual checks."
+            ],
+            "bullets": [
+              "Week 1: Document format audit, tolerance rule definition, and secure sandbox integration with Odoo or your ERP.",
+              "Week 2: Semantic extraction tuning and 3-way matching validation against historical orders, delivery notes, and invoices.",
+              "Week 3: Production pilot with assisted Human-in-the-Loop workflows and Kaito role-based access setup.",
+              "Target KPIs: over 70% reduction in invoice processing cycle time, >98% extraction accuracy on critical fields, and immediate recovery of unapproved supplier price variances."
+            ]
+          }
+        ]
+      }
+    }
+  },
+  {
     "slug": "automatizacion-procesos-ia-odoo-mallorca",
     "publishedAt": "2026-12-02",
     "published": true,
