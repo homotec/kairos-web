@@ -681,6 +681,25 @@ function main() {
         </div>
       </section>
 
+      ${Array.isArray(k.faqItems) && k.faqItems.length ? `
+        <section id="preguntas-frecuentes-kaito" class="section home-resources-section">
+          <div class="container">
+            <div class="section-head home-faq-head">
+              <span class="eyebrow">${escapeHtml(k.faqEyebrow || "FAQ")}</span>
+              <h2>${escapeHtml(k.faqTitle || "")}</h2>
+            </div>
+            <div class="home-faq-list">
+              ${k.faqItems.map((item, idx) => `
+                <details class="home-faq-item"${idx === 0 ? " open" : ""}>
+                  <summary>${escapeHtml(item.question)}</summary>
+                  <p>${escapeHtml(item.answer)}</p>
+                </details>
+              `).join("")}
+            </div>
+          </div>
+        </section>
+      ` : ""}
+
       <section class="section-tight">
         <div class="container cta-band">
           <div>
@@ -1280,11 +1299,55 @@ function main() {
     subPath: "kaito/",
     distRel: "kaito/index.html",
     priority: "0.9",
-    buildForLang: (lang, texts) => ({
-      title: texts.kaito.metaTitle,
-      description: texts.kaito.metaDescription,
-      mainHtml: renderKaitoMain(lang, texts)
-    })
+    buildForLang: (lang, texts) => {
+      const kaitoFaqEntities = (texts.kaito.faqItems || []).map((item) => ({
+        "@type": "Question",
+        "name": item.question,
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": item.answer
+        }
+      }));
+      const kaitoGraph = [
+        {
+          "@type": "SoftwareApplication",
+          "@id": `${SITE_ORIGIN}/#kaito`,
+          "name": "Kaito",
+          "applicationCategory": "BusinessApplication",
+          "operatingSystem": "Web",
+          "url": canonicalUrl(lang, "kaito/"),
+          "inLanguage": lang,
+          "description": texts.kaito.metaDescription,
+          "provider": {
+            "@type": "Organization",
+            "@id": `${SITE_ORIGIN}/#organization`,
+            "name": "Kairós IA",
+            "url": `${SITE_ORIGIN}/`,
+            "address": {
+              "@type": "PostalAddress",
+              "addressLocality": "Palma de Mallorca",
+              "addressRegion": "Illes Balears",
+              "addressCountry": "ES"
+            }
+          }
+        }
+      ];
+      if (kaitoFaqEntities.length) {
+        kaitoGraph.push({
+          "@type": "FAQPage",
+          "mainEntity": kaitoFaqEntities
+        });
+      }
+      return {
+        title: texts.kaito.metaTitle,
+        description: texts.kaito.metaDescription,
+        mainHtml: renderKaitoMain(lang, texts),
+        jsonLd: {
+          "@context": "https://schema.org",
+          "@graph": kaitoGraph
+        }
+      };
+    }
   });
 
   // 3. Use cases (all 6)
