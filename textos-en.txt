@@ -1383,5 +1383,104 @@
       "homeButton": "Back to home",
       "blogButton": "Go to blog"
     }
+  },
+  "hotelLanding": {
+    "metaTitle": "AI for Hotels in Mallorca | Back-Office & PMS — Kairós IA",
+    "metaDescription": "Automate supplier invoices, delivery notes, tour operator contracts, and multi-hotel reporting in Mallorca with Kairós IA & Kaito connected to any PMS or ERP.",
+    "eyebrow": "Vertical solution · Hotels & chains in Mallorca and Balearic Islands",
+    "title": "Artificial intelligence for hotel and resort back-office operations in Mallorca",
+    "lead": "Govern operational data and automate supplier invoices, F&B delivery notes, tour operator contracts, and multi-property reporting with Kairós IA and Kaito connected to any PMS, ERP, or purchasing platform.",
+    "chips": [
+      "PMS · ERP · Purchasing",
+      "3-Way Matching",
+      "Multi-property",
+      "Palma de Mallorca"
+    ],
+    "primaryButton": "Request a hotel demo",
+    "secondaryButton": "Read hotel back-office guide",
+    "processesEyebrow": "Connected hotel back-office",
+    "processesTitle": "Four critical workflows automated across purchasing, finance, and operations",
+    "processesIntro": "Kairós IA structures and validates every document before syncing with your management systems; Kaito lets executives and hotel managers query authorized multi-property data under strict role permissions.",
+    "processes": [
+      {
+        "title": "Hotel supplier invoice automation",
+        "subtitle": "Intelligent extraction, tax checks, and variance alerts before posting.",
+        "description": "Captures line items, taxes, and payment terms across properties and prepares clean data for your accounting or ERP platform while escalating only true discrepancies.",
+        "image": "assets/blog/ia-back-office-hotelero/gestion-inteligente-facturas.webp",
+        "caption": "Automated supplier invoice validation for multi-hotel groups.",
+        "alt": "Intelligent supplier invoice automation for hotels and hospitality groups."
+      },
+      {
+        "title": "Delivery notes & 3-way matching",
+        "subtitle": "Automated comparison across purchase orders, F&B/pantry delivery notes, and invoices.",
+        "description": "Verifies delivered quantities and agreed pricing against active supplier agreements before invoice approval at each property or central warehouse.",
+        "image": "assets/blog/ia-back-office-hotelero/conciliacion-pedidos-albaranes.webp",
+        "caption": "Automated 3-way reconciliation across purchasing and hospitality invoices.",
+        "alt": "Three-way matching reconciliation for hotel purchase orders, delivery notes, and invoices."
+      },
+      {
+        "title": "Tour operator, OTA & supplier contracts",
+        "subtitle": "Commercial terms, allotments, rebates, and renewal deadlines under control.",
+        "description": "Centralizes TTOO agreements, addenda, and vendor rate cards to prevent missed renewals and verify agreed terms against actual invoicing.",
+        "image": "assets/blog/ia-back-office-hotelero/gestion-inteligente-contratos.webp",
+        "caption": "Centralized contract tracking and renewal alerts for hotel chains.",
+        "alt": "Intelligent tour operator and vendor contract management for hotels."
+      },
+      {
+        "title": "Multi-hotel reporting & queries with Kaito",
+        "subtitle": "Consolidated visibility per hotel or chain with strict role-based permissions.",
+        "description": "Hotel directors and CFO teams query purchasing variances, vendor trends, and document status in natural language scoped exclusively to authorized properties.",
+        "image": "assets/blog/ia-back-office-hotelero/reporting-informacion.webp",
+        "caption": "Governed multi-property executive reporting powered by Kaito.",
+        "alt": "Multi-hotel executive reporting and governed AI queries with Kaito."
+      }
+    ],
+    "pillarsEyebrow": "Data governance + AI governance",
+    "pillarsTitle": "Built for hotel groups operating across multiple PMS, ERP, and properties",
+    "pillars": [
+      {
+        "number": "01",
+        "icon": "hub",
+        "title": "PMS & ERP-agnostic",
+        "text": "Connects with your existing hotel PMS, finance ERP, purchasing tools, or BI stack via the Intelligent Connector® without replacing current systems."
+      },
+      {
+        "number": "02",
+        "icon": "verified_user",
+        "title": "Per-hotel & role permissions",
+        "text": "Kaito enforces access control by property, department, and role under Ethics by Design, GDPR compliance, and end-to-end validation traceability."
+      },
+      {
+        "number": "03",
+        "icon": "timer",
+        "title": "Fast rollout from Palma",
+        "text": "Based in Palma de Mallorca. We deploy your first priority back-office workflow in weeks without disrupting peak-season hotel operations."
+      }
+    ],
+    "faqEyebrow": "FAQ · Hotels & Hospitality Groups",
+    "faqTitle": "Key answers for hotel CFOs and operations leaders",
+    "faqItems": [
+      {
+        "question": "Does it integrate with the PMS and ERP we already use across our hotels?",
+        "answer": "Yes. Kairós IA and Kaito are completely agnostic to your PMS, ERP, or purchasing software. Using the Intelligent Connector®, workflows integrate directly with your current systems."
+      },
+      {
+        "question": "How does it handle F&B suppliers, delivery notes, and multiple properties?",
+        "answer": "Every document is automatically classified by entity, hotel, vendor, and cost center while enforcing your price and quantity tolerances before approved data enters downstream systems."
+      },
+      {
+        "question": "Can general managers only access data for their assigned hotels?",
+        "answer": "Yes. Kaito applies granular role- and property-level permissions so each manager only queries reports, contracts, or discrepancies belonging to their authorized properties."
+      },
+      {
+        "question": "How long does implementation take and where is your team located?",
+        "answer": "Our team is based in Palma de Mallorca. We launch the first priority workflow within weeks using real back-office documentation and zero disruption to hotel service."
+      }
+    ],
+    "ctaEyebrow": "Kairós IA + Kaito · Balearic Islands",
+    "ctaTitle": "Want to see it running on your hotel chain's real documents?",
+    "ctaText": "Request a practical demo with supplier invoices, delivery notes, or multi-hotel reporting.",
+    "ctaButton": "Request a demo",
+    "defaultCategory": "Administration and approvals"
   }
 }
