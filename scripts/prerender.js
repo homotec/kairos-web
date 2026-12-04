@@ -281,6 +281,7 @@ function main() {
         </div>
         <nav class="footer-links" aria-label="${escapeHtml(ui.aria.legalNav)}">
           <a href="${p}/quienes-somos.html">${escapeHtml(ui.footer.about)}</a>
+          <a href="${p}/soluciones/inteligencia-artificial-hoteles-mallorca/">${lang === "en" ? "Hotels" : "Hoteles"}</a>
           <a href="${p}/ethic-by-design.html" data-footer-ethic>${escapeHtml(ui.footer.ethic)}</a>
           <a href="${p}/terminos.html" data-footer-terms>${escapeHtml(ui.footer.terms || texts.common.termsLabel)}</a>
           <a href="${p}/privacidad.html" data-footer-privacy>${escapeHtml(ui.footer.privacy || texts.common.privacyLabel)}</a>
@@ -788,10 +789,59 @@ function main() {
     </main>`;
   }
 
-  function renderContactMain(lang, texts) {
-    const c = texts.contact;
+  function renderDemoFormCard(lang, texts, privacyInputId = "privacy-consent", defaultCategory = "") {
     const formLabels = uiOf(lang).form;
     const p = langPrefix(lang);
+    return `<aside class="demo-form-card tech-card">
+      <span class="corner-b"></span><span class="corner-c"></span>
+      <div class="form-head">
+        <div>
+          <span class="eyebrow">${escapeHtml(formLabels.eyebrow)}</span>
+          <h2>${escapeHtml(formLabels.title)}</h2>
+          <p>${escapeHtml(formLabels.ref)}</p>
+        </div>
+        <span class="form-dots" aria-hidden="true">•••</span>
+      </div>
+      <form class="demo-form" data-demo-form data-msg-sending="${escapeHtml(formLabels.sending)}" data-msg-status="${escapeHtml(formLabels.status)}" data-msg-error="${escapeHtml(formLabels.error)}">
+        <div class="hp-field" aria-hidden="true"><label>Website<input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
+        <div class="form-grid">
+          <label>
+            <span>${escapeHtml(formLabels.name)} <strong>*</strong></span>
+            <input type="text" name="nombre" autocomplete="name" placeholder="${escapeHtml(formLabels.namePlaceholder)}" required>
+          </label>
+          <label>
+            <span>${escapeHtml(formLabels.email)} <strong>*</strong></span>
+            <input type="email" name="email" autocomplete="email" placeholder="${escapeHtml(formLabels.emailPlaceholder)}" required>
+          </label>
+        </div>
+        <label>
+          <span>${escapeHtml(formLabels.company)}</span>
+          <input type="text" name="empresa" autocomplete="organization" placeholder="${escapeHtml(formLabels.companyPlaceholder)}">
+        </label>
+        <label>
+          <span>${escapeHtml(formLabels.category)}</span>
+          <select name="categoria">
+            ${(formLabels.options || []).map((option) => `<option${defaultCategory && option === defaultCategory ? " selected" : ""}>${escapeHtml(option)}</option>`).join("")}
+          </select>
+        </label>
+        <label>
+          <span>${escapeHtml(formLabels.message)}</span>
+          <textarea name="mensaje" rows="5" placeholder="${escapeHtml(formLabels.messagePlaceholder)}"></textarea>
+        </label>
+        <div class="form-footer">
+          <div class="privacy-check">
+            <input id="${escapeHtml(privacyInputId)}" type="checkbox" name="privacidad" required>
+            <span><label for="${escapeHtml(privacyInputId)}">${escapeHtml(formLabels.privacy)}</label> <a href="${p}/privacidad.html">${escapeHtml(formLabels.privacyLinkText)}</a>.</span>
+          </div>
+          <button class="btn submit-btn" type="submit">${escapeHtml(formLabels.submit)} ${icon("arrow_forward")}</button>
+        </div>
+        <p class="form-status" data-form-status role="status" aria-live="polite"></p>
+      </form>
+    </aside>`;
+  }
+
+  function renderContactMain(lang, texts) {
+    const c = texts.contact;
     return `<main data-page="contact">
       <section class="cap-hero contact-hero">
         <div class="container contact-layout">
@@ -800,52 +850,7 @@ function main() {
             <h1>${escapeHtml(c.title)}</h1>
             <p class="lead">${escapeHtml(c.lead)}</p>
           </div>
-          <aside class="demo-form-card tech-card">
-            <span class="corner-b"></span><span class="corner-c"></span>
-            <div class="form-head">
-              <div>
-                <span class="eyebrow">${escapeHtml(formLabels.eyebrow)}</span>
-                <h2>${escapeHtml(formLabels.title)}</h2>
-                <p>${escapeHtml(formLabels.ref)}</p>
-              </div>
-              <span class="form-dots" aria-hidden="true">•••</span>
-            </div>
-            <form class="demo-form" data-demo-form data-msg-sending="${escapeHtml(formLabels.sending)}" data-msg-status="${escapeHtml(formLabels.status)}" data-msg-error="${escapeHtml(formLabels.error)}">
-              <div class="hp-field" aria-hidden="true"><label>Website<input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
-              <div class="form-grid">
-                <label>
-                  <span>${escapeHtml(formLabels.name)} <strong>*</strong></span>
-                  <input type="text" name="nombre" autocomplete="name" placeholder="${escapeHtml(formLabels.namePlaceholder)}" required>
-                </label>
-                <label>
-                  <span>${escapeHtml(formLabels.email)} <strong>*</strong></span>
-                  <input type="email" name="email" autocomplete="email" placeholder="${escapeHtml(formLabels.emailPlaceholder)}" required>
-                </label>
-              </div>
-              <label>
-                <span>${escapeHtml(formLabels.company)}</span>
-                <input type="text" name="empresa" autocomplete="organization" placeholder="${escapeHtml(formLabels.companyPlaceholder)}">
-              </label>
-              <label>
-                <span>${escapeHtml(formLabels.category)}</span>
-                <select name="categoria">
-                  ${(formLabels.options || []).map((option) => `<option>${escapeHtml(option)}</option>`).join("")}
-                </select>
-              </label>
-              <label>
-                <span>${escapeHtml(formLabels.message)}</span>
-                <textarea name="mensaje" rows="5" placeholder="${escapeHtml(formLabels.messagePlaceholder)}"></textarea>
-              </label>
-              <div class="form-footer">
-                <div class="privacy-check">
-                  <input id="privacy-consent" type="checkbox" name="privacidad" required>
-                  <span><label for="privacy-consent">${escapeHtml(formLabels.privacy)}</label> <a href="${p}/privacidad.html">${escapeHtml(formLabels.privacyLinkText)}</a>.</span>
-                </div>
-                <button class="btn submit-btn" type="submit">${escapeHtml(formLabels.submit)} ${icon("arrow_forward")}</button>
-              </div>
-              <p class="form-status" data-form-status role="status" aria-live="polite"></p>
-            </form>
-          </aside>
+          ${renderDemoFormCard(lang, texts, "privacy-consent")}
         </div>
       </section>
 
@@ -856,6 +861,103 @@ function main() {
             <h2>${escapeHtml(c.benefitsTitle)}</h2>
           </div>
           ${benefitGrid((texts.benefits || []).slice(0, 8), lang)}
+        </div>
+      </section>
+    </main>`;
+  }
+
+  function renderHotelLandingMain(lang, texts) {
+    const h = texts.hotelLanding || {};
+    const p = langPrefix(lang);
+    return `<main data-page="hotel-landing">
+      <section class="cap-hero contact-hero">
+        <div class="container contact-layout">
+          <div class="section-head">
+            <span class="eyebrow">${escapeHtml(h.eyebrow)}</span>
+            <h1>${escapeHtml(h.title)}</h1>
+            <p class="lead">${escapeHtml(h.lead)}</p>
+            ${Array.isArray(h.chips) && h.chips.length ? `<div class="chip-row">${chipList(h.chips)}</div>` : ""}
+            <div class="button-row">
+              <a class="btn" href="#procesos-hoteles">${icon("apps")}${escapeHtml(h.primaryButton)}</a>
+              <a class="btn secondary" href="${p}/blog/ia-back-office-hotelero-6-procesos-automatizables-2026/">${icon("arrow_forward")}${escapeHtml(h.secondaryButton)}</a>
+            </div>
+          </div>
+          ${renderDemoFormCard(lang, texts, "privacy-consent-hoteles", h.defaultCategory || "")}
+        </div>
+      </section>
+
+      <section id="procesos-hoteles" class="section-tight use-case-gallery-section">
+        <div class="container">
+          <div class="section-head">
+            <span class="eyebrow">${escapeHtml(h.processesEyebrow)}</span>
+            <h2>${escapeHtml(h.processesTitle)}</h2>
+            <p class="section-copy use-cases-intro-copy">${escapeHtml(h.processesIntro)}</p>
+          </div>
+          <div class="case-gallery-grid">
+            ${(h.processes || []).map((proc, index) => `
+              <article class="case-gallery-card">
+                <figure class="case-gallery-visual">
+                  <img src="${assetUrl(proc.image)}" alt="${escapeHtml(proc.alt || proc.title)}" loading="lazy">
+                  <figcaption>${escapeHtml(proc.caption || proc.title)}</figcaption>
+                </figure>
+                <div class="case-gallery-copy">
+                  <span class="num">${String(index + 1).padStart(2, "0")}</span>
+                  <h3>${escapeHtml(proc.title)}</h3>
+                  <p class="case-gallery-subtitle">${escapeHtml(proc.subtitle)}</p>
+                  <p>${escapeHtml(proc.description)}</p>
+                </div>
+              </article>
+            `).join("")}
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="container">
+          <div class="section-head">
+            <span class="eyebrow">${escapeHtml(h.pillarsEyebrow)}</span>
+            <h2>${escapeHtml(h.pillarsTitle)}</h2>
+          </div>
+          <div class="use-case-grid">
+            ${(h.pillars || []).map((pillar) => `
+              <article class="use-case-card">
+                <span class="num">${escapeHtml(pillar.number)}</span>
+                <div class="use-case-icon">${icon(pillar.icon || "hub")}</div>
+                <h3>${escapeHtml(pillar.title)}</h3>
+                <p class="use-case-microclaim">${escapeHtml(pillar.text)}</p>
+              </article>
+            `).join("")}
+          </div>
+        </div>
+      </section>
+
+      ${Array.isArray(h.faqItems) && h.faqItems.length ? `
+        <section id="preguntas-frecuentes-hoteles" class="section home-resources-section">
+          <div class="container">
+            <div class="section-head home-faq-head">
+              <span class="eyebrow">${escapeHtml(h.faqEyebrow || "FAQ")}</span>
+              <h2>${escapeHtml(h.faqTitle || "")}</h2>
+            </div>
+            <div class="home-faq-list">
+              ${h.faqItems.map((item, idx) => `
+                <details class="home-faq-item"${idx === 0 ? " open" : ""}>
+                  <summary>${escapeHtml(item.question)}</summary>
+                  <p>${escapeHtml(item.answer)}</p>
+                </details>
+              `).join("")}
+            </div>
+          </div>
+        </section>
+      ` : ""}
+
+      <section class="section-tight">
+        <div class="container cta-band">
+          <div>
+            <span class="eyebrow">${escapeHtml(h.ctaEyebrow)}</span>
+            <h2>${escapeHtml(h.ctaTitle)}</h2>
+            <p class="cta-copy">${escapeHtml(h.ctaText)}</p>
+          </div>
+          <a class="btn" href="${p}/contacto.html">${icon("arrow_forward")}${escapeHtml(h.ctaButton)}</a>
         </div>
       </section>
     </main>`;
@@ -1377,6 +1479,77 @@ function main() {
       description: texts.contact.lead,
       mainHtml: renderContactMain(lang, texts)
     })
+  });
+
+  // 4b. Vertical Landing: Hotels Mallorca
+  emitBilingualPage({
+    subPath: "soluciones/inteligencia-artificial-hoteles-mallorca/",
+    distRel: "soluciones/inteligencia-artificial-hoteles-mallorca/index.html",
+    priority: "0.9",
+    ogImage: `${SITE_ORIGIN}/assets/blog/ia-back-office-hotelero/reporting-informacion.webp`,
+    buildForLang: (lang, texts) => {
+      const h = texts.hotelLanding || {};
+      const hotelFaqEntities = (h.faqItems || []).map((item) => ({
+        "@type": "Question",
+        "name": item.question,
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": item.answer
+        }
+      }));
+      const hotelGraph = [
+        {
+          "@type": "SoftwareApplication",
+          "name": "Kairós IA + Kaito",
+          "applicationCategory": "BusinessApplication",
+          "operatingSystem": "Web",
+          "url": canonicalUrl(lang, "soluciones/inteligencia-artificial-hoteles-mallorca/"),
+          "inLanguage": lang,
+          "description": h.metaDescription,
+          "provider": { "@id": `${SITE_ORIGIN}/#organization` }
+        },
+        {
+          "@type": "Service",
+          "name": h.title,
+          "serviceType": lang === "en"
+            ? "Hotel Back-Office Data & AI Governance Software"
+            : "Software de gobierno del dato e IA para back-office hotelero",
+          "url": canonicalUrl(lang, "soluciones/inteligencia-artificial-hoteles-mallorca/"),
+          "provider": {
+            "@type": "Organization",
+            "@id": `${SITE_ORIGIN}/#organization`,
+            "name": "Kairós IA",
+            "url": `${SITE_ORIGIN}/`,
+            "address": {
+              "@type": "PostalAddress",
+              "addressLocality": "Palma de Mallorca",
+              "addressRegion": "Illes Balears",
+              "addressCountry": "ES"
+            }
+          },
+          "areaServed": [
+            { "@type": "City", "name": "Palma de Mallorca" },
+            { "@type": "AdministrativeArea", "name": "Illes Balears" },
+            { "@type": "Country", "name": "España" }
+          ]
+        }
+      ];
+      if (hotelFaqEntities.length) {
+        hotelGraph.push({
+          "@type": "FAQPage",
+          "mainEntity": hotelFaqEntities
+        });
+      }
+      return {
+        title: h.metaTitle,
+        description: h.metaDescription,
+        mainHtml: renderHotelLandingMain(lang, texts),
+        jsonLd: {
+          "@context": "https://schema.org",
+          "@graph": hotelGraph
+        }
+      };
+    }
   });
 
   // 5. Ethics by Design

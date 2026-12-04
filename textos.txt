@@ -1125,5 +1125,104 @@
         "Mejores decisiones empresariales"
       ]
     }
+  },
+  "hotelLanding": {
+    "metaTitle": "IA para Hoteles en Mallorca | Back-Office y PMS — Kairós IA",
+    "metaDescription": "Automatiza facturas, albaranes, contratos TTOO y reporting multi-hotel en Mallorca con Kairós IA y Kaito conectados a cualquier PMS o ERP. Solicita demo.",
+    "eyebrow": "Solución vertical · Hoteles y cadenas en Mallorca e Illes Balears",
+    "title": "Inteligencia artificial para el back-office de hoteles y cadenas en Mallorca",
+    "lead": "Gobierna tus documentos y automatiza facturas de proveedores, albaranes de F&B, contratos con TTOO y reporting multi-propiedad con Kairós IA y Kaito conectados a cualquier PMS, ERP o sistema de compras, sin cambiar tu operativa.",
+    "chips": [
+      "PMS · ERP · Compras",
+      "3-Way Matching",
+      "Multi-hotel",
+      "Palma de Mallorca"
+    ],
+    "primaryButton": "Solicitar demo para hoteles",
+    "secondaryButton": "Ver guía back-office hotelero",
+    "processesEyebrow": "Back-office hotelero conectado",
+    "processesTitle": "Cuatro flujos críticos resueltos entre recepción, compras y finanzas",
+    "processesIntro": "Kairós IA estructura y valida cada documento antes de registrarlo en tu sistema de gestión; Kaito permite a dirección y finanzas consultar métricas por hotel o cadena con control de acceso por rol.",
+    "processes": [
+      {
+        "title": "Facturas de proveedores hoteleros",
+        "subtitle": "Digitalización, validación fiscal y detección de desviaciones antes del registro.",
+        "description": "Extrae líneas, bases, impuestos y vencimientos de facturas multi-establecimiento y las prepara para tu sistema financiero o ERP, escalando únicamente las incidencias reales.",
+        "image": "assets/blog/ia-back-office-hotelero/gestion-inteligente-facturas.webp",
+        "caption": "Control automático de facturas de proveedores en grupos hoteleros.",
+        "alt": "Automatización inteligente de facturas de proveedores para hoteles y cadenas."
+      },
+      {
+        "title": "Albaranes y conciliación 3-Way Matching",
+        "subtitle": "Cruce automático entre pedido, albarán de economato o F&B y factura.",
+        "description": "Compara cantidades entregadas y tarifas pactadas frente a pedidos y condiciones vigentes antes de aprobar el pago en cada hotel o almacén central.",
+        "image": "assets/blog/ia-back-office-hotelero/conciliacion-pedidos-albaranes.webp",
+        "caption": "Conciliación automática de pedidos, albaranes y facturas de compras.",
+        "alt": "Conciliación 3-way matching entre pedidos, albaranes y facturas hoteleras."
+      },
+      {
+        "title": "Contratos con TTOO, OTAs y proveedores",
+        "subtitle": "Condiciones comerciales, cupos, rappels y vencimientos siempre localizables.",
+        "description": "Centraliza contratos, anexos y tarifas de turoperación y servicios generales para evitar renovaciones inadvertidas y contrastar condiciones frente a la facturación real.",
+        "image": "assets/blog/ia-back-office-hotelero/gestion-inteligente-contratos.webp",
+        "caption": "Centralización contractual y alertas de vencimientos en cadenas hoteleras.",
+        "alt": "Gestión inteligente de contratos con TTOO y proveedores en hoteles."
+      },
+      {
+        "title": "Reporting multi-hotel y consultas con Kaito",
+        "subtitle": "Visibilidad consolidada por hotel, establecimiento o cadena con permisos por rol.",
+        "description": "Cada director de hotel o responsable financiero consulta en lenguaje natural desviaciones de compras, márgenes y estados documentales únicamente sobre sus propiedades autorizadas.",
+        "image": "assets/blog/ia-back-office-hotelero/reporting-informacion.webp",
+        "caption": "Reporting ejecutivo multi-propiedad gobernado con Kaito.",
+        "alt": "Panel de reporting multi-hotel y consultas gobernadas con el agente Kaito."
+      }
+    ],
+    "pillarsEyebrow": "Gobierno del dato + Gobierno de la IA",
+    "pillarsTitle": "Diseñado para grupos hoteleros con varios PMS, ERP y centros",
+    "pillars": [
+      {
+        "number": "01",
+        "icon": "hub",
+        "title": "Agnóstico de PMS y ERP",
+        "text": "Conecta cualquier PMS hotelero, ERP financiero, plataforma de compras o herramienta de BI actual mediante el Conector Inteligente®, sin sustituir tu software."
+      },
+      {
+        "number": "02",
+        "icon": "verified_user",
+        "title": "Permisos por hotel y rol",
+        "text": "Kaito respeta el alcance de cada establecimiento, departamento y usuario bajo Ethics by Design, cumplimiento RGPD y trazabilidad completa de cada validación."
+      },
+      {
+        "number": "03",
+        "icon": "timer",
+        "title": "Arranque en semanas desde Palma",
+        "text": "Equipo en Palma de Mallorca. Empezamos sobre un flujo prioritario de tu back-office sin frenar la operativa de temporada alta."
+      }
+    ],
+    "faqEyebrow": "Preguntas frecuentes · Hoteles y Cadenas",
+    "faqTitle": "Respuestas clave para dirección financiera y de operaciones",
+    "faqItems": [
+      {
+        "question": "¿Funciona con el PMS y ERP que ya utilizamos en nuestros hoteles?",
+        "answer": "Sí. Kairós IA y Kaito son agnósticos respecto al PMS, ERP o portal de compras de tu cadena. A través del Conector Inteligente® integras tus flujos actuales sin migrar tu infraestructura."
+      },
+      {
+        "question": "¿Cómo gestiona proveedores, albaranes F&B y varios establecimientos a la vez?",
+        "answer": "Cada documento se clasifica automáticamente por sociedad, hotel, proveedor y centro de coste, aplicando tus reglas de tolerancia en precios y cantidades antes de enviar los datos validados."
+      },
+      {
+        "question": "¿Pueden acceder directores de hotel con visibilidad limitada a su establecimiento?",
+        "answer": "Sí. Kaito aplica permisos granulares por rol y propiedad para que cada responsable consulte informes, contratos o desviaciones exclusivamente de sus hoteles autorizados."
+      },
+      {
+        "question": "¿Cuánto tarda la puesta en marcha y dónde está el equipo?",
+        "answer": "Nuestro equipo está en Palma de Mallorca. Activamos el primer caso de uso operativo en semanas sobre documentación real de tu back-office, sin interrumpir el servicio del hotel."
+      }
+    ],
+    "ctaEyebrow": "Kairós IA + Kaito · Illes Balears",
+    "ctaTitle": "¿Vemos cómo encaja en los procesos de tu cadena hotelera?",
+    "ctaText": "Solicita una sesión práctica con un flujo real de facturas, albaranes o reporting multi-hotel.",
+    "ctaButton": "Solicitar demo",
+    "defaultCategory": "Administración y aprobaciones"
   }
 }
