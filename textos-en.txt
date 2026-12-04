@@ -135,14 +135,14 @@
     ]
   },
   "kaito": {
-    "metaTitle": "Kaito | The Kairós IA business agent",
-    "metaDescription": "Query data, prepare reports, and schedule automated tasks with Kaito, the business agent connected to the Kairós IA platform.",
-    "eyebrow": "Business artificial intelligence agent",
-    "title": "Kaito, the Kairós IA business agent",
-    "lead": "Ask about your data, prepare reports, and schedule automated tasks from a conversation. Kaito works with your organization's information through the Kairós IA Intelligent Connector.",
+    "metaTitle": "Kaito | Enterprise AI Agent for ERP, PMS & CRM",
+    "metaDescription": "Enterprise AI agent connected to any ERP, PMS, or CRM over Kairós IA governed data. Role-based permissions, auditable traceability, and full AI control.",
+    "eyebrow": "Product 2 · Enterprise AI governance",
+    "title": "Kaito: enterprise AI agent connected to your ERP, PMS, or CRM under control",
+    "lead": "Query your data, prepare executive reports, and schedule automated follow-ups from a single conversation. Kaito governs AI access across documents and systems connected to Kairós IA with role-based permissions and full traceability.",
     "heroVideoAlt": "Corporate video of Kaito, the artificial intelligence business agent connected to Kairós IA.",
     "heroVideoCta": "Press play and discover, in under two minutes, how Kaito turns your data into answers, reports and automated tasks.",
-    "primaryButton": "See Kaito in a demo",
+    "primaryButton": "Request a live use-case demo",
     "connectionEyebrow": "Connected architecture",
     "connectionTitle": "How it works with Kairós",
     "connectionText": "Kaito connects to Kairós to work with documents and data from the platform and information from integrated business applications.",
@@ -254,6 +254,26 @@
       }
     ],
     "governanceScopeNote": "Access to new sources and custom reconciliations depends on the contracted scope.",
+    "faqEyebrow": "Frequently asked questions about Kaito",
+    "faqTitle": "Security, permissions, and integration for your enterprise AI agent",
+    "faqItems": [
+      {
+        "question": "Which ERP, PMS, or CRM systems can Kaito connect to?",
+        "answer": "Kaito is completely software-agnostic. Through Kairós IA and the Intelligent Connector®, it integrates with any corporate ERP, hotel PMS, CRM, purchasing system, or internal database without forcing you to replace your current applications."
+      },
+      {
+        "question": "How are security, role-based permissions, and traceability enforced?",
+        "answer": "Every user can only query the properties, departments, documents, and KPIs permitted for their role. Every interaction is logged under our Ethics by Design framework with GDPR compliance, model usage control, and strict isolation so company data never trains public AI models."
+      },
+      {
+        "question": "How is Kaito different from a generic chatbot or sales bot?",
+        "answer": "Generic chatbots only handle surface-level scripts without operational context. Kaito is an enterprise AI governance agent operating strictly over data already digitized, validated, and reconciled in Kairós IA—delivering auditable executive reporting, cross-system queries, and automated follow-ups."
+      },
+      {
+        "question": "Who is Kaito built for and how is it deployed in Palma de Mallorca and Spain?",
+        "answer": "It is designed for mid-sized organizations, multi-entity groups, and hospitality chains across Palma de Mallorca, the Balearic Islands, and Spain that need secure AI access over real operational data. Deployment starts with a priority workflow in weeks without disrupting daily operations."
+      }
+    ],
     "ctaEyebrow": "Kairós IA + Kaito",
     "ctaTitle": "See Kaito in a demo",
     "ctaText": "Show us a real process and we will demonstrate how Kairós IA organizes the information and how Kaito helps your team work with it.",
