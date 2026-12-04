@@ -1150,7 +1150,7 @@ function main() {
   fs.rmSync(DIST, { recursive: true, force: true });
   fs.mkdirSync(DIST, { recursive: true });
 
-  for (const dir of ["assets", "css", "js", "_external"]) {
+  for (const dir of ["assets", "css", "js", "_external", "juego"]) {
     copyRecursive(dir);
   }
   for (const file of ["blog/blog.js", "blog/posts.js", "logo2.png", "favicon.ico", "favicon-48x48.png", "favicon-192x192.png", "apple-touch-icon.png", "robots.txt", "llms.txt", "textos.txt", "textos-en.txt"]) {
@@ -1436,7 +1436,9 @@ function main() {
     return [es, en].map((loc) => `  <url>\n    <loc>${escapeHtml(loc)}</loc>\n${alts}\n    <lastmod>${lastmod}</lastmod>\n    <priority>${priority}</priority>\n  </url>`);
   }).join("\n");
 
-  const sitemapXml = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"\n        xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${urlBlocks}\n</urlset>\n`;
+  const gameUrlBlock = `  <url>\n    <loc>${escapeHtml(`${SITE_ORIGIN}/juego/`)}</loc>\n    <lastmod>2026-12-04</lastmod>\n    <priority>0.7</priority>\n  </url>`;
+
+  const sitemapXml = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"\n        xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${urlBlocks}\n${gameUrlBlock}\n</urlset>\n`;
   writeOut("sitemap.xml", sitemapXml);
 
   const elapsed = Date.now() - t0;

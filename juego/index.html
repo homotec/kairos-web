@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kairós Drop: Ordena el Back-Office | Juego 2D · Kairós IA &amp; Kaito</title>
+  <meta
+    name="description"
+    content="Juego 2D estilo Tetris de Kairós IA y Kaito: clasifica documentos al caer, activa el logo de Kairós para colocar al instante y usa a Kaito para ralentizar el flujo."
+  />
+  <link rel="canonical" href="https://www.kairosia.digital/juego/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Kairós IA" />
+  <meta property="og:locale" content="es_ES" />
+  <meta property="og:title" content="Kairós Drop: Ordena el Back-Office | Juego 2D · Kairós IA &amp; Kaito" />
+  <meta
+    property="og:description"
+    content="Juego 2D estilo Tetris de Kairós IA y Kaito: clasifica documentos al caer, activa el logo de Kairós para colocar al instante y usa a Kaito para ralentizar el flujo."
+  />
+  <meta property="og:url" content="https://www.kairosia.digital/juego/" />
+  <meta property="og:image" content="https://www.kairosia.digital/assets/og-kairos.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Kairós Drop: Ordena el Back-Office | Juego 2D · Kairós IA &amp; Kaito" />
+  <meta
+    name="twitter:description"
+    content="Juego 2D estilo Tetris de Kairós IA y Kaito: clasifica documentos al caer, activa el logo de Kairós para colocar al instante y usa a Kaito para ralentizar el flujo."
+  />
+  <meta name="twitter:image" content="https://www.kairosia.digital/assets/og-kairos.jpg" />
+  <link rel="icon" href="/favicon.ico" sizes="any" />
+  <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png" />
+  <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192x192.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Cabecera corporativa -->
+    <header class="topbar">
+      <div class="topbar-inner">
+        <a
+          href="https://www.kairosia.digital/"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="brand-link"
+          aria-label="Kairós IA - Ir a la web oficial"
+        >
+          <img
+            src="assets/kairos_k.svg"
+            alt="Logo Kairós IA"
+            class="brand-logo"
+            width="36"
+            height="32"
+          />
+          <span class="brand-wordmark">
+            <span class="brand-kairos">KAIROS</span>
+            <span class="brand-ia">IA</span>
+          </span>
+        </a>
+
+        <div class="topbar-right">
+          <span class="tagline-pill">
+            Gobierno del Dato (Kairós) + Gobierno de la IA (Kaito)
+          </span>
+          <button
+            id="btn-sound"
+            type="button"
+            class="icon-btn"
+            aria-pressed="true"
+            title="Activar o silenciar efectos de sonido"
+          >
+            <span id="sound-icon" aria-hidden="true">🔊</span>
+            <span class="sound-label">Sonido</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main class="main-container">
+      <div class="game-layout">
+        <!-- COLUMNA IZQUIERDA: ARENA 2D CANVAS -->
+        <section class="arena-section" aria-label="Tablero de juego 2D">
+          <div class="arena-card card">
+            <div class="canvas-wrapper" id="canvas-wrapper">
+              <canvas
+                id="game-canvas"
+                width="480"
+                height="620"
+                aria-label="Tablero 2D Kairós Drop"
+              ></canvas>
+
+              <!-- OVERLAY INTRO -->
+              <div id="overlay-intro" class="canvas-overlay">
+                <div class="overlay-modal">
+                  <div class="eyebrow">JUEGO 2D · GOBIERNO DEL DATO E IA</div>
+                  <h1 class="modal-title">Kairós Drop: Ordena el Back-Office</h1>
+                  <p class="modal-subtitle">
+                    Los documentos empresariales caen sin parar. Colócalos en su sistema antes de
+                    que la bandeja colapse.
+                  </p>
+
+                  <div class="rules-list">
+                    <div class="rule-item">
+                      <span class="rule-icon rule-icon-grid" aria-hidden="true">🗂️</span>
+                      <div>
+                        <strong>Clasifica al caer:</strong> mueve cada documento a
+                        <span class="tag-pill tag-blue">Facturas → ERP</span>,
+                        <span class="tag-pill tag-green">Albaranes → PMS</span>,
+                        <span class="tag-pill tag-indigo">Contratos → Archivo</span> o
+                        <span class="tag-pill tag-amber">Excepciones → Revisión</span>.
+                      </div>
+                    </div>
+
+                    <div class="rule-item">
+                      <img
+                        src="assets/kairos_k.svg"
+                        alt="Logo Kairós IA"
+                        class="rule-avatar-img"
+                        width="38"
+                        height="38"
+                      />
+                      <div>
+                        <strong>Pulsa el logo de Kairós IA</strong> cuando aparezca flotando para
+                        <strong>colocar el documento al instante</strong> y limpiar una fila de errores.
+                      </div>
+                    </div>
+
+                    <div class="rule-item">
+                      <img
+                        src="assets/kaito_avatar.png"
+                        alt="Avatar Kaito"
+                        class="rule-avatar-img rule-avatar-round"
+                        width="38"
+                        height="38"
+                      />
+                      <div>
+                        <strong>Pulsa el avatar de Kaito</strong> para
+                        <strong>ralentizar la caída (6,5 s)</strong> y activar la guía inteligente de
+                        destino.
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="modal-actions">
+                    <button id="btn-start" type="button" class="btn btn-primary btn-lg">
+                      ▶ Jugar ahora
+                    </button>
+                    <p class="controls-hint">
+                      Usa <kbd>←</kbd> <kbd>→</kbd> <kbd>↓</kbd> o toca directamente cada columna.
+                      Pulsa <kbd>K</kbd> (Kairós) / <kbd>J</kbd> (Kaito) o haz clic sobre ellos.
+                    </p>
+                  </div>
+                </div>
+              </div>
+
+              <!-- OVERLAY GAME OVER / RESULTADOS -->
+              <div id="overlay-gameover" class="canvas-overlay hidden">
+                <div class="overlay-modal modal-results">
+                  <span id="res-rank" class="rank-pill">🏆 ARQUITECTO DEL DATO E IA</span>
+                  <h2 class="modal-title-sm">Fin de la partida</h2>
+                  <p id="res-summary" class="modal-subtitle-sm"></p>
+
+                  <div class="res-kpi-grid">
+                    <div class="res-kpi">
+                      <span>Puntuación</span>
+                      <strong id="res-score">0</strong>
+                    </div>
+                    <div class="res-kpi">
+                      <span>Récord</span>
+                      <strong id="res-best">0</strong>
+                    </div>
+                    <div class="res-kpi">
+                      <span>Conciliados</span>
+                      <strong id="res-docs">0</strong>
+                    </div>
+                    <div class="res-kpi res-kpi-teal">
+                      <span>€ Protegidos</span>
+                      <strong id="res-eur">0 €</strong>
+                    </div>
+                    <div class="res-kpi">
+                      <span>Ayudas Kairós</span>
+                      <strong id="res-kairos">0</strong>
+                    </div>
+                    <div class="res-kpi">
+                      <span>Ayudas Kaito</span>
+                      <strong id="res-kaito">0</strong>
+                    </div>
+                  </div>
+
+                  <div class="takeaway-box">
+                    <strong>Kairós gobierna tus datos. Kaito gobierna la IA que accede a ellos:</strong>
+                    automatiza la clasificación documental y supervisa solo las excepciones reales con
+                    control y trazabilidad.
+                  </div>
+
+                  <div class="results-actions">
+                    <a
+                      href="https://calendar.app.google/VU5gjaL4RJMq6iLC8"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      class="btn btn-teal btn-md"
+                    >
+                      Solicitar demo de 20 min →
+                    </a>
+                    <a
+                      href="https://www.kairosia.digital/kaito/"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      class="btn btn-outline btn-md"
+                    >
+                      Descubrir Kairós y Kaito
+                    </a>
+                  </div>
+
+                  <div class="results-sub-actions">
+                    <button id="btn-replay" type="button" class="btn btn-ghost">
+                      ↻ Jugar de nuevo
+                    </button>
+                    <button id="btn-copy" type="button" class="btn btn-ghost">
+                      📋 Copiar resultado
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Controles táctiles / clic directo bajo el canvas -->
+            <div class="touch-controls" aria-label="Controles de movimiento">
+              <button id="ctrl-left" type="button" class="ctrl-btn">
+                ◀ Izquierda
+              </button>
+              <button id="ctrl-drop" type="button" class="ctrl-btn ctrl-btn-drop">
+                ⬇ Soltar rápido
+              </button>
+              <button id="ctrl-right" type="button" class="ctrl-btn">
+                Derecha ▶
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <!-- COLUMNA DERECHA: TELEMETRÍA Y PODERES -->
+        <aside class="sidebar-section" aria-label="Panel de métricas y poderes">
+          <!-- KPIs en vivo -->
+          <div class="card side-card">
+            <div class="side-header">
+              <span class="side-eyebrow">TELEMETRÍA EN VIVO</span>
+              <span id="badge-level" class="level-pill">Nivel 1</span>
+            </div>
+
+            <div class="kpi-grid">
+              <div class="kpi-box">
+                <span class="kpi-label">PUNTOS</span>
+                <strong id="hud-score" class="kpi-value">0</strong>
+              </div>
+              <div class="kpi-box">
+                <span class="kpi-label">CONCILIADOS</span>
+                <strong id="hud-docs" class="kpi-value">0</strong>
+              </div>
+              <div class="kpi-box kpi-teal">
+                <span class="kpi-label">€ PROTEGIDOS</span>
+                <strong id="hud-eur" class="kpi-value">0 €</strong>
+              </div>
+              <div class="kpi-box kpi-steel">
+                <span class="kpi-label">COMBO</span>
+                <strong id="hud-combo" class="kpi-value">x1</strong>
+              </div>
+            </div>
+
+            <div class="best-row">
+              <span>Récord personal:</span>
+              <strong id="hud-best">0 pts</strong>
+            </div>
+          </div>
+
+          <!-- Siguiente documento -->
+          <div class="card side-card">
+            <div class="side-header">
+              <span class="side-eyebrow">SIGUIENTE EN BANDEJA</span>
+            </div>
+            <div id="next-preview" class="next-preview">
+              <span id="next-type" class="next-type">FACTURA</span>
+              <strong id="next-title" class="next-title">Esperando partida...</strong>
+              <span id="next-dest" class="next-dest">Destino: → ERP</span>
+            </div>
+          </div>
+
+          <!-- Estado de Poderes Kairós y Kaito -->
+          <div class="card side-card">
+            <div class="side-header">
+              <span class="side-eyebrow">ASISTENCIA INTELIGENTE</span>
+            </div>
+
+            <div class="powers-stack">
+              <button
+                id="side-btn-kairos"
+                type="button"
+                class="power-card power-kairos is-waiting"
+                disabled
+              >
+                <img
+                  src="assets/kairos_k.svg"
+                  alt="Kairós IA"
+                  class="power-icon"
+                  width="36"
+                  height="36"
+                />
+                <div class="power-info">
+                  <div class="power-title-row">
+                    <strong>Logo Kairós IA</strong>
+                    <span id="status-kairos" class="power-state">En espera</span>
+                  </div>
+                  <p>Pulsa cuando flote: coloca el documento al instante y limpia 1 fila de errores.</p>
+                </div>
+              </button>
+
+              <button
+                id="side-btn-kaito"
+                type="button"
+                class="power-card power-kaito is-waiting"
+                disabled
+              >
+                <img
+                  src="assets/kaito_avatar.png"
+                  alt="Kaito"
+                  class="power-icon power-icon-round"
+                  width="36"
+                  height="36"
+                />
+                <div class="power-info">
+                  <div class="power-title-row">
+                    <strong>Avatar Kaito</strong>
+                    <span id="status-kaito" class="power-state">En espera</span>
+                  </div>
+                  <p>Pulsa cuando flote: ralentiza la caída (6,5 s) y marca la columna exacta.</p>
+                  <div id="kaito-slowmo-wrap" class="slowmo-bar-wrap hidden">
+                    <div id="kaito-slowmo-bar" class="slowmo-bar-fill"></div>
+                  </div>
+                </div>
+              </button>
+            </div>
+          </div>
+
+          <!-- Bitácora en vivo -->
+          <div class="card side-card">
+            <div class="side-header">
+              <span class="side-eyebrow">BITÁCORA KAIRÓS &amp; KAITO</span>
+            </div>
+            <ul id="live-log" class="live-log">
+              <li class="log-item">Pulsa «Jugar ahora» para iniciar la clasificación 2D.</li>
+            </ul>
+          </div>
+        </aside>
+      </div>
+    </main>
+
+    <footer class="footer">
+      <p>
+        Kairós IA · Palma de Mallorca, Illes Balears ·
+        <a href="https://www.kairosia.digital/" target="_blank" rel="noopener noreferrer">www.kairosia.digital</a>
+      </p>
+    </footer>
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>

@@ -1,0 +1,28 @@
+<svg viewBox="0 0 64 56" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <!-- Red neuronal izquierda -->
+  <circle cx="8" cy="28" r="3.4" fill="#1e293b" />
+  <circle cx="15" cy="14" r="3" fill="#334155" />
+  <circle cx="15" cy="42" r="3" fill="#334155" />
+  <circle cx="22" cy="22" r="2.6" fill="#528099" />
+  <circle cx="22" cy="34" r="2.6" fill="#528099" />
+  <path
+    d="M8 28L15 14M8 28L15 42M8 28L22 22M8 28L22 34M15 14L22 22M15 42L22 34M15 14L28 14M15 42L28 42M22 22L30 28M22 34L30 28"
+    stroke="#334155"
+    stroke-width="2"
+    stroke-linecap="round"
+  />
+  <!-- Barra vertical K -->
+  <rect x="27" y="7" width="8.5" height="14" rx="2" fill="#1e293b" />
+  <rect x="27" y="35" width="8.5" height="14" rx="2" fill="#1e293b" />
+  <!-- Brazos circuito K -->
+  <path d="M32 28L47 8H58L41 28L58 48H47L32 28Z" fill="#528099" />
+  <path
+    d="M23 28H35L47 14M35 28L47 42"
+    stroke="#ffffff"
+    stroke-width="2.4"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  />
+  <circle cx="48.5" cy="13.5" r="2.6" fill="#ffffff" stroke="#008f8c" stroke-width="1.6" />
+  <circle cx="48.5" cy="42.5" r="2.6" fill="#ffffff" stroke="#008f8c" stroke-width="1.6" />
+</svg>
