@@ -514,6 +514,19 @@ function main() {
       <section class="section-tight">
         <div class="container cta-band">
           <div>
+            <span class="eyebrow">${lang === "en" ? "INTERACTIVE 2D CHALLENGE · 60 SECONDS" : "RETO INTERACTIVO 2D · 60 SEGUNDOS"}</span>
+            <h2>${lang === "en" ? "Put Kairós &amp; Kaito to the test" : "Pon a prueba a Kairós y Kaito en directo"}</h2>
+            <p class="cta-copy">${lang === "en"
+              ? "Sort invoices, delivery notes and contracts before your back-office collapses, catch disguised anomalies and see Kairós IA &amp; Kaito in action."
+              : "Clasifica facturas, albaranes y contratos antes de que colapse el back-office, detecta anomalías camufladas y comprueba cómo actúan Kairós IA y Kaito."}</p>
+          </div>
+          <a class="btn secondary" href="${lang === "en" ? "/juego/?lang=en" : "/juego/"}">${icon("arrow_forward")}${lang === "en" ? "Play Kairós Drop" : "Jugar a Kairós Drop"}</a>
+        </div>
+      </section>
+
+      <section class="section-tight">
+        <div class="container cta-band">
+          <div>
             <span class="eyebrow">${escapeHtml(h.ctaEyebrow)}</span>
             <h2>${escapeHtml(h.ctaTitle)}</h2>
             ${h.ctaText ? `<p class="cta-copy">${escapeHtml(h.ctaText)}</p>` : ""}
@@ -700,6 +713,19 @@ function main() {
           </div>
         </section>
       ` : ""}
+
+      <section class="section-tight">
+        <div class="container cta-band">
+          <div>
+            <span class="eyebrow">${lang === "en" ? "INTERACTIVE 2D CHALLENGE · 60 SECONDS" : "RETO INTERACTIVO 2D · 60 SEGUNDOS"}</span>
+            <h2>${lang === "en" ? "Put Kairós &amp; Kaito to the test" : "Pon a prueba a Kairós y Kaito en directo"}</h2>
+            <p class="cta-copy">${lang === "en"
+              ? "Sort invoices, delivery notes and contracts before your back-office collapses, catch disguised anomalies and see Kairós IA &amp; Kaito in action."
+              : "Clasifica facturas, albaranes y contratos antes de que colapse el back-office, detecta anomalías camufladas y comprueba cómo actúan Kairós IA y Kaito."}</p>
+          </div>
+          <a class="btn secondary" href="${lang === "en" ? "/juego/?lang=en" : "/juego/"}">${icon("arrow_forward")}${lang === "en" ? "Play Kairós Drop" : "Jugar a Kairós Drop"}</a>
+        </div>
+      </section>
 
       <section class="section-tight">
         <div class="container cta-band">

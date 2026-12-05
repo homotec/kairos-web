@@ -1427,6 +1427,19 @@ function renderHome() {
     </section>
 
     <section class="section-tight">
+      <div class="container cta-band">
+        <div>
+          <span class="eyebrow">${currentLanguage === "en" ? "INTERACTIVE 2D CHALLENGE · 60 SECONDS" : "RETO INTERACTIVO 2D · 60 SEGUNDOS"}</span>
+          <h2>${currentLanguage === "en" ? "Put Kairós &amp; Kaito to the test" : "Pon a prueba a Kairós y Kaito en directo"}</h2>
+          <p class="cta-copy">${currentLanguage === "en"
+            ? "Sort invoices, delivery notes and contracts before your back-office collapses, catch disguised anomalies and see Kairós IA &amp; Kaito in action."
+            : "Clasifica facturas, albaranes y contratos antes de que colapse el back-office, detecta anomalías camufladas y comprueba cómo actúan Kairós IA y Kaito."}</p>
+        </div>
+        <a class="btn secondary" href="${currentLanguage === "en" ? "/juego/?lang=en" : "/juego/"}">${icon("arrow_forward")}${currentLanguage === "en" ? "Play Kairós Drop" : "Jugar a Kairós Drop"}</a>
+      </div>
+    </section>
+
+    <section class="section-tight">
         <div class="container cta-band">
         <div>
           <span class="eyebrow">${escapeHtml(h.ctaEyebrow)}</span>
@@ -1600,6 +1613,19 @@ function renderKaitoPage() {
             ${k.governanceScopeNote ? `<p class="kaito-governance-scope">${escapeHtml(k.governanceScopeNote)}</p>` : ""}
           </div>
         </div>
+      </div>
+    </section>
+
+    <section class="section-tight">
+      <div class="container cta-band">
+        <div>
+          <span class="eyebrow">${currentLanguage === "en" ? "INTERACTIVE 2D CHALLENGE · 60 SECONDS" : "RETO INTERACTIVO 2D · 60 SEGUNDOS"}</span>
+          <h2>${currentLanguage === "en" ? "Put Kairós &amp; Kaito to the test" : "Pon a prueba a Kairós y Kaito en directo"}</h2>
+          <p class="cta-copy">${currentLanguage === "en"
+            ? "Sort invoices, delivery notes and contracts before your back-office collapses, catch disguised anomalies and see Kairós IA &amp; Kaito in action."
+            : "Clasifica facturas, albaranes y contratos antes de que colapse el back-office, detecta anomalías camufladas y comprueba cómo actúan Kairós IA y Kaito."}</p>
+        </div>
+        <a class="btn secondary" href="${currentLanguage === "en" ? "/juego/?lang=en" : "/juego/"}">${icon("arrow_forward")}${currentLanguage === "en" ? "Play Kairós Drop" : "Jugar a Kairós Drop"}</a>
       </div>
     </section>
 
