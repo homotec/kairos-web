@@ -1098,7 +1098,8 @@ window.KAIROS_BLOG_POSTS = [
               "La Inteligencia Artificial puede asumir cada vez más trabajo administrativo. La responsabilidad sobre los procesos empresariales continúa siendo nuestra.",
               "Antes de plantearse un gran proyecto de Inteligencia Artificial, una buena práctica consiste en hacer un inventario de los procesos administrativos del hotel y detectar cuáles cumplen tres condiciones: son repetitivos, manejan información estructurable y consumen muchas horas.",
               "Ahí suelen encontrarse las primeras oportunidades reales de automatización.",
-              "En Kairós IA estamos trabajando precisamente sobre este modelo: conectar Inteligencia Artificial, agentes empresariales y sistemas existentes para transformar progresivamente el back-office de hoteles y empresas."
+              "En Kairós IA estamos trabajando precisamente sobre este modelo: conectar Inteligencia Artificial, agentes empresariales y sistemas existentes para transformar progresivamente el back-office de hoteles y empresas.",
+              { parts: [{ text: "Si quieres ver cómo aplicamos estos flujos en cadenas hoteleras de Baleares, consulta nuestra solución de " }, { text: "Inteligencia Artificial para el back-office de hoteles en Mallorca", href: "../soluciones/inteligencia-artificial-hoteles-mallorca/", strong: true }, { text: " y solicita una demostración práctica sobre tus propios procesos." }] }
             ]
           }
         ]
@@ -1313,7 +1314,8 @@ window.KAIROS_BLOG_POSTS = [
               "Artificial Intelligence can take on an increasing share of administrative work. Responsibility for business processes remains with us.",
               "Before launching a major AI project, a useful first step is to inventory the hotel's administrative processes and identify those that meet three conditions: they are repetitive, they handle information that can be structured, and they consume many hours.",
               "That is where the first real automation opportunities are usually found.",
-              "At Kairós IA, we are working on exactly this model: connecting Artificial Intelligence, business agents, and existing systems to progressively transform the back office of hotels and other businesses."
+              "At Kairós IA, we are working on exactly this model: connecting Artificial Intelligence, business agents, and existing systems to progressively transform the back office of hotels and other businesses.",
+              { parts: [{ text: "To see how these workflows run across hospitality groups in the Balearic Islands, explore our " }, { text: "AI for hotel back-office operations in Mallorca", href: "../soluciones/inteligencia-artificial-hoteles-mallorca/", strong: true }, { text: " solution and request a practical demo on your own processes." }] }
             ]
           }
         ]
