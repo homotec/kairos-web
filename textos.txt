@@ -1224,5 +1224,122 @@
     "ctaText": "Solicita una sesión práctica con un flujo real de facturas, albaranes o reporting multi-hotel.",
     "ctaButton": "Solicitar demo",
     "defaultCategory": "Administración y aprobaciones"
+  },
+  "mallorcaAgentsLanding": {
+    "metaTitle": "Agentes de IA para Empresas en Mallorca | Kaito y Kairós IA",
+    "metaDescription": "Agentes de IA para empresas en Palma de Mallorca y Baleares: Kaito sobre los datos gobernados de Kairós IA, conectado a cualquier ERP, PMS o CRM. Pide demo.",
+    "eyebrow": "Palma de Mallorca e Illes Balears · Agentes de IA empresarial",
+    "title": "Agentes de IA para empresas en Mallorca con gobierno del dato, permisos y trazabilidad",
+    "lead": "Supera los bots comerciales genéricos: Kairós IA centraliza y valida los datos de tu empresa conectados a cualquier ERP, PMS o CRM, y Kaito actúa como agente de IA empresarial con permisos por rol, centro y trazabilidad completa.",
+    "chips": [
+      "Palma de Mallorca · España",
+      "Kairós IA + Kaito",
+      "Agnóstico ERP · PMS · CRM",
+      "Permisos y Auditoría"
+    ],
+    "primaryButton": "Ver comparativa y casos",
+    "secondaryButton": "Conocer Kaito",
+    "sectorsEyebrow": "Empresas multi-centro de Baleares",
+    "sectorsTitle": "Diseñado para grupos hoteleros, distribución, logística y back-office corporativo",
+    "sectorsIntro": "Dos productos complementarios: Kairós IA aporta la base de datos gobernada y las automatizaciones operativas; Kaito habilita consultas, alertas e informes para dirección y equipos autorizados.",
+    "sectors": [
+      {
+        "title": "Grupos hoteleros y cadenas multi-propiedad",
+        "subtitle": "Control financiero y operativo por establecimiento sin cambiar de PMS ni ERP.",
+        "description": "Automatiza facturas de proveedores, albaranes F&B y contratos con TTOO en Kairós IA y permite a cada director consultar desviaciones de sus hoteles con Kaito.",
+        "image": "assets/casos-de-uso/informacion-decision/paneles-e-indicadores.webp",
+        "caption": "Paneles e indicadores multi-hotel con permisos por propiedad.",
+        "alt": "Paneles e indicadores empresariales gobernados por Kairós IA y Kaito."
+      },
+      {
+        "title": "Distribución, compras y logística en Mallorca",
+        "subtitle": "Consultas en lenguaje natural sobre pedidos, entregas, tarifas y márgenes.",
+        "description": "Cruza albaranes, pedidos y condiciones pactadas antes del registro contable y pregunta directamente a Kaito por incidencias de precio o roturas de entrega.",
+        "image": "assets/casos-de-uso/informacion-decision/consultas-lenguaje-natural.webp",
+        "caption": "Consultas en lenguaje natural con control de acceso por departamento.",
+        "alt": "Consultas conversacionales de Kaito sobre compras y logística."
+      },
+      {
+        "title": "Dirección financiera y back-office corporativo",
+        "subtitle": "Reporting consolidado, comparativas multi-sociedad y alertas programadas.",
+        "description": "Genera cierres, resúmenes de tesorería y avisos automáticos de desviaciones sin recopilar Excels dispersos ni exponer información sensible.",
+        "image": "assets/casos-de-uso/informacion-decision/informes-y-reportes.webp",
+        "caption": "Informes automatizados y seguimiento operativo para dirección.",
+        "alt": "Informes y reportes ejecutivos generados con Kaito y Kairós IA."
+      },
+      {
+        "title": "Capa gobernada sobre tu ERP, PMS o CRM",
+        "subtitle": "PGD (Plataforma de Gobernanza de Datos) integrada sin migraciones.",
+        "description": "Conecta sistemas existentes mediante el Conector Inteligente® para que los agentes de IA trabajen siempre sobre datos limpios, validados y auditables.",
+        "image": "assets/casos-de-uso/informacion-decision/pgd-plataforma-gobernanza-datos.webp",
+        "caption": "Plataforma de Gobernanza de Datos como base segura de los agentes de IA.",
+        "alt": "Plataforma de Gobernanza de Datos de Kairós IA conectada a sistemas corporativos."
+      }
+    ],
+    "comparisonEyebrow": "Diferencia clave en producción",
+    "comparisonTitle": "Agente genérico sin control frente a Kaito sobre datos gobernados en Kairós IA",
+    "comparisonIntro": "La diferencia real no está en conversar, sino en qué datos consulta el agente, qué reglas valida antes de actuar y quién controla cada permiso.",
+    "comparisonHeaders": [
+      "Criterio operativo",
+      "Agente genérico sin control",
+      "Kaito sobre datos gobernados en Kairós IA"
+    ],
+    "comparisonRows": [
+      {
+        "criterion": "Origen de los datos",
+        "generic": "Documentos sueltos, prompts manuales o respuestas genéricas sin contexto del ERP/PMS.",
+        "kairos": "Datos centralizados, validados y conciliados en tiempo real en Kairós IA."
+      },
+      {
+        "criterion": "Permisos por rol y centro",
+        "generic": "Mismo acceso plano o silos aislados sin jerarquía por sociedad, hotel o área.",
+        "kairos": "Permisos granulares por perfil, empresa, establecimiento y departamento."
+      },
+      {
+        "criterion": "Integración ERP, PMS y CRM",
+        "generic": "Desconectado de la operativa real o dependiente de un único software.",
+        "kairos": "100 % agnóstico mediante Conector Inteligente® sin sustituir tus sistemas."
+      },
+      {
+        "criterion": "Supervisión humana y reglas",
+        "generic": "Ejecuta o responde sin validaciones de negocio ni flujo de excepciones.",
+        "kairos": "Reglas a medida y escalado humano solo ante discrepancias reales."
+      },
+      {
+        "criterion": "Trazabilidad y costes de IA",
+        "generic": "Sin registro de auditoría ni control de consumo por departamento o modelo.",
+        "kairos": "Auditoría completa bajo Ethics by Design, control de costes y cumplimiento RGPD."
+      },
+      {
+        "criterion": "Privacidad corporativa",
+        "generic": "Riesgo de fuga de datos hacia entornos públicos o no gobernados.",
+        "kairos": "Aislamiento total: tus documentos nunca entrenan modelos públicos."
+      }
+    ],
+    "faqEyebrow": "Preguntas frecuentes · Empresas de Mallorca",
+    "faqTitle": "Qué necesitas saber antes de implantar agentes de IA en tu empresa",
+    "faqItems": [
+      {
+        "question": "¿En qué se diferencia Kaito de los bots de ventas o WhatsApp habituales?",
+        "answer": "Un bot comercial solo atiende mensajes externos genéricos. Kaito es un agente de IA empresarial conectado al back-office y a los sistemas corporativos gobernados por Kairós IA para consultar datos reales, preparar informes y automatizar procesos internos con auditoría."
+      },
+      {
+        "question": "¿Tenemos que cambiar nuestro ERP, PMS o CRM actual?",
+        "answer": "No. Tanto Kairós IA como Kaito son completamente agnósticos respecto al software de gestión. Se conectan sobre tu ERP, PMS hotelero, CRM o sistema de compras existente mediante conectores e interfaces API seguras."
+      },
+      {
+        "question": "¿Cómo se controlan los permisos entre empresas, hoteles o departamentos?",
+        "answer": "Cada usuario solo consulta los documentos, establecimientos, sociedades y métricas autorizados para su rol. Toda acción queda trazada bajo Ethics by Design y RGPD sin entrenar modelos públicos."
+      },
+      {
+        "question": "¿Dónde está el equipo y cuánto tarda el primer despliegue en Palma de Mallorca?",
+        "answer": "Nuestro equipo opera desde Palma de Mallorca (Illes Balears) y da servicio en toda España. Ponemos en marcha el primer caso de uso real en semanas, sin interrumpir la operativa diaria."
+      }
+    ],
+    "ctaEyebrow": "Palma de Mallorca · Illes Balears",
+    "ctaTitle": "¿Vemos un agente de IA trabajando sobre los datos reales de tu empresa?",
+    "ctaText": "Solicita una demostración práctica con tu equipo y revisamos qué procesos priorizar con Kairós IA y Kaito.",
+    "ctaButton": "Solicitar demo",
+    "defaultCategory": "Solicitar una demo técnica"
   }
 }

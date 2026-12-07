@@ -17,6 +17,7 @@
 
 - [Inicio: Kairós IA y Kaito](https://www.kairosia.digital/): Presentación de ambos productos, casos de uso y preguntas frecuentes.
 - [Kaito: Agente y gobierno de IA](https://www.kairosia.digital/kaito/): Arquitectura, permisos, consultas en lenguaje natural y ejemplos de uso.
+- [Agentes de IA para Empresas en Mallorca](https://www.kairosia.digital/agentes-ia-empresas-mallorca/): Kaito y Kairós IA para grupos hoteleros, distribución y back-office corporativo en Palma de Mallorca e Illes Balears, agnóstico de ERP, PMS o CRM.
 - [IA para Hoteles en Mallorca](https://www.kairosia.digital/soluciones/inteligencia-artificial-hoteles-mallorca/): Automatización de back-office hotelero (facturas, albaranes F&B, contratos TTOO y reporting multi-hotel con Kaito conectado a cualquier PMS o ERP).
 - [Centralización documental y de datos](https://www.kairosia.digital/casos-de-uso/centralizacion-documental-datos/): Unificación de documentos y datos de ERP o PMS.
 - [Gestión inteligente de facturas](https://www.kairosia.digital/casos-de-uso/automatizacion-facturas/): Lectura, validación, detección de incidencias e integración en sistemas de gestión.

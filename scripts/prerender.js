@@ -281,6 +281,7 @@ function main() {
         </div>
         <nav class="footer-links" aria-label="${escapeHtml(ui.aria.legalNav)}">
           <a href="${p}/quienes-somos.html">${escapeHtml(ui.footer.about)}</a>
+          <a href="${p}/agentes-ia-empresas-mallorca/">${lang === "en" ? "AI Agents Mallorca" : "Agentes IA Mallorca"}</a>
           <a href="${p}/soluciones/inteligencia-artificial-hoteles-mallorca/">${lang === "en" ? "Hotels" : "Hoteles"}</a>
           <a href="${p}/ethic-by-design.html" data-footer-ethic>${escapeHtml(ui.footer.ethic)}</a>
           <a href="${p}/terminos.html" data-footer-terms>${escapeHtml(ui.footer.terms || texts.common.termsLabel)}</a>
@@ -605,9 +606,13 @@ function main() {
               </div>
             </div>
           </div>
-          <div class="kaito-contextual-link">
+          <div class="kaito-contextual-link kaito-contextual-links">
             <a class="use-case-link" href="${p}/casos-de-uso/informacion-decision/">
               <span>${escapeHtml(ui.kaitoLinks.decisionCase)}</span>
+              ${icon("arrow_forward")}
+            </a>
+            <a class="use-case-link" href="${p}/agentes-ia-empresas-mallorca/">
+              <span>${escapeHtml(lang === "en" ? "Enterprise AI Agents in Mallorca" : "Agentes de IA para Empresas en Mallorca")}</span>
               ${icon("arrow_forward")}
             </a>
           </div>
@@ -984,6 +989,116 @@ function main() {
             <p class="cta-copy">${escapeHtml(h.ctaText)}</p>
           </div>
           <a class="btn" href="${p}/contacto.html">${icon("arrow_forward")}${escapeHtml(h.ctaButton)}</a>
+        </div>
+      </section>
+    </main>`;
+  }
+
+  function renderMallorcaAgentsMain(lang, texts) {
+    const m = texts.mallorcaAgentsLanding || {};
+    const p = langPrefix(lang);
+    const headers = Array.isArray(m.comparisonHeaders) ? m.comparisonHeaders : [];
+    const rows = Array.isArray(m.comparisonRows) ? m.comparisonRows : [];
+    return `<main data-page="mallorca-agents-landing">
+      <section class="cap-hero contact-hero">
+        <div class="container contact-layout">
+          <div class="section-head">
+            <span class="eyebrow">${escapeHtml(m.eyebrow)}</span>
+            <h1>${escapeHtml(m.title)}</h1>
+            <p class="lead">${escapeHtml(m.lead)}</p>
+            ${Array.isArray(m.chips) && m.chips.length ? `<div class="chip-row">${chipList(m.chips)}</div>` : ""}
+            <div class="button-row">
+              <a class="btn" href="#comparativa-agentes">${icon("rule")}${escapeHtml(m.primaryButton)}</a>
+              <a class="btn secondary" href="${p}/kaito/">${icon("arrow_forward")}${escapeHtml(m.secondaryButton)}</a>
+            </div>
+          </div>
+          ${renderDemoFormCard(lang, texts, "privacy-consent-agentes-mallorca", m.defaultCategory || "")}
+        </div>
+      </section>
+
+      <section class="section-tight use-case-gallery-section">
+        <div class="container">
+          <div class="section-head">
+            <span class="eyebrow">${escapeHtml(m.sectorsEyebrow)}</span>
+            <h2>${escapeHtml(m.sectorsTitle)}</h2>
+            <p class="section-copy use-cases-intro-copy">${escapeHtml(m.sectorsIntro)}</p>
+          </div>
+          <div class="case-gallery-grid">
+            ${(m.sectors || []).map((sector, index) => `
+              <article class="case-gallery-card">
+                <figure class="case-gallery-visual">
+                  <img src="${assetUrl(sector.image)}" alt="${escapeHtml(sector.alt || sector.title)}" loading="lazy">
+                  <figcaption>${escapeHtml(sector.caption || sector.title)}</figcaption>
+                </figure>
+                <div class="case-gallery-copy">
+                  <span class="num">${String(index + 1).padStart(2, "0")}</span>
+                  <h3>${escapeHtml(sector.title)}</h3>
+                  <p class="case-gallery-subtitle">${escapeHtml(sector.subtitle)}</p>
+                  <p>${escapeHtml(sector.description)}</p>
+                </div>
+              </article>
+            `).join("")}
+          </div>
+        </div>
+      </section>
+
+      <section id="comparativa-agentes" class="section">
+        <div class="container">
+          <div class="section-head">
+            <span class="eyebrow">${escapeHtml(m.comparisonEyebrow)}</span>
+            <h2>${escapeHtml(m.comparisonTitle)}</h2>
+            <p class="section-copy">${escapeHtml(m.comparisonIntro)}</p>
+          </div>
+          <div class="comparison-table-wrap">
+            <table class="comparison-table">
+              <thead>
+                <tr>
+                  <th>${escapeHtml(headers[0] || "")}</th>
+                  <th>${escapeHtml(headers[1] || "")}</th>
+                  <th class="is-highlight">${escapeHtml(headers[2] || "")}</th>
+                </tr>
+              </thead>
+              <tbody>
+                ${rows.map((row) => `
+                  <tr>
+                    <td>${escapeHtml(row.criterion)}</td>
+                    <td>${escapeHtml(row.generic)}</td>
+                    <td class="is-highlight">${escapeHtml(row.kairos)}</td>
+                  </tr>
+                `).join("")}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      ${Array.isArray(m.faqItems) && m.faqItems.length ? `
+        <section id="preguntas-frecuentes-agentes-mallorca" class="section home-resources-section">
+          <div class="container">
+            <div class="section-head home-faq-head">
+              <span class="eyebrow">${escapeHtml(m.faqEyebrow || "FAQ")}</span>
+              <h2>${escapeHtml(m.faqTitle || "")}</h2>
+            </div>
+            <div class="home-faq-list">
+              ${m.faqItems.map((item, idx) => `
+                <details class="home-faq-item"${idx === 0 ? " open" : ""}>
+                  <summary>${escapeHtml(item.question)}</summary>
+                  <p>${escapeHtml(item.answer)}</p>
+                </details>
+              `).join("")}
+            </div>
+          </div>
+        </section>
+      ` : ""}
+
+      <section class="section-tight">
+        <div class="container cta-band">
+          <div>
+            <span class="eyebrow">${escapeHtml(m.ctaEyebrow)}</span>
+            <h2>${escapeHtml(m.ctaTitle)}</h2>
+            <p class="cta-copy">${escapeHtml(m.ctaText)}</p>
+          </div>
+          <a class="btn" href="${p}/contacto.html">${icon("arrow_forward")}${escapeHtml(m.ctaButton)}</a>
         </div>
       </section>
     </main>`;
@@ -1573,6 +1688,75 @@ function main() {
         jsonLd: {
           "@context": "https://schema.org",
           "@graph": hotelGraph
+        }
+      };
+    }
+  });
+
+  // 4c. Vertical Local BOFU Landing: AI Agents Mallorca
+  emitBilingualPage({
+    subPath: "agentes-ia-empresas-mallorca/",
+    distRel: "agentes-ia-empresas-mallorca/index.html",
+    priority: "0.9",
+    ogImage: `${SITE_ORIGIN}/assets/casos-de-uso/informacion-decision/pgd-plataforma-gobernanza-datos.webp`,
+    buildForLang: (lang, texts) => {
+      const m = texts.mallorcaAgentsLanding || {};
+      const faqEntities = (m.faqItems || []).map((item) => ({
+        "@type": "Question",
+        "name": item.question,
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": item.answer
+        }
+      }));
+      const graph = [
+        {
+          "@type": "SoftwareApplication",
+          "name": "Kaito + Kairós IA",
+          "applicationCategory": "BusinessApplication",
+          "operatingSystem": "Web",
+          "url": canonicalUrl(lang, "agentes-ia-empresas-mallorca/"),
+          "inLanguage": lang,
+          "description": m.metaDescription,
+          "provider": { "@id": `${SITE_ORIGIN}/#organization` }
+        },
+        {
+          "@type": "LocalBusiness",
+          "@id": `${SITE_ORIGIN}/#local-mallorca`,
+          "name": "Kairós IA",
+          "url": `${SITE_ORIGIN}/`,
+          "telephone": "+34695420273",
+          "address": {
+            "@type": "PostalAddress",
+            "addressLocality": "Palma de Mallorca",
+            "addressRegion": "Illes Balears",
+            "addressCountry": "ES"
+          },
+          "geo": {
+            "@type": "GeoCoordinates",
+            "latitude": 39.5696,
+            "longitude": 2.6502
+          },
+          "areaServed": [
+            { "@type": "City", "name": "Palma de Mallorca" },
+            { "@type": "AdministrativeArea", "name": "Illes Balears" },
+            { "@type": "Country", "name": "España" }
+          ]
+        }
+      ];
+      if (faqEntities.length) {
+        graph.push({
+          "@type": "FAQPage",
+          "mainEntity": faqEntities
+        });
+      }
+      return {
+        title: m.metaTitle,
+        description: m.metaDescription,
+        mainHtml: renderMallorcaAgentsMain(lang, texts),
+        jsonLd: {
+          "@context": "https://schema.org",
+          "@graph": graph
         }
       };
     }
