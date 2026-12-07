@@ -8,7 +8,7 @@ const vm = require("vm");
 const ROOT = path.resolve(__dirname, "..");
 const DIST = path.join(ROOT, "dist");
 const SITE_ORIGIN = "https://www.kairosia.digital";
-const BUILD_VERSION = "20261207-blog-cta";
+const BUILD_VERSION = "20261207-puzzle-egg";
 const DEFAULT_OG_IMAGE = `${SITE_ORIGIN}/assets/og-kairos.jpg`;
 // Add verified official external profile URLs (LinkedIn, Turistec, ParcBit, Crunchbase, GBP) when active.
 const OFFICIAL_SAME_AS = [
@@ -1645,7 +1645,7 @@ function main() {
   fs.rmSync(DIST, { recursive: true, force: true });
   fs.mkdirSync(DIST, { recursive: true });
 
-  for (const dir of ["assets", "css", "js", "_external", "juego"]) {
+  for (const dir of ["assets", "css", "js", "_external", "juego", "puzzle"]) {
     copyRecursive(dir);
   }
   for (const file of ["blog/blog.js", "blog/posts.js", "logo2.png", "favicon.ico", "favicon-48x48.png", "favicon-192x192.png", "apple-touch-icon.png", "robots.txt", "llms.txt", "textos.txt", "textos-en.txt"]) {
@@ -2174,8 +2174,9 @@ function main() {
   }).join("\n");
 
   const gameUrlBlock = `  <url>\n    <loc>${escapeHtml(`${SITE_ORIGIN}/juego/`)}</loc>\n    <lastmod>2026-12-04</lastmod>\n    <priority>0.7</priority>\n  </url>`;
+  const puzzleUrlBlock = `  <url>\n    <loc>${escapeHtml(`${SITE_ORIGIN}/puzzle/`)}</loc>\n    <lastmod>2026-12-07</lastmod>\n    <priority>0.6</priority>\n  </url>`;
 
-  const sitemapXml = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"\n        xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${urlBlocks}\n${gameUrlBlock}\n</urlset>\n`;
+  const sitemapXml = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"\n        xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${urlBlocks}\n${gameUrlBlock}\n${puzzleUrlBlock}\n</urlset>\n`;
   writeOut("sitemap.xml", sitemapXml);
 
   const elapsed = Date.now() - t0;

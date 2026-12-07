@@ -1971,6 +1971,7 @@ function renderAll() {
   initBenefitCards();
   initHashNavigation();
   markActiveNavigation();
+  initLogoPuzzleEasterEgg();
 }
 
 function renderLegalPage() {
@@ -2647,6 +2648,198 @@ function initImpactSimulator() {
   calculate();
 }
 
+function openKairosPuzzleModal() {
+  if (document.getElementById("kairos-puzzle-modal")) return;
+
+  const lang = currentLanguage === "en" ? "en" : "es";
+  const isEn = lang === "en";
+  const puzzleUrl = isEn ? "/puzzle/?embed=1&lang=en" : "/puzzle/?embed=1&lang=es";
+  const fullUrl = isEn ? "/puzzle/?lang=en" : "/puzzle/";
+
+  if (!document.getElementById("kairos-puzzle-modal-styles")) {
+    const style = document.createElement("style");
+    style.id = "kairos-puzzle-modal-styles";
+    style.textContent = `
+      .kpz-backdrop {
+        position: fixed;
+        inset: 0;
+        z-index: 9999;
+        background: rgba(15, 23, 42, 0.72);
+        backdrop-filter: blur(5px);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 16px;
+        animation: kpzFadeIn 0.2s ease-out;
+      }
+      @keyframes kpzFadeIn {
+        from { opacity: 0; }
+        to { opacity: 1; }
+      }
+      .kpz-dialog {
+        width: min(980px, 100%);
+        height: min(820px, 92vh);
+        background: #f8fafc;
+        border: 1px solid #cbd5e1;
+        border-radius: 16px;
+        box-shadow: 0 25px 60px rgba(15, 23, 42, 0.42);
+        display: flex;
+        flex-direction: column;
+        overflow: hidden;
+      }
+      .kpz-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        padding: 11px 16px;
+        background: #ffffff;
+        border-bottom: 1px solid #e2e8f0;
+      }
+      .kpz-title {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        font-weight: 800;
+        font-size: 0.96rem;
+        color: #1e293b;
+      }
+      .kpz-badge {
+        font-size: 0.68rem;
+        font-weight: 800;
+        padding: 2px 8px;
+        border-radius: 999px;
+        background: #f0fdfa;
+        color: #008f8c;
+        border: 1px solid #99f6e4;
+      }
+      .kpz-actions {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+      }
+      .kpz-link {
+        font-size: 0.78rem;
+        font-weight: 700;
+        color: #008f8c;
+        text-decoration: none;
+        padding: 5px 10px;
+        border-radius: 8px;
+        border: 1px solid #99f6e4;
+        background: #f0fdfa;
+      }
+      .kpz-link:hover {
+        background: #ccfbf1;
+      }
+      .kpz-close {
+        width: 32px;
+        height: 32px;
+        border-radius: 8px;
+        border: 1px solid #cbd5e1;
+        background: #ffffff;
+        color: #1e293b;
+        font-size: 1rem;
+        font-weight: 700;
+        cursor: pointer;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+      }
+      .kpz-close:hover {
+        background: #f1f5f9;
+      }
+      .kpz-frame {
+        flex: 1;
+        width: 100%;
+        border: 0;
+        background: #f8fafc;
+      }
+    `;
+    document.head.appendChild(style);
+  }
+
+  const prevOverflow = document.body.style.overflow;
+  document.body.style.overflow = "hidden";
+
+  const backdrop = document.createElement("div");
+  backdrop.id = "kairos-puzzle-modal";
+  backdrop.className = "kpz-backdrop";
+  backdrop.setAttribute("role", "dialog");
+  backdrop.setAttribute("aria-modal", "true");
+  backdrop.setAttribute("aria-label", isEn ? "Kairós Puzzle" : "Kairós Puzzle");
+
+  backdrop.innerHTML = `
+    <div class="kpz-dialog">
+      <div class="kpz-header">
+        <div class="kpz-title">
+          <span>🧩 Kairós Puzzle</span>
+          <span class="kpz-badge">${isEn ? "SECRET LOGO PUZZLE" : "MODO SECRETO DEL LOGO"}</span>
+        </div>
+        <div class="kpz-actions">
+          <a class="kpz-link" href="${fullUrl}">${isEn ? "↗ Full screen" : "↗ Pantalla completa"}</a>
+          <button id="kairos-puzzle-close" type="button" class="kpz-close" aria-label="${isEn ? "Close" : "Cerrar"}">✕</button>
+        </div>
+      </div>
+      <iframe class="kpz-frame" src="${puzzleUrl}" title="Kairós Puzzle"></iframe>
+    </div>
+  `;
+
+  function closeModal() {
+    document.removeEventListener("keydown", onKeyDown);
+    document.body.style.overflow = prevOverflow;
+    backdrop.remove();
+  }
+
+  function onKeyDown(ev) {
+    if (ev.key === "Escape") closeModal();
+  }
+
+  backdrop.addEventListener("click", (ev) => {
+    if (ev.target === backdrop) closeModal();
+  });
+  backdrop.querySelector("#kairos-puzzle-close").addEventListener("click", closeModal);
+  document.addEventListener("keydown", onKeyDown);
+  document.body.appendChild(backdrop);
+}
+
+function initLogoPuzzleEasterEgg() {
+  document.querySelectorAll("a.brand").forEach((brand) => {
+    if (brand.dataset.puzzleEggReady === "true") return;
+    brand.dataset.puzzleEggReady = "true";
+
+    let clickTimer = null;
+
+    brand.addEventListener("click", (ev) => {
+      if (ev.metaKey || ev.ctrlKey || ev.shiftKey || ev.altKey || ev.button !== 0) return;
+      ev.preventDefault();
+
+      if (clickTimer || ev.detail >= 2) {
+        if (clickTimer) {
+          clearTimeout(clickTimer);
+          clickTimer = null;
+        }
+        openKairosPuzzleModal();
+        return;
+      }
+
+      const href = brand.getAttribute("href");
+      clickTimer = setTimeout(() => {
+        clickTimer = null;
+        if (href) window.location.assign(href);
+      }, 280);
+    });
+
+    brand.addEventListener("dblclick", (ev) => {
+      ev.preventDefault();
+      if (clickTimer) {
+        clearTimeout(clickTimer);
+        clickTimer = null;
+      }
+      openKairosPuzzleModal();
+    });
+  });
+}
+
 async function boot() {
   if ("scrollRestoration" in window.history) window.history.scrollRestoration = "manual";
   currentLanguage = resolveInitialLanguage();
@@ -2662,6 +2855,7 @@ async function boot() {
     initBenefitCards();
     initHashNavigation();
     markActiveNavigation();
+    initLogoPuzzleEasterEgg();
     return;
   }
   await loadTextsFromTxt();
