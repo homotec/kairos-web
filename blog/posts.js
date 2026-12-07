@@ -203,7 +203,8 @@ window.KAIROS_BLOG_POSTS = [
             "heading": "Hoja de ruta práctica de implantación en 30 días y KPIs de retorno",
             "paragraphs": [
               "Desplegar procesamiento inteligente de documentos con gobierno del dato no requiere proyectos interminables. La clave del éxito está en priorizar el flujo documental de mayor volumen y fricción, establecer reglas de validación claras y medir el impacto operativo desde la primera semana.",
-              "Con una arquitectura modular como la de Kairós IA y Kaito, las organizaciones en Palma de Mallorca y toda España logran pasar de pruebas conceptuales a operación diaria controlada en pocas semanas."
+              "Con una arquitectura modular como la de Kairós IA y Kaito, las organizaciones en Palma de Mallorca y toda España logran pasar de pruebas conceptuales a operación diaria controlada en pocas semanas.",
+              { "parts": [{ "text": "Si quieres estimar el retorno en recepción y compras, consulta nuestra solución de " }, { "text": "digitalización automática de albaranes con IA y simulador de impacto", "href": "../soluciones/digitalizacion-automatica-albaranes-ia/", "strong": true }, { "text": " conectada a cualquier ERP o PMS." }] }
             ],
             "bullets": [
               "Semana 1 — Inventario y gobierno: mapeo de tipologías documentales, canales de entrada, permisos por rol/centro y reglas de validación.",
@@ -274,7 +275,8 @@ window.KAIROS_BLOG_POSTS = [
             "heading": "Practical 30-Day Deployment Roadmap and Measurable ROI KPIs",
             "paragraphs": [
               "Deploying governed intelligent document processing does not require multi-year IT transformations. Success starts by targeting the highest-volume, highest-friction document workflow, codifying clear validation rules, and tracking operational metrics from day one.",
-              "With Kairós IA and Kaito's modular architecture, companies in Palma de Mallorca, across Spain, and internationally move from pilot to controlled daily production in weeks."
+              "With Kairós IA and Kaito's modular architecture, companies in Palma de Mallorca, across Spain, and internationally move from pilot to controlled daily production in weeks.",
+              { "parts": [{ "text": "To estimate time and cost savings across your receiving teams, explore our " }, { "text": "automated AI delivery note digitization and impact simulator", "href": "../soluciones/digitalizacion-automatica-albaranes-ia/", "strong": true }, { "text": " connected to any ERP or PMS." }] }
             ],
             "bullets": [
               "Week 1 — Inventory and governance: map document types, intake channels, role/center permissions, and business validation rules.",

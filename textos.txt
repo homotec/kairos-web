@@ -1341,5 +1341,97 @@
     "ctaText": "Solicita una demostración práctica con tu equipo y revisamos qué procesos priorizar con Kairós IA y Kaito.",
     "ctaButton": "Solicitar demo",
     "defaultCategory": "Solicitar una demo técnica"
+  },
+  "deliveryNotesLanding": {
+    "metaTitle": "Digitalización de Albaranes con IA | ERP y PMS — Kairós IA",
+    "metaDescription": "Digitalización automática de albaranes con IA y validación 3-way matching conectada a cualquier ERP o PMS. Calcula tu ahorro con nuestro simulador de impacto.",
+    "eyebrow": "Gobierno documental · Albaranes con IA y validación operativa",
+    "title": "Digitalización automática de albaranes con IA: validación operativa conectada a cualquier ERP o PMS",
+    "lead": "Captura albaranes en PDF, correo o fotografía desde muelle de carga, extrae cantidades y precios aunque sean manuscritos, crúzalos contra pedido y tarifas y registra solo datos validados en tu ERP, PMS o compras.",
+    "chips": [
+      "PDF, email y foto móvil",
+      "Validación 3-Way Matching",
+      "Agnóstico ERP · PMS · CRM",
+      "Palma de Mallorca · España"
+    ],
+    "primaryButton": "Calcular impacto en mi empresa",
+    "secondaryButton": "Ver flujo de albaranes",
+    "simulator": {
+      "eyebrow": "Simulador de Impacto Operativo Kairós IA",
+      "title": "Estima cuánto tiempo y errores de tarifa recuperas al automatizar tus albaranes",
+      "subtitle": "Ajusta el volumen mensual de tu equipo para calcular horas administrativas liberadas y discrepancias detectadas antes de facturar o contabilizar.",
+      "volumeLabel": "Albaranes al mes",
+      "sitesLabel": "Centros, hoteles o almacenes",
+      "minutesLabel": "Minutos de cotejo manual por albarán",
+      "hoursYearLabel": "Horas liberadas al año",
+      "hoursMonthLabel": "Horas liberadas al mes",
+      "savingsLabel": "Ahorro operativo estimado / año",
+      "exceptionsLabel": "Desviaciones detectadas / año",
+      "disclaimer": "Estimación orientativa basada en una tasa de automatización directa del 80 %, coste administrativo medio de 24 €/h y detección temprana de incidencias entre 3,5 % y 8 % según centros.",
+      "ctaButton": "Solicitar demo con esta estimación",
+      "prefillTemplate": "Hola, hemos estimado con el simulador un volumen de {volume} albaranes/mes en {sites} centros ({minutes} min por albarán): ~{hours} h liberadas/año (~{savings} €) y {exceptions} desviaciones potenciales. Nos gustaría ver una demo de Kairós IA y Kaito."
+    },
+    "workflowEyebrow": "De la recepción al ERP sin picado manual",
+    "workflowTitle": "Cómo automatiza Kairós IA cada albarán de proveedor",
+    "workflowIntro": "A diferencia de un extractor de texto aislado, Kairós IA gobierna la validación completa con reglas de tu negocio y permite consultar incidencias al instante con Kaito.",
+    "workflow": [
+      {
+        "title": "Lectura de albaranes manuscritos, sellados o fotografiados",
+        "subtitle": "Captura multicanal desde correo, escáner o foto en recepción.",
+        "description": "Interpreta cabeceras, líneas, unidades de medida (cajas, kilos, lotes) y notas manuscritas aunque cada proveedor use un formato diferente.",
+        "image": "assets/casos-de-uso/gestion-albaranes/interpretacion-del-albaran.webp",
+        "caption": "Extracción estructurada del albarán original en pantalla única.",
+        "alt": "Pantalla de interpretación inteligente de albaranes con Kairós IA."
+      },
+      {
+        "title": "Cruce automático con pedido, tarifa y gestión de excepciones",
+        "subtitle": "Supervisión humana únicamente cuando hay una diferencia real.",
+        "description": "Detecta faltas de mercancía, variaciones de precio respecto a contrato o sustituciones y escala solo los casos fuera de tolerancia.",
+        "image": "assets/casos-de-uso/gestion-albaranes/comprobacion-gestion-incidencias.webp",
+        "caption": "Detección automática de diferencias e incidencias antes de aprobar.",
+        "alt": "Comprobación y gestión de incidencias de albaranes en Kairós IA."
+      },
+      {
+        "title": "Integración limpia con cualquier ERP, PMS o compras",
+        "subtitle": "Conector Inteligente® sin sustituir tu software actual.",
+        "description": "Prepara las recepciones y pre-facturas validadas para que entren limpias en tu ERP, PMS hotelero o herramienta de compras corporativa.",
+        "image": "assets/casos-de-uso/gestion-albaranes/registro-compras-erp.webp",
+        "caption": "Registro trazable hacia el ERP, PMS o módulo de compras conectado.",
+        "alt": "Integración de albaranes validados con ERP o PMS desde Kairós IA."
+      },
+      {
+        "title": "Seguimiento por centro y consultas con Kaito",
+        "subtitle": "Trazabilidad completa desde Palma de Mallorca para todo el grupo.",
+        "description": "Consulta por empresa, establecimiento o proveedor qué albaranes están validados, pendientes de conciliar o con reclamación abierta.",
+        "image": "assets/casos-de-uso/gestion-albaranes/seguimiento-de-albaranes.webp",
+        "caption": "Vista de estados y trazabilidad operativa para compras y finanzas.",
+        "alt": "Seguimiento de estados e indicadores de albaranes en Kairós IA."
+      }
+    ],
+    "faqEyebrow": "Preguntas frecuentes · Albaranes con IA",
+    "faqTitle": "Dudas habituales sobre digitalización y validación de albaranes",
+    "faqItems": [
+      {
+        "question": "¿Funciona con albaranes manuscritos, sellados o fotografiados con móvil en recepción?",
+        "answer": "Sí. Kairós IA procesa PDFs nativos, escaneos, correos y fotografías tomadas en el muelle de carga o almacén, interpretando tachaduras, sellos y anotaciones de recepción para cotejarlas con el pedido."
+      },
+      {
+        "question": "¿Con qué ERP, PMS o sistema de compras se integra?",
+        "answer": "La plataforma es 100 % agnóstica respecto al software de gestión. A través del Conector Inteligente® se conecta con cualquier ERP, PMS hotelero, módulo de compras o aplicación interna sin migraciones."
+      },
+      {
+        "question": "¿Cómo se controla qué usuario puede aprobar incidencias o consultar precios con Kaito?",
+        "answer": "Aplicamos reglas por rol, centro, proveedor e importe bajo nuestro marco Ethics by Design y RGPD. El sistema automatiza lo coincidente y deriva las discrepancias al responsable adecuado con auditoría completa."
+      },
+      {
+        "question": "¿Cuánto se tarda en implantar y dónde está el equipo de Kairós IA?",
+        "answer": "Nuestro equipo está en Palma de Mallorca (Illes Balears) y da servicio en toda España. En pocas semanas calibramos tus formatos reales de proveedores y activamos la validación en paralelo sin parar tu operativa."
+      }
+    ],
+    "ctaEyebrow": "Kairós IA + Kaito · Palma de Mallorca y España",
+    "ctaTitle": "¿Probamos con un lote real de albaranes de tu empresa?",
+    "ctaText": "Solicita una sesión técnica y validamos en directo vuestros formatos de proveedores, reglas de tolerancia e integración ERP/PMS.",
+    "ctaButton": "Solicitar demo",
+    "defaultCategory": "Compras y conciliación"
   }
 }
