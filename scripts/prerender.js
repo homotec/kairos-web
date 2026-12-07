@@ -8,7 +8,7 @@ const vm = require("vm");
 const ROOT = path.resolve(__dirname, "..");
 const DIST = path.join(ROOT, "dist");
 const SITE_ORIGIN = "https://www.kairosia.digital";
-const BUILD_VERSION = "20261203-seo-tech";
+const BUILD_VERSION = "20261207-simulador";
 const DEFAULT_OG_IMAGE = `${SITE_ORIGIN}/assets/og-kairos.jpg`;
 
 function readText(relPath) {
@@ -283,6 +283,7 @@ function main() {
           <a href="${p}/quienes-somos.html">${escapeHtml(ui.footer.about)}</a>
           <a href="${p}/agentes-ia-empresas-mallorca/">${lang === "en" ? "AI Agents Mallorca" : "Agentes IA Mallorca"}</a>
           <a href="${p}/soluciones/inteligencia-artificial-hoteles-mallorca/">${lang === "en" ? "Hotels" : "Hoteles"}</a>
+          <a href="${p}/soluciones/digitalizacion-automatica-albaranes-ia/">${lang === "en" ? "AI Delivery Notes" : "Albaranes IA"}</a>
           <a href="${p}/ethic-by-design.html" data-footer-ethic>${escapeHtml(ui.footer.ethic)}</a>
           <a href="${p}/terminos.html" data-footer-terms>${escapeHtml(ui.footer.terms || texts.common.termsLabel)}</a>
           <a href="${p}/privacidad.html" data-footer-privacy>${escapeHtml(ui.footer.privacy || texts.common.privacyLabel)}</a>
@@ -987,6 +988,7 @@ function main() {
             <span class="eyebrow">${escapeHtml(h.ctaEyebrow)}</span>
             <h2>${escapeHtml(h.ctaTitle)}</h2>
             <p class="cta-copy">${escapeHtml(h.ctaText)}</p>
+            <p style="margin-top:10px;"><a class="use-case-link" href="${p}/soluciones/digitalizacion-automatica-albaranes-ia/"><span>${escapeHtml(lang === "en" ? "Estimate savings with our AI Delivery Note Simulator" : "Calcula el ahorro con el Simulador de Albaranes con IA")}</span>${icon("arrow_forward")}</a></p>
           </div>
           <a class="btn" href="${p}/contacto.html">${icon("arrow_forward")}${escapeHtml(h.ctaButton)}</a>
         </div>
@@ -1099,6 +1101,146 @@ function main() {
             <p class="cta-copy">${escapeHtml(m.ctaText)}</p>
           </div>
           <a class="btn" href="${p}/contacto.html">${icon("arrow_forward")}${escapeHtml(m.ctaButton)}</a>
+        </div>
+      </section>
+    </main>`;
+  }
+
+  function renderDeliveryNotesMain(lang, texts) {
+    const d = texts.deliveryNotesLanding || {};
+    const sim = d.simulator || {};
+    const p = langPrefix(lang);
+    return `<main data-page="delivery-notes-landing">
+      <section class="cap-hero contact-hero">
+        <div class="container contact-layout">
+          <div class="section-head">
+            <span class="eyebrow">${escapeHtml(d.eyebrow)}</span>
+            <h1>${escapeHtml(d.title)}</h1>
+            <p class="lead">${escapeHtml(d.lead)}</p>
+            ${Array.isArray(d.chips) && d.chips.length ? `<div class="chip-row">${chipList(d.chips)}</div>` : ""}
+            <div class="button-row">
+              <a class="btn" href="#simulador-impacto">${icon("query_stats")}${escapeHtml(d.primaryButton)}</a>
+              <a class="btn secondary" href="#flujo-albaranes">${icon("arrow_forward")}${escapeHtml(d.secondaryButton)}</a>
+            </div>
+          </div>
+          <div id="demo-albaranes">
+            ${renderDemoFormCard(lang, texts, "privacy-consent-albaranes", d.defaultCategory || "")}
+          </div>
+        </div>
+      </section>
+
+      <section id="simulador-impacto" class="section">
+        <div class="container">
+          <div class="section-head">
+            <span class="eyebrow">${escapeHtml(sim.eyebrow)}</span>
+            <h2>${escapeHtml(sim.title)}</h2>
+            <p class="section-copy">${escapeHtml(sim.subtitle)}</p>
+          </div>
+          <div class="impact-simulator-grid" data-impact-simulator data-prefill-template="${escapeHtml(sim.prefillTemplate || "")}">
+            <div class="impact-controls">
+              <div class="impact-control">
+                <div class="impact-control-head">
+                  <label for="sim-volume">${escapeHtml(sim.volumeLabel)}</label>
+                  <span class="impact-control-value" data-out-volume>600</span>
+                </div>
+                <input id="sim-volume" class="impact-range" type="range" min="100" max="10000" step="50" value="600" data-sim-volume>
+              </div>
+              <div class="impact-control">
+                <div class="impact-control-head">
+                  <label for="sim-sites">${escapeHtml(sim.sitesLabel)}</label>
+                  <span class="impact-control-value" data-out-sites>3</span>
+                </div>
+                <input id="sim-sites" class="impact-range" type="range" min="1" max="50" step="1" value="3" data-sim-sites>
+              </div>
+              <div class="impact-control">
+                <div class="impact-control-head">
+                  <label for="sim-minutes">${escapeHtml(sim.minutesLabel)}</label>
+                  <span class="impact-control-value" data-out-minutes>6 min</span>
+                </div>
+                <input id="sim-minutes" class="impact-range" type="range" min="2" max="20" step="1" value="6" data-sim-minutes>
+              </div>
+              <p class="impact-disclaimer">${escapeHtml(sim.disclaimer)}</p>
+            </div>
+            <div class="impact-results-card">
+              <div class="impact-metrics-grid">
+                <div class="impact-metric">
+                  <span class="impact-metric-label">${escapeHtml(sim.hoursYearLabel)}</span>
+                  <strong class="impact-metric-value" data-out-hours-year>576 h</strong>
+                </div>
+                <div class="impact-metric">
+                  <span class="impact-metric-label">${escapeHtml(sim.hoursMonthLabel)}</span>
+                  <strong class="impact-metric-value" data-out-hours-month>48 h</strong>
+                </div>
+                <div class="impact-metric">
+                  <span class="impact-metric-label">${escapeHtml(sim.savingsLabel)}</span>
+                  <strong class="impact-metric-value" data-out-savings-eur>13.824 €</strong>
+                </div>
+                <div class="impact-metric">
+                  <span class="impact-metric-label">${escapeHtml(sim.exceptionsLabel)}</span>
+                  <strong class="impact-metric-value" data-out-exceptions>317</strong>
+                </div>
+              </div>
+              <div class="impact-cta-row">
+                <button type="button" class="btn" data-sim-apply-cta>${icon("calendar_month")}${escapeHtml(sim.ctaButton)}</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="flujo-albaranes" class="section-tight use-case-gallery-section">
+        <div class="container">
+          <div class="section-head">
+            <span class="eyebrow">${escapeHtml(d.workflowEyebrow)}</span>
+            <h2>${escapeHtml(d.workflowTitle)}</h2>
+            <p class="section-copy use-cases-intro-copy">${escapeHtml(d.workflowIntro)}</p>
+          </div>
+          <div class="case-gallery-grid">
+            ${(d.workflow || []).map((step, index) => `
+              <article class="case-gallery-card">
+                <figure class="case-gallery-visual">
+                  <img src="${assetUrl(step.image)}" alt="${escapeHtml(step.alt || step.title)}" loading="lazy">
+                  <figcaption>${escapeHtml(step.caption || step.title)}</figcaption>
+                </figure>
+                <div class="case-gallery-copy">
+                  <span class="num">${String(index + 1).padStart(2, "0")}</span>
+                  <h3>${escapeHtml(step.title)}</h3>
+                  <p class="case-gallery-subtitle">${escapeHtml(step.subtitle)}</p>
+                  <p>${escapeHtml(step.description)}</p>
+                </div>
+              </article>
+            `).join("")}
+          </div>
+        </div>
+      </section>
+
+      ${Array.isArray(d.faqItems) && d.faqItems.length ? `
+        <section id="preguntas-frecuentes-albaranes" class="section home-resources-section">
+          <div class="container">
+            <div class="section-head home-faq-head">
+              <span class="eyebrow">${escapeHtml(d.faqEyebrow || "FAQ")}</span>
+              <h2>${escapeHtml(d.faqTitle || "")}</h2>
+            </div>
+            <div class="home-faq-list">
+              ${d.faqItems.map((item, idx) => `
+                <details class="home-faq-item"${idx === 0 ? " open" : ""}>
+                  <summary>${escapeHtml(item.question)}</summary>
+                  <p>${escapeHtml(item.answer)}</p>
+                </details>
+              `).join("")}
+            </div>
+          </div>
+        </section>
+      ` : ""}
+
+      <section class="section-tight">
+        <div class="container cta-band">
+          <div>
+            <span class="eyebrow">${escapeHtml(d.ctaEyebrow)}</span>
+            <h2>${escapeHtml(d.ctaTitle)}</h2>
+            <p class="cta-copy">${escapeHtml(d.ctaText)}</p>
+          </div>
+          <a class="btn" href="${p}/contacto.html">${icon("arrow_forward")}${escapeHtml(d.ctaButton)}</a>
         </div>
       </section>
     </main>`;
@@ -1754,6 +1896,75 @@ function main() {
         title: m.metaTitle,
         description: m.metaDescription,
         mainHtml: renderMallorcaAgentsMain(lang, texts),
+        jsonLd: {
+          "@context": "https://schema.org",
+          "@graph": graph
+        }
+      };
+    }
+  });
+
+  // 4d. Product BOFU Landing + Impact Simulator: AI Delivery Notes
+  emitBilingualPage({
+    subPath: "soluciones/digitalizacion-automatica-albaranes-ia/",
+    distRel: "soluciones/digitalizacion-automatica-albaranes-ia/index.html",
+    priority: "0.9",
+    ogImage: `${SITE_ORIGIN}/assets/casos-de-uso/gestion-albaranes/interpretacion-del-albaran.webp`,
+    buildForLang: (lang, texts) => {
+      const d = texts.deliveryNotesLanding || {};
+      const faqEntities = (d.faqItems || []).map((item) => ({
+        "@type": "Question",
+        "name": item.question,
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": item.answer
+        }
+      }));
+      const graph = [
+        {
+          "@type": "SoftwareApplication",
+          "name": "Kairós IA",
+          "applicationCategory": "BusinessApplication",
+          "operatingSystem": "Web",
+          "url": canonicalUrl(lang, "soluciones/digitalizacion-automatica-albaranes-ia/"),
+          "inLanguage": lang,
+          "description": d.metaDescription,
+          "provider": { "@id": `${SITE_ORIGIN}/#organization` }
+        },
+        {
+          "@type": "LocalBusiness",
+          "@id": `${SITE_ORIGIN}/#local-mallorca`,
+          "name": "Kairós IA",
+          "url": `${SITE_ORIGIN}/`,
+          "telephone": "+34695420273",
+          "address": {
+            "@type": "PostalAddress",
+            "addressLocality": "Palma de Mallorca",
+            "addressRegion": "Illes Balears",
+            "addressCountry": "ES"
+          },
+          "geo": {
+            "@type": "GeoCoordinates",
+            "latitude": 39.5696,
+            "longitude": 2.6502
+          },
+          "areaServed": [
+            { "@type": "City", "name": "Palma de Mallorca" },
+            { "@type": "AdministrativeArea", "name": "Illes Balears" },
+            { "@type": "Country", "name": "España" }
+          ]
+        }
+      ];
+      if (faqEntities.length) {
+        graph.push({
+          "@type": "FAQPage",
+          "mainEntity": faqEntities
+        });
+      }
+      return {
+        title: d.metaTitle,
+        description: d.metaDescription,
+        mainHtml: renderDeliveryNotesMain(lang, texts),
         jsonLd: {
           "@context": "https://schema.org",
           "@graph": graph

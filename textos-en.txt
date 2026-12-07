@@ -1599,5 +1599,97 @@
     "ctaText": "Request a live demo with our team and review which workflows to prioritize with Kairós IA and Kaito.",
     "ctaButton": "Request a demo",
     "defaultCategory": "Request a technical demo"
+  },
+  "deliveryNotesLanding": {
+    "metaTitle": "AI Delivery Note Digitization | ERP & PMS — Kairós IA",
+    "metaDescription": "Automated AI delivery note digitization and 3-way validation connected to any ERP or PMS. Estimate hours saved and error reduction with our impact simulator.",
+    "eyebrow": "Document governance · AI delivery notes & operational validation",
+    "title": "Automated AI delivery note digitization: operational validation connected to any ERP or PMS",
+    "lead": "Capture PDFs, emails, or mobile photos from receiving docks, extract handwritten adjustments and pricing, cross-check against orders and contracts, and post only validated records into your ERP, PMS, or purchasing stack.",
+    "chips": [
+      "PDF, email & mobile photo",
+      "3-Way Matching validation",
+      "ERP · PMS · CRM Agnostic",
+      "Palma de Mallorca · Spain"
+    ],
+    "primaryButton": "Calculate my team's impact",
+    "secondaryButton": "See workflow",
+    "simulator": {
+      "eyebrow": "Kairós IA Operational Impact Simulator",
+      "title": "Estimate how many hours and pricing discrepancies you recover per year",
+      "subtitle": "Adjust your monthly volume below to estimate saved back-office hours and supplier mismatches flagged before invoice posting.",
+      "volumeLabel": "Delivery notes per month",
+      "sitesLabel": "Sites, hotels, or warehouses",
+      "minutesLabel": "Average manual check time per note",
+      "hoursYearLabel": "Hours saved per year",
+      "hoursMonthLabel": "Hours saved per month",
+      "savingsLabel": "Estimated annual operational savings",
+      "exceptionsLabel": "Discrepancies caught / year",
+      "disclaimer": "Indicative estimate assuming an 80% straight-through automation rate, EUR 24/h average back-office cost, and 3.5%–8% early discrepancy detection across properties.",
+      "ctaButton": "Request a demo with this estimate",
+      "prefillTemplate": "Hi, our impact simulator estimate is {volume} delivery notes/month across {sites} sites ({minutes} min per note): ~{hours} hours saved/year (~{savings} €) and {exceptions} discrepancies caught. We would like to see a demo of Kairós IA and Kaito."
+    },
+    "workflowEyebrow": "From dock receipt to ERP without rekeying",
+    "workflowTitle": "How Kairós IA automates every supplier delivery note",
+    "workflowIntro": "Beyond simple OCR text extraction, Kairós IA governs business validation rules and lets authorized managers query open discrepancies directly through Kaito.",
+    "workflow": [
+      {
+        "title": "Reading handwritten, stamped, or mobile-photographed notes",
+        "subtitle": "Multichannel intake from inboxes, scanners, or dock photos.",
+        "description": "Interprets headers, line items, units of measure (cases, kg, batches), and handwritten delivery annotations regardless of vendor layout.",
+        "image": "assets/casos-de-uso/gestion-albaranes/interpretacion-del-albaran.webp",
+        "caption": "Structured extraction alongside the original delivery note.",
+        "alt": "Intelligent delivery note extraction view inside Kairós IA."
+      },
+      {
+        "title": "Automated order matching & exception handling",
+        "subtitle": "Human oversight focused strictly on genuine discrepancies.",
+        "description": "Flags quantity shortages, unapproved tariff increases, or product substitutions and escalates only out-of-tolerance records.",
+        "image": "assets/casos-de-uso/gestion-albaranes/comprobacion-gestion-incidencias.webp",
+        "caption": "Automated discrepancy detection before approval or payment.",
+        "alt": "Delivery note validation and exception workflow in Kairós IA."
+      },
+      {
+        "title": "Clean integration with any ERP, PMS, or purchasing tool",
+        "subtitle": "Intelligent Connector® with zero system replacement.",
+        "description": "Prepares validated receipts and pre-invoices to sync cleanly into your corporate ERP, hotel PMS, or procurement system.",
+        "image": "assets/casos-de-uso/gestion-albaranes/registro-compras-erp.webp",
+        "caption": "Auditable posting into your connected ERP, PMS, or procurement app.",
+        "alt": "Validated delivery notes ready for ERP or PMS posting in Kairós IA."
+      },
+      {
+        "title": "Multi-site status tracking & queries with Kaito",
+        "subtitle": "End-to-end traceability governed from Palma de Mallorca across Spain.",
+        "description": "Filter by entity, property, or vendor to track validated receipts, pending matches, and active vendor claims in real time.",
+        "image": "assets/casos-de-uso/gestion-albaranes/seguimiento-de-albaranes.webp",
+        "caption": "Real-time operational status and traceability for finance and purchasing.",
+        "alt": "Delivery note status tracking dashboard in Kairós IA."
+      }
+    ],
+    "faqEyebrow": "FAQ · AI Delivery Notes",
+    "faqTitle": "Common questions on automated delivery note digitization",
+    "faqItems": [
+      {
+        "question": "Does it work on handwritten notes, stamped forms, and receiving-dock phone photos?",
+        "answer": "Yes. Kairós IA processes native PDFs, scans, emails, and mobile photos taken at the warehouse or hotel dock—capturing handwritten quantity adjustments and stamps for comparison against purchase orders."
+      },
+      {
+        "question": "Which ERP, PMS, or procurement systems does it connect to?",
+        "answer": "It is 100% software-agnostic. Through the Intelligent Connector®, it integrates with any corporate ERP, hotel PMS, purchasing system, or internal database without replacing current software."
+      },
+      {
+        "question": "How are approvals, tolerances, and permissions governed with Kaito?",
+        "answer": "Permissions are enforced by role, entity, site, and amount threshold under our Ethics by Design framework and GDPR. Compliant notes pass through automatically while discrepancies escalate with full audit trails."
+      },
+      {
+        "question": "How fast is implementation and where is your team based?",
+        "answer": "Our team is based in Palma de Mallorca (Balearic Islands) serving organizations across Spain and Europe. We calibrate real supplier layouts and deploy validation in parallel within weeks."
+      }
+    ],
+    "ctaEyebrow": "Kairós IA + Kaito · Palma de Mallorca & Spain",
+    "ctaTitle": "Want to test it on a real batch of your suppliers' delivery notes?",
+    "ctaText": "Request a technical session to validate vendor layouts, tolerance rules, and your ERP or PMS integration.",
+    "ctaButton": "Request a demo",
+    "defaultCategory": "Purchasing and reconciliation"
   }
 }

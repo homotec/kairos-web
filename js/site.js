@@ -2567,6 +2567,86 @@ async function loadTextsFromTxt() {
   }
 }
 
+function initImpactSimulator() {
+  const root = document.querySelector("[data-impact-simulator]");
+  if (!root || root.dataset.ready === "true") return;
+  root.dataset.ready = "true";
+
+  const lang = document.documentElement.lang === "en" ? "en" : "es";
+  const fmt = new Intl.NumberFormat(lang === "en" ? "en-GB" : "es-ES");
+
+  const inVolume = root.querySelector("[data-sim-volume]");
+  const inSites = root.querySelector("[data-sim-sites]");
+  const inMinutes = root.querySelector("[data-sim-minutes]");
+  if (!inVolume || !inSites || !inMinutes) return;
+
+  const outVolume = root.querySelector("[data-out-volume]");
+  const outSites = root.querySelector("[data-out-sites]");
+  const outMinutes = root.querySelector("[data-out-minutes]");
+  const outHoursYear = root.querySelector("[data-out-hours-year]");
+  const outHoursMonth = root.querySelector("[data-out-hours-month]");
+  const outSavingsEur = root.querySelector("[data-out-savings-eur]");
+  const outExceptions = root.querySelector("[data-out-exceptions]");
+  const ctaBtn = root.querySelector("[data-sim-apply-cta]");
+
+  function calculate() {
+    const volume = Math.max(50, Number(inVolume.value) || 600);
+    const sites = Math.max(1, Number(inSites.value) || 3);
+    const minutes = Math.max(1, Number(inMinutes.value) || 6);
+
+    // Conservative model: 80% straight-through automation, 24 EUR/h back-office cost, 3.5%-8% discrepancy capture.
+    const monthlyHours = Math.round(volume * (minutes / 60) * 0.8);
+    const annualHours = monthlyHours * 12;
+    const annualSavings = annualHours * 24;
+    const exceptionRate = Math.min(0.08, 0.035 + sites * 0.003);
+    const annualExceptions = Math.round(volume * 12 * exceptionRate);
+
+    if (outVolume) outVolume.textContent = fmt.format(volume);
+    if (outSites) outSites.textContent = fmt.format(sites);
+    if (outMinutes) outMinutes.textContent = `${fmt.format(minutes)} min`;
+    if (outHoursMonth) outHoursMonth.textContent = `${fmt.format(monthlyHours)} h`;
+    if (outHoursYear) outHoursYear.textContent = `${fmt.format(annualHours)} h`;
+    if (outSavingsEur) outSavingsEur.textContent = `${fmt.format(annualSavings)} €`;
+    if (outExceptions) outExceptions.textContent = fmt.format(annualExceptions);
+
+    return { volume, sites, minutes, annualHours, annualSavings, annualExceptions };
+  }
+
+  [inVolume, inSites, inMinutes].forEach((input) => {
+    input.addEventListener("input", calculate);
+    input.addEventListener("change", calculate);
+  });
+
+  if (ctaBtn) {
+    ctaBtn.addEventListener("click", () => {
+      const stats = calculate();
+      const form = document.querySelector("[data-demo-form]");
+      const msgField = form?.querySelector('textarea[name="mensaje"]');
+      const tpl = root.dataset.prefillTemplate || "";
+      if (msgField && tpl) {
+        msgField.value = tpl
+          .replace("{volume}", fmt.format(stats.volume))
+          .replace("{sites}", fmt.format(stats.sites))
+          .replace("{minutes}", fmt.format(stats.minutes))
+          .replace("{hours}", fmt.format(stats.annualHours))
+          .replace("{savings}", fmt.format(stats.annualSavings))
+          .replace("{exceptions}", fmt.format(stats.annualExceptions));
+      }
+      if (typeof window.kairosTrackEvent === "function") {
+        window.kairosTrackEvent("simulator_cta", { path: location.pathname });
+      }
+      const target = document.getElementById("demo-albaranes") || form;
+      if (target) {
+        target.scrollIntoView({ behavior: "smooth", block: "start" });
+        const nameField = target.querySelector('input[name="nombre"]');
+        if (nameField) setTimeout(() => nameField.focus(), 350);
+      }
+    });
+  }
+
+  calculate();
+}
+
 async function boot() {
   if ("scrollRestoration" in window.history) window.history.scrollRestoration = "manual";
   currentLanguage = resolveInitialLanguage();
@@ -2578,6 +2658,7 @@ async function boot() {
     initMobileNavigation();
     initIntroVideo();
     initDemoForm();
+    initImpactSimulator();
     initBenefitCards();
     initHashNavigation();
     markActiveNavigation();
