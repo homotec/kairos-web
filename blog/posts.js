@@ -1,5 +1,134 @@
 window.KAIROS_BLOG_POSTS = [
   {
+    "slug": "reclamacion-facturas-impagadas-ia-erp",
+    "publishedAt": "2026-12-06",
+    "published": true,
+    "category": "casos-de-uso",
+    "tags": [
+      "casos-de-uso",
+      "automatizacion",
+      "ia-aplicada",
+      "datos",
+      "procesos"
+    ],
+    "featured": false,
+    "coverImage": "../assets/blog/reclamacion-facturas-impagadas-ia-erp/cover.webp",
+    "content": {
+      "es": {
+        "title": "Automatización de Reclamación y Conciliación de Facturas con IA conectada a ERP",
+        "excerpt": "Descubre cómo estructurar la gestión de cobros e impagos mediante gobernanza del dato, conciliación automática y agentes de IA con trazabilidad sobre cualquier ERP o CRM.",
+        "coverAlt": "Automatización inteligente de facturación y cobros conectada a ERP",
+        "readingTime": "7 min de lectura",
+        "sections": [
+          {
+            "heading": "El dilema de la gestión de cobros: datos dispersos vs. automatización aislada",
+            "paragraphs": [
+              "La recuperación de facturas pendientes suele fallar no por falta de insistencia, sino por la fragmentación de la información contable. Cuando los registros bancarios, los contratos de cliente y las órdenes de servicio residen en sistemas separados, los equipos financieros pierden horas verificando si un retraso responde a un error de facturación o a un impago real.",
+              "Las soluciones basadas en scripts rígidos o desarrollos a medida generan silos de información y riesgos operativos. Una plataforma tecnológica moderna de gobernanza del dato permite centralizar la validación documental y sincronizar el estado contable en tiempo real, operando de manera agnóstica sobre cualquier ERP o CRM empresarial."
+            ],
+            "bullets": [
+              "Eliminación de comunicaciones erróneas por falta de sincronización bancaria.",
+              "Centralización de facturas, albaranes firmados y órdenes de compra en una única capa de verdad.",
+              "Compatibilidad nativa y agnóstica con cualquier ERP, CRM o base contable corporativa."
+            ]
+          },
+          {
+            "heading": "Validación operativa previa: el valor de Kairós IA",
+            "paragraphs": [
+              "Antes de emitir cualquier aviso de cobro, Kairós IA ejecuta una validación multidimensional. Compara automáticamente la factura emitida con las condiciones contractuales pactadas, los comprobantes de entrega y las líneas de extracto bancario recibidas.",
+              "Esta verificación sistemática previene roces comerciales injustificados causados por discrepancias en abonos o disputas de entrega no resueltas, transformando un proceso tradicionalmente reactivo en un circuito automatizado y controlado."
+            ],
+            "bullets": [
+              "Cruce automático de datos entre factura emitida, albarán de entrega y extracto bancario.",
+              "Detección proactiva de retenciones indebidas y errores administrativos en conceptos de facturación.",
+              "Estructuración de registros para auditoría financiera continua sin intervención manual."
+            ]
+          },
+          {
+            "heading": "Kaito: agente de gobierno de IA con trazabilidad y roles por delegación",
+            "paragraphs": [
+              "Cuando la deuda requiere gestión activa, Kaito actúa como el agente inteligente para el gobierno de la IA corporativa. A diferencia de bots genéricos o chatbots de atención, Kaito opera bajo estrictas directivas de gobierno: consulta la información autorizada según el centro de coste, el nivel del gestor de cuentas y las políticas de cumplimiento de la empresa.",
+              "Kaito redacta notificaciones personalizadas, resume los antecedentes de pago del cliente y sugiere planes de regularización adaptados, manteniendo en cada paso una bitácora auditable de cada interacción y decisión."
+            ],
+            "bullets": [
+              "Permisos granulares por centro de trabajo, línea de negocio o departamento financiero.",
+              "Registro exhaustivo de trazabilidad para garantizar el cumplimiento normativo y legal.",
+              "Generación de comunicaciones contextuales que preservan la relación comercial con el cliente."
+            ]
+          },
+          {
+            "heading": "Estrategia de implantación para optimizar el ciclo de caja corporativo",
+            "paragraphs": [
+              "Desplegar un ecosistema de gobernanza e inteligencia artificial aplicada al ciclo de cobro no exige reemplazar el software de gestión existente. La integración se establece sobre la infraestructura actual, extrayendo valor inmediato desde las primeras semanas.",
+              "La combinación de Kairós IA para la unificación del dato y Kaito para la ejecución agentil supervisada garantiza un incremento medible en la velocidad de cobro, reduciendo el Período Medio de Cobro (PMC) sin añadir fricción a los equipos de administración."
+            ],
+            "bullets": [
+              "Conexión directa mediante APIs seguras a cualquier ERP corporativo.",
+              "Supervisión humana garantizada con circuitos de aprobación previa para cuentas críticas.",
+              "Reducción directa de tiempos administrativos y aceleración de liquidez operativa."
+            ]
+          }
+        ]
+      },
+      "en": {
+        "title": "Automating Invoice Recovery and Reconciliation with AI Connected to any ERP",
+        "excerpt": "Learn how to streamline accounts receivable and payment reconciliation through data governance, automated validation, and traceable AI agents integrated into any ERP or CRM.",
+        "coverAlt": "Intelligent invoice recovery and financial data reconciliation with AI",
+        "readingTime": "7 min read",
+        "sections": [
+          {
+            "heading": "The cash collection challenge: fragmented data vs. isolated automation",
+            "paragraphs": [
+              "Overdue invoice recovery usually falters not from a lack of follow-up, but from fragmented financial records. When bank feeds, client agreements, and proof-of-delivery documents sit in separate tools, finance teams waste critical hours verifying whether a delay stems from a clerical mismatch or an actual default.",
+              "Rigid scripts or custom one-off agency solutions introduce data silos and operational risk. A modern enterprise data governance platform unifies document validation and real-time ledger status while remaining completely agnostic to any corporate ERP or CRM."
+            ],
+            "bullets": [
+              "Elimination of erroneous payment reminders due to delayed bank feed reconciliation.",
+              "Centralization of invoices, signed delivery notes, and purchase orders in one verifiable layer.",
+              "Agnostic interoperability across any corporate ERP, CRM, or accounting repository."
+            ]
+          },
+          {
+            "heading": "Operational pre-validation: the power of Kairós IA",
+            "paragraphs": [
+              "Before dispatching any recovery notice, Kairós IA performs an automated multi-way check. It verifies the issued invoice against agreed contractual terms, delivery confirmations, and incoming bank statements.",
+              "This systematic verification shields client relationships from disputes caused by misallocated credit notes or unsettled delivery queries, turning reactive collections into a robust, automated workflow."
+            ],
+            "bullets": [
+              "Automated 3-way matching between invoice lines, proof of delivery, and bank records.",
+              "Proactive identification of administrative discrepancies before reaching out to customers.",
+              "Continuous audit trails ready for financial and operational compliance without manual overhead."
+            ]
+          },
+          {
+            "heading": "Kaito: enterprise AI governance agent with role-based traceability",
+            "paragraphs": [
+              "When active dispute resolution or overdue outreach is required, Kaito steps in as the enterprise AI governance agent. Unlike open-ended conversational bots, Kaito executes strictly within organizational boundaries: accessing validated data according to business unit permissions and internal compliance frameworks.",
+              "Kaito drafts contextual notifications, analyzes historical payment behaviors, and recommends structured settlement terms while logging an auditable record for every single touchpoint."
+            ],
+            "bullets": [
+              "Granular permission matrices segmented by business entity, region, or financial role.",
+              "Comprehensive audit logging to maintain full legal and regulatory alignment.",
+              "Context-aware communication that protects high-value client relationships."
+            ]
+          },
+          {
+            "heading": "Implementation roadmap for enterprise cash flow optimization",
+            "paragraphs": [
+              "Deploying an AI governance ecosystem for your cash collection lifecycle does not require overhauling core business applications. Integrations leverage your existing infrastructure, delivering measurable results within weeks.",
+              "By pairing Kairós IA for data consolidation with Kaito for supervised agentic workflows, organizations achieve a significant drop in Days Sales Outstanding (DSO) without burdening back-office personnel."
+            ],
+            "bullets": [
+              "Secure API connectivity to any corporate ERP, PMS, or CRM system.",
+              "Human-in-the-loop validation checkpoints for strategic or disputed enterprise accounts.",
+              "Measurable working capital optimization and reduced manual processing costs."
+            ]
+          }
+        ]
+      }
+    }
+  },
+  {
     "slug": "supervision-humana-gobierno-ia-empresarial",
     "publishedAt": "2026-12-04",
     "published": true,
