@@ -10,6 +10,68 @@ const DIST = path.join(ROOT, "dist");
 const SITE_ORIGIN = "https://www.kairosia.digital";
 const BUILD_VERSION = "20261207-blog-cta";
 const DEFAULT_OG_IMAGE = `${SITE_ORIGIN}/assets/og-kairos.jpg`;
+// Add verified official external profile URLs (LinkedIn, Turistec, ParcBit, Crunchbase, GBP) when active.
+const OFFICIAL_SAME_AS = [];
+
+function buildOrganizationSchema(lang, description) {
+  const org = {
+    "@type": "Organization",
+    "@id": `${SITE_ORIGIN}/#organization`,
+    "name": "Kairós IA",
+    "alternateName": ["Kairós IA y Kaito", "Kairos IA"],
+    "url": `${SITE_ORIGIN}/`,
+    "logo": `${SITE_ORIGIN}/logo2.png`,
+    "image": DEFAULT_OG_IMAGE,
+    "email": "info@kairosia.digital",
+    "telephone": "+34695420273",
+    "description": description,
+    "address": {
+      "@type": "PostalAddress",
+      "addressLocality": "Palma de Mallorca",
+      "addressRegion": "Illes Balears",
+      "addressCountry": "ES"
+    },
+    "geo": {
+      "@type": "GeoCoordinates",
+      "latitude": 39.5696,
+      "longitude": 2.6502
+    },
+    "areaServed": [
+      { "@type": "City", "name": "Palma de Mallorca" },
+      { "@type": "AdministrativeArea", "name": "Illes Balears" },
+      { "@type": "Country", "name": "España" }
+    ],
+    "knowsAbout": lang === "en"
+      ? [
+          "Enterprise data governance",
+          "Intelligent document automation",
+          "Enterprise AI governance",
+          "Enterprise AI agents",
+          "ERP, PMS & CRM integration",
+          "Hotel back-office operations"
+        ]
+      : [
+          "Gobierno del dato",
+          "Automatización documental",
+          "Gobierno de la IA empresarial",
+          "Agentes de IA empresarial",
+          "Integración con ERP, PMS y CRM",
+          "Back-office hotelero"
+        ],
+    "contactPoint": {
+      "@type": "ContactPoint",
+      "telephone": "+34695420273",
+      "email": "info@kairosia.digital",
+      "contactType": "sales",
+      "areaServed": "ES",
+      "availableLanguage": ["es", "en"]
+    }
+  };
+  if (OFFICIAL_SAME_AS.length) {
+    org.sameAs = OFFICIAL_SAME_AS;
+  }
+  return org;
+}
 
 function readText(relPath) {
   return fs.readFileSync(path.join(ROOT, relPath), "utf8").replace(/^\uFEFF/, "");
@@ -1621,32 +1683,7 @@ function main() {
         }
       }));
       const graph = [
-        {
-          "@type": "Organization",
-          "@id": `${SITE_ORIGIN}/#organization`,
-          "name": "Kairós IA",
-          "url": SITE_ORIGIN,
-          "logo": `${SITE_ORIGIN}/logo2.png`,
-          "image": DEFAULT_OG_IMAGE,
-          "email": "info@kairosia.digital",
-          "description": texts.home.metaDescription,
-          "address": {
-            "@type": "PostalAddress",
-            "addressLocality": "Palma",
-            "addressRegion": "Illes Balears",
-            "addressCountry": "ES"
-          },
-          "geo": {
-            "@type": "GeoCoordinates",
-            "latitude": 39.5696,
-            "longitude": 2.6502
-          },
-          "areaServed": [
-            { "@type": "City", "name": "Palma de Mallorca" },
-            { "@type": "AdministrativeArea", "name": "Illes Balears" },
-            { "@type": "Country", "name": "España" }
-          ]
-        },
+        buildOrganizationSchema(lang, texts.home.metaDescription),
         {
           "@type": "SoftwareApplication",
           "name": "Kairós IA",
@@ -2009,10 +2046,24 @@ function main() {
     priority: "0.6",
     buildForLang: (lang, texts) => {
       const about = mergeDeep(DEFAULT_ABOUT, texts.about || {});
+      const leadSummary = String(about.lead || "").split("\n")[0];
       return {
         title: about.metaTitle,
-        description: String(about.lead || "").split("\n")[0],
-        mainHtml: renderAboutMain(lang, texts)
+        description: leadSummary,
+        mainHtml: renderAboutMain(lang, texts),
+        jsonLd: {
+          "@context": "https://schema.org",
+          "@graph": [
+            {
+              "@type": "AboutPage",
+              "url": canonicalUrl(lang, "quienes-somos.html"),
+              "name": about.metaTitle,
+              "inLanguage": lang,
+              "mainEntity": { "@id": `${SITE_ORIGIN}/#organization` }
+            },
+            buildOrganizationSchema(lang, leadSummary)
+          ]
+        }
       };
     }
   });
