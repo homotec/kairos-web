@@ -11,7 +11,9 @@ const SITE_ORIGIN = "https://www.kairosia.digital";
 const BUILD_VERSION = "20261207-blog-cta";
 const DEFAULT_OG_IMAGE = `${SITE_ORIGIN}/assets/og-kairos.jpg`;
 // Add verified official external profile URLs (LinkedIn, Turistec, ParcBit, Crunchbase, GBP) when active.
-const OFFICIAL_SAME_AS = [];
+const OFFICIAL_SAME_AS = [
+  "https://www.crunchbase.com/organization/kair%C3%B3s-ia"
+];
 
 function buildOrganizationSchema(lang, description) {
   const org = {
