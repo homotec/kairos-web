@@ -1016,7 +1016,8 @@ window.KAIROS_BLOG_POSTS = [
                   { text: "IT decide qué fuentes incorpora, quién puede consultar cada dato y qué modelos pueden procesarlo. Al reutilizar los conectores disponibles y gestionar la información y los permisos de forma centralizada, reduce el esfuerzo de desarrollo y mantenimiento." }
                 ]
               },
-              "Para la dirección corporativa, el valor está en poder extender la IA de forma gradual a otras áreas de negocio y niveles de la organización con criterios de gobernanza compartidos. Cada nuevo equipo puede aprovechar las integraciones existentes y trabajar con los datos que le corresponden según su función. Así, la empresa puede contener la inversión y limitar los ajustes de cada implantación a las necesidades del área que se incorpora."
+              "Para la dirección corporativa, el valor está en poder extender la IA de forma gradual a otras áreas de negocio y niveles de la organización con criterios de gobernanza compartidos. Cada nuevo equipo puede aprovechar las integraciones existentes y trabajar con los datos que le corresponden según su función. Así, la empresa puede contener la inversión y limitar los ajustes de cada implantación a las necesidades del área que se incorpora.",
+              { parts: [{ text: "Si estás valorando implantar " }, { text: "agentes de IA para empresas en Palma de Mallorca y Baleares", href: "../agentes-ia-empresas-mallorca/", strong: true }, { text: " sobre tus sistemas ERP, PMS o CRM actuales, solicita una demostración técnica personalizada." }] }
             ]
           }
         ]
@@ -1106,7 +1107,8 @@ window.KAIROS_BLOG_POSTS = [
                   { text: "IT decides which sources to include, who can access each data set, and which models may process it. By reusing available connectors and managing information and permissions centrally, the team reduces development and maintenance effort." }
                 ]
               },
-              "For corporate management, the value lies in being able to extend AI gradually to other business areas and organisational levels under shared governance criteria. Each new team can take advantage of existing integrations and work with the data appropriate to its role. This allows the company to contain investment and limit the adjustments for each implementation to the needs of the area being onboarded."
+              "For corporate management, the value lies in being able to extend AI gradually to other business areas and organisational levels under shared governance criteria. Each new team can take advantage of existing integrations and work with the data appropriate to its role. This allows the company to contain investment and limit the adjustments for each implementation to the needs of the area being onboarded.",
+              { parts: [{ text: "If you are evaluating " }, { text: "enterprise AI agents in Palma de Mallorca and the Balearic Islands", href: "../agentes-ia-empresas-mallorca/", strong: true }, { text: " connected to your existing ERP, PMS, or CRM, request a live technical demo." }] }
             ]
           }
         ]

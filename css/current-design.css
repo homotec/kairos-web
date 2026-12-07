@@ -1776,3 +1776,62 @@ button {
     grid-template-columns: 1fr;
   }
 }
+
+.kaito-contextual-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px 28px;
+  align-items: center;
+}
+
+.comparison-table-wrap {
+  margin-top: 28px;
+  border: 1px solid var(--line-strong);
+  background: #ffffff;
+  overflow-x: auto;
+}
+
+.comparison-table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 680px;
+  text-align: left;
+  font-size: 15px;
+  line-height: 1.55;
+}
+
+.comparison-table th,
+.comparison-table td {
+  padding: 16px 20px;
+  border-bottom: 1px solid var(--line);
+  vertical-align: top;
+}
+
+.comparison-table thead th {
+  font-family: "JetBrains Mono", ui-monospace, monospace;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  background: var(--soft);
+  color: var(--ink);
+  border-bottom: 1px solid var(--line-strong);
+}
+
+.comparison-table th:first-child,
+.comparison-table td:first-child {
+  font-weight: 700;
+  color: var(--ink);
+  width: 24%;
+}
+
+.comparison-table .is-highlight {
+  background: #f5fafa;
+  color: var(--ink);
+  font-weight: 500;
+  border-left: 2px solid #12aab0;
+}
+
+.comparison-table tbody tr:last-child td {
+  border-bottom: 0;
+}
