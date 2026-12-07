@@ -441,6 +441,16 @@
         ` : ""}
         ${(section.paragraphs || []).map((paragraph) => `<p>${richTextMarkup(paragraph)}</p>`).join("")}
         ${section.bullets ? `<ul>${section.bullets.map((item) => `<li>${richTextMarkup(item)}</li>`).join("")}</ul>` : ""}
+        ${section.cta && section.cta.href ? `
+          <aside class="blog-inline-cta">
+            <div class="blog-inline-cta-copy">
+              ${section.cta.eyebrow ? `<span class="blog-inline-cta-eyebrow">${escapeHtml(section.cta.eyebrow)}</span>` : ""}
+              <h3>${escapeHtml(section.cta.title || "")}</h3>
+              ${section.cta.text ? `<p>${escapeHtml(section.cta.text)}</p>` : ""}
+            </div>
+            <a class="btn" href="${escapeHtml(safeHref(section.cta.href))}">${escapeHtml(section.cta.buttonText || "Solicitar demo")} <span aria-hidden="true">→</span></a>
+          </aside>
+        ` : ""}
       </section>
     `).join("");
   }

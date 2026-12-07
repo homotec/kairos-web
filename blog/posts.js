@@ -934,8 +934,8 @@ window.KAIROS_BLOG_POSTS = [
     coverImage: "../assets/blog/gobernabilidad-dato-ia/hoteles-mediterraneos-acceso-conectado.webp",
     content: {
       es: {
-        title: "La importancia de la gobernabilidad del dato, del acceso a la información y de la IA",
-        excerpt: "Una estrategia común para integrar las fuentes de información, definir quién puede consultar cada dato y supervisar cómo se utiliza la inteligencia artificial en el negocio.",
+        title: "Gobernanza del dato e IA en la empresa",
+        excerpt: "Cómo implantar gobernanza del dato y de la IA en tu empresa con permisos por rol y centro, trazabilidad y soberanía sobre cualquier ERP, PMS o CRM.",
         coverAlt: "Directivo hotelero gestionando el acceso conectado a la información de varios hoteles mediterráneos",
         readingTime: "8 min de lectura",
         sections: [
@@ -970,7 +970,7 @@ window.KAIROS_BLOG_POSTS = [
             ]
           },
           {
-            heading: "Gobernanza del dato. ¿Con qué información trabaja la IA?",
+            heading: "Gobernanza del dato en la empresa: ¿con qué información trabaja la IA?",
             paragraphs: [
               {
                 parts: [
@@ -993,15 +993,22 @@ window.KAIROS_BLOG_POSTS = [
             ]
           },
           {
-            heading: "Gobernanza del acceso. ¿Qué puede consultar cada persona?",
+            heading: "Gobernanza del acceso: permisos por rol, sociedad y centro",
             paragraphs: [
               "Una vez reunidos los datos y la documentación, surge una cuestión: ¿cómo se asegura la empresa de que cada persona consulte solo la información que le corresponde por su función? En una cadena hotelera, el director de un establecimiento y la dirección comercial pueden plantear la misma pregunta sobre ocupación y disponibilidad, aunque cada uno necesite una respuesta con un alcance distinto.",
               "Kairós permite definir permisos por sociedad, establecimiento, departamento, usuario y fuente de información. Con esos permisos, Kaito responde a cada persona dentro de su ámbito autorizado. Así, cada director puede consultar la ocupación de su hotel y la dirección corporativa puede obtener una visión consolidada de la cadena. Si el usuario pide después un desglose por canal o por tipo de habitación, se mantienen los mismos límites de acceso.",
-              "Estos permisos se aplican también cuando el equipo reutiliza o programa un análisis. Los accesos directos o chips guardan una consulta con sus instrucciones para repetirla en un clic con datos actualizados. Las tareas programadas o skills permiten realizar revisiones periódicas, preparar informes o generar avisos. De este modo, varios hoteles pueden utilizar el mismo criterio para calcular la ocupación y cada director recibe el informe correspondiente a su establecimiento."
-            ]
+              "Estos permisos se aplican también cuando el equipo reutiliza o programa un análisis. Los accesos directos o chips guardan una consulta con sus instrucciones para repetirla en un clic con datos actualizados. Las tareas programadas o skills permiten realizar revisiones periódicas, preparar informes o generar avisos. De este modo, varios hoteles pueden utilizar el mismo criterio para calcular la ocupación, mientras cada director recibe el informe correspondiente a su establecimiento."
+            ],
+            cta: {
+              eyebrow: "Arquitectura Kairós IA + Kaito",
+              title: "¿Quieres gobernar los permisos y el acceso de la IA sobre tus sistemas actuales?",
+              text: "Revisa en vivo cómo estructuramos permisos por rol, sociedad y establecimiento sobre cualquier ERP, PMS o CRM.",
+              buttonText: "Solicitar demo sobre mi arquitectura",
+              href: "../contacto.html?utm_source=blog&utm_medium=cta_inline&utm_campaign=gobernanza_dato_ia"
+            }
           },
           {
-            heading: "Gobernanza de la IA. ¿Qué modelos se utilizan y cuánto cuesta su uso?",
+            heading: "Gobernanza de la IA: modelos, trazabilidad y soberanía sobre cualquier ERP, PMS o CRM",
             paragraphs: [
               "Gobernar la IA también implica decidir qué motores pueden procesar la información de la empresa y cuándo está justificado consultar fuentes externas. La arquitectura multimotor de Kairós permite elegir entre los motores compatibles según la tarea, la calidad de respuesta necesaria y el coste. La búsqueda en Internet requiere activación, de modo que IT puede habilitarla para determinados usuarios o usos y mantener otras consultas dentro de las fuentes corporativas.",
               "El registro de actividad y el seguimiento del consumo responden a preguntas diferentes. Los registros disponibles ayudan a revisar cómo se ha utilizado el servicio. El consumo de tokens o créditos permite estimar el coste de cada proceso y, cuando el motor y la configuración lo permiten, atribuirlo por usuario. Para la dirección, ese coste adquiere significado al compararlo con resultados concretos, como el tiempo que lleva preparar un informe semanal, las discrepancias que Compras detecta antes de aprobar el pago o el plazo en que el equipo consigue resolverlas."
@@ -1020,13 +1027,20 @@ window.KAIROS_BLOG_POSTS = [
               },
               "Para la dirección corporativa, el valor está en poder extender la IA de forma gradual a otras áreas de negocio y niveles de la organización con criterios de gobernanza compartidos. Cada nuevo equipo puede aprovechar las integraciones existentes y trabajar con los datos que le corresponden según su función. Así, la empresa puede contener la inversión y limitar los ajustes de cada implantación a las necesidades del área que se incorpora.",
               { parts: [{ text: "Si estás valorando implantar " }, { text: "agentes de IA para empresas en Palma de Mallorca y Baleares", href: "../agentes-ia-empresas-mallorca/", strong: true }, { text: " sobre tus sistemas ERP, PMS o CRM actuales, solicita una demostración técnica personalizada." }] }
-            ]
+            ],
+            cta: {
+              eyebrow: "Siguiente paso · Kairós IA + Kaito",
+              title: "Solicita una demo de Kairós IA y Kaito sobre tu arquitectura actual",
+              text: "Te mostramos cómo unificar el gobierno del dato y el gobierno de la IA desde Palma de Mallorca y España sin sustituir tus aplicaciones.",
+              buttonText: "Solicitar demo de Kairós IA y Kaito",
+              href: "../contacto.html?utm_source=blog&utm_medium=cta_footer&utm_campaign=gobernanza_dato_ia"
+            }
           }
         ]
       },
       en: {
-        title: "The importance of data, information access, and AI governance",
-        excerpt: "A shared strategy for integrating information sources, defining who can access each data set, and overseeing how artificial intelligence is used across the business.",
+        title: "Enterprise data and artificial intelligence governance",
+        excerpt: "How to deploy enterprise data and AI governance with role- and site-based permissions, traceability, and full ownership across any ERP, PMS, or CRM.",
         coverAlt: "Hotel executive managing connected access to information across several Mediterranean hotels",
         readingTime: "8 min read",
         sections: [
@@ -1061,7 +1075,7 @@ window.KAIROS_BLOG_POSTS = [
             ]
           },
           {
-            heading: "Data governance. What information does AI work with?",
+            heading: "Enterprise data governance: what information does AI work with?",
             paragraphs: [
               {
                 parts: [
@@ -1084,15 +1098,22 @@ window.KAIROS_BLOG_POSTS = [
             ]
           },
           {
-            heading: "Access governance. What can each person consult?",
+            heading: "Access governance: permissions by role, entity, and property",
             paragraphs: [
               "Once data and documents have been brought together, another question arises: how does the company ensure that each person only accesses the information relevant to their role? In a hotel group, a hotel manager and the commercial management team may ask the same question about occupancy and availability, even though each needs an answer with a different scope.",
               "Kairós can define permissions by company, property, department, user, and information source. With these permissions in place, Kaito answers each person within their authorised scope. Each manager can consult occupancy for their own hotel, while corporate management can obtain a consolidated view of the group. If the user then asks for a breakdown by channel or room type, the same access boundaries remain in force.",
               "These permissions also apply when the team reuses or schedules an analysis. Shortcuts or chips save a query and its instructions so it can be repeated in one click with up-to-date data. Scheduled tasks or skills can perform periodic reviews, prepare reports, or generate alerts. In this way, several hotels can use the same criteria to calculate occupancy, while each manager receives the report for their own property."
-            ]
+            ],
+            cta: {
+              eyebrow: "Kairós IA + Kaito Architecture",
+              title: "Want to enforce role-based AI permissions over your existing systems?",
+              text: "See live how we structure permissions across entities, sites, and roles on top of any ERP, PMS, or CRM.",
+              buttonText: "Request an architecture demo",
+              href: "../contacto.html?utm_source=blog&utm_medium=cta_inline&utm_campaign=gobernanza_dato_ia"
+            }
           },
           {
-            heading: "AI governance. Which models are used, and what does their use cost?",
+            heading: "AI governance: models, traceability, and data ownership across any ERP, PMS, or CRM",
             paragraphs: [
               "Governing AI also means deciding which engines may process company information and when consulting external sources is justified. Kairós's multi-model architecture makes it possible to choose from compatible engines according to the task, the required response quality, and cost. Internet search requires activation, allowing IT to enable it for specific users or purposes while keeping other queries within corporate sources.",
               "Activity logs and consumption monitoring answer different questions. Available logs help review how the service has been used. Token or credit consumption makes it possible to estimate the cost of each process and, where supported by the engine and configuration, attribute it by user. For management, this cost becomes meaningful when compared with concrete outcomes, such as the time required to prepare a weekly report, the discrepancies Purchasing identifies before approving payment, or the time the team takes to resolve them."
@@ -1111,7 +1132,14 @@ window.KAIROS_BLOG_POSTS = [
               },
               "For corporate management, the value lies in being able to extend AI gradually to other business areas and organisational levels under shared governance criteria. Each new team can take advantage of existing integrations and work with the data appropriate to its role. This allows the company to contain investment and limit the adjustments for each implementation to the needs of the area being onboarded.",
               { parts: [{ text: "If you are evaluating " }, { text: "enterprise AI agents in Palma de Mallorca and the Balearic Islands", href: "../agentes-ia-empresas-mallorca/", strong: true }, { text: " connected to your existing ERP, PMS, or CRM, request a live technical demo." }] }
-            ]
+            ],
+            cta: {
+              eyebrow: "Next step · Kairós IA + Kaito",
+              title: "Request a Kairós IA and Kaito demo on your current stack",
+              text: "Discover how to govern enterprise data and AI operations from Palma de Mallorca across Spain without replacing existing applications.",
+              buttonText: "Request a Kairós IA & Kaito demo",
+              href: "../contacto.html?utm_source=blog&utm_medium=cta_footer&utm_campaign=gobernanza_dato_ia"
+            }
           }
         ]
       }

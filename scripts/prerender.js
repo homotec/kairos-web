@@ -8,7 +8,7 @@ const vm = require("vm");
 const ROOT = path.resolve(__dirname, "..");
 const DIST = path.join(ROOT, "dist");
 const SITE_ORIGIN = "https://www.kairosia.digital";
-const BUILD_VERSION = "20261207-simulador";
+const BUILD_VERSION = "20261207-blog-cta";
 const DEFAULT_OG_IMAGE = `${SITE_ORIGIN}/assets/og-kairos.jpg`;
 
 function readText(relPath) {
@@ -1501,7 +1501,13 @@ function main() {
       .join("");
     const related = blogData.posts.filter((entry) => entry.slug !== post.slug).slice(0, 2);
 
-    const sectionsHtml = content.sections.map((section) => `
+    const sectionsHtml = content.sections.map((section) => {
+      const ctaHref = section.cta && section.cta.href
+        ? (String(section.cta.href).startsWith("../")
+            ? `${p}/${String(section.cta.href).slice(3)}`
+            : String(section.cta.href))
+        : "";
+      return `
       <section class="blog-article-section">
         ${section.heading ? `<h2>${escapeHtml(section.heading)}</h2>` : ""}
         ${section.image ? `
@@ -1512,8 +1518,19 @@ function main() {
         ` : ""}
         ${(section.paragraphs || []).map((paragraph) => `<p>${blogRichText(paragraph, lang)}</p>`).join("")}
         ${section.bullets ? `<ul>${section.bullets.map((item) => `<li>${blogRichText(item, lang)}</li>`).join("")}</ul>` : ""}
+        ${section.cta && ctaHref ? `
+          <aside class="blog-inline-cta">
+            <div class="blog-inline-cta-copy">
+              ${section.cta.eyebrow ? `<span class="blog-inline-cta-eyebrow">${escapeHtml(section.cta.eyebrow)}</span>` : ""}
+              <h3>${escapeHtml(section.cta.title || "")}</h3>
+              ${section.cta.text ? `<p>${escapeHtml(section.cta.text)}</p>` : ""}
+            </div>
+            <a class="btn" href="${escapeHtml(ctaHref)}">${escapeHtml(section.cta.buttonText || "Solicitar demo")} ${icon("arrow_forward")}</a>
+          </aside>
+        ` : ""}
       </section>
-    `).join("");
+    `;
+    }).join("");
 
     return `<main data-blog-article data-prerendered-slug="${escapeHtml(post.slug)}">
       <article class="blog-article">
