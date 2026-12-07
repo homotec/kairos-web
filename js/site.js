@@ -1110,7 +1110,7 @@ const DEFAULT_ABOUT = {
       title: "Una alianza preparada para evolucionar",
       paragraphs: [
         "La Joint Venture amplía nuestra capacidad para abordar proyectos de desarrollo de software, integración de sistemas, gobernanza del dato, automatización e Inteligencia Artificial, desde soluciones específicas hasta iniciativas transversales.",
-        "Este marco ha permitido evolucionar soluciones como Kairós IA y otras iniciativas tecnológicas de Serra-Tech, con una filosofía común: crear soluciones escalables, sostenibles y capaces de crecer con cada cliente."
+        "Este marco ha permitido evolucionar soluciones como Kairós IA y otras iniciativas tecnológicas, con una filosofía común: crear soluciones escalables, sostenibles y capaces de crecer con cada cliente."
       ]
     },
     {

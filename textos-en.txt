@@ -1292,7 +1292,7 @@
         "title": "A partnership built to evolve",
         "paragraphs": [
           "The Joint Venture expands our ability to take on software development, systems integration, data governance, automation, and Artificial Intelligence projects, from focused solutions to cross-functional initiatives.",
-          "This framework has enabled us to evolve solutions such as Kairós IA and other Serra-Tech technology initiatives around a shared philosophy: creating scalable, sustainable solutions that can grow with each customer."
+          "This framework has enabled us to evolve solutions such as Kairós IA and other technology initiatives around a shared philosophy: creating scalable, sustainable solutions that can grow with each customer."
         ]
       },
       {
