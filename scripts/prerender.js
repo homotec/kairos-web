@@ -58,14 +58,24 @@ function buildOrganizationSchema(lang, description) {
           "Integración con ERP, PMS y CRM",
           "Back-office hotelero"
         ],
-    "contactPoint": {
-      "@type": "ContactPoint",
-      "telephone": "+34695420273",
-      "email": "info@kairosia.digital",
-      "contactType": "sales",
-      "areaServed": "ES",
-      "availableLanguage": ["es", "en"]
-    }
+    "contactPoint": [
+      {
+        "@type": "ContactPoint",
+        "telephone": "+34695420273",
+        "email": "info@kairosia.digital",
+        "contactType": "sales",
+        "areaServed": "ES",
+        "availableLanguage": ["es", "en"]
+      },
+      {
+        "@type": "ContactPoint",
+        "telephone": "+34619920747",
+        "email": "info@kairosia.digital",
+        "contactType": "sales",
+        "areaServed": "ES",
+        "availableLanguage": ["es", "en"]
+      }
+    ]
   };
   if (OFFICIAL_SAME_AS.length) {
     org.sameAs = OFFICIAL_SAME_AS;
