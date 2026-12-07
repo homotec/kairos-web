@@ -658,3 +658,49 @@ a.blog-tag:focus-visible {
     transition: none;
   }
 }
+
+.blog-inline-cta {
+  margin-top: 28px;
+  padding: 24px 26px;
+  border: 1px solid #12aab0;
+  border-left: 4px solid #12aab0;
+  background: #f5fafa;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 18px 28px;
+}
+
+.blog-inline-cta-copy {
+  flex: 1 1 360px;
+}
+
+.blog-inline-cta-eyebrow {
+  display: block;
+  font-family: "JetBrains Mono", ui-monospace, monospace;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #178c92;
+  margin-bottom: 6px;
+}
+
+.blog-inline-cta h3 {
+  margin: 0;
+  font-size: 20px;
+  line-height: 1.3;
+  color: var(--ink);
+}
+
+.blog-inline-cta p {
+  margin: 8px 0 0;
+  font-size: 15px;
+  line-height: 1.55;
+  color: var(--muted);
+}
+
+.blog-inline-cta .btn {
+  flex: 0 0 auto;
+}

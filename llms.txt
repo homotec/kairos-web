@@ -34,7 +34,7 @@
 ## Publicaciones y guías del Blog
 
 - [Blog de Kairós IA](https://www.kairosia.digital/blog/): Guías técnicas y ejecutivas sobre gobierno del dato, automatización de back-office e IA empresarial.
-- [La importancia de la gobernabilidad del dato, del acceso a la información y de la IA](https://www.kairosia.digital/blog/gobernabilidad-dato-acceso-informacion-ia/)
+- [Gobernanza del dato e IA en la empresa](https://www.kairosia.digital/blog/gobernabilidad-dato-acceso-informacion-ia/)
 - [Kairós IA: una base de información conectada para llevar la IA a procesos reales](https://www.kairosia.digital/blog/base-informacion-conectada-ia-procesos-reales/)
 - [IA en el back-office hotelero: 6 procesos que ya pueden automatizarse en 2026](https://www.kairosia.digital/blog/ia-back-office-hotelero-6-procesos-automatizables-2026/)
 - [Conciliación automática de pedidos, albaranes y facturas con IA (3-Way Matching)](https://www.kairosia.digital/blog/conciliacion-automatica-pedidos-albaranes-facturas-ia-erp/)
