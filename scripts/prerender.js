@@ -401,6 +401,7 @@ function main() {
   <link rel="alternate" hreflang="es" href="${escapeHtml(esUrl)}">
   <link rel="alternate" hreflang="en" href="${escapeHtml(enUrl)}">
   <link rel="alternate" hreflang="x-default" href="${escapeHtml(esUrl)}">
+  <link rel="alternate" type="text/plain" title="LLMs Context" href="${SITE_ORIGIN}/llms.txt">
   <meta property="og:type" content="${escapeHtml(ogType)}">
   <meta property="og:site_name" content="Kairós IA">
   <meta property="og:locale" content="${ogLocale}">
@@ -1750,7 +1751,7 @@ function main() {
   for (const dir of ["assets", "css", "js", "_external", "juego", "puzzle"]) {
     copyRecursive(dir);
   }
-  for (const file of ["blog/blog.js", "blog/posts.js", "logo2.png", "favicon.ico", "favicon-48x48.png", "favicon-192x192.png", "apple-touch-icon.png", "robots.txt", "llms.txt", "textos.txt", "textos-en.txt"]) {
+  for (const file of ["blog/blog.js", "blog/posts.js", "logo2.png", "favicon.ico", "favicon-48x48.png", "favicon-192x192.png", "apple-touch-icon.png", "robots.txt", "textos.txt", "textos-en.txt"]) {
     copyRecursive(file);
   }
 
@@ -2283,19 +2284,22 @@ function main() {
           mainHtml: renderBlogArticleMain(post, lang),
           jsonLd: {
             "@context": "https://schema.org",
-            "@type": "Article",
-            "headline": content.title,
-            "description": content.excerpt,
-            "datePublished": post.publishedAt,
-            "inLanguage": lang,
-            "image": [ogImg],
-            "author": { "@type": "Organization", "name": "Kairós IA" },
-            "publisher": {
-              "@type": "Organization",
-              "name": "Kairós IA",
-              "logo": { "@type": "ImageObject", "url": `${SITE_ORIGIN}/logo2.png` }
-            },
-            "mainEntityOfPage": canonicalUrl(lang, `blog/${post.slug}/`)
+            "@graph": [
+              {
+                "@type": "Article",
+                "headline": content.title,
+                "description": content.excerpt,
+                "datePublished": post.publishedAt,
+                "dateModified": post.updatedAt || post.publishedAt,
+                "inLanguage": lang,
+                "image": [ogImg],
+                ...(Array.isArray(post.tags) && post.tags.length ? { "keywords": post.tags.join(", ") } : {}),
+                "author": { "@id": `${SITE_ORIGIN}/#organization` },
+                "publisher": { "@id": `${SITE_ORIGIN}/#organization` },
+                "mainEntityOfPage": canonicalUrl(lang, `blog/${post.slug}/`)
+              },
+              buildOrganizationSchema(lang, textsByLang[lang].home.metaDescription)
+            ]
           }
         };
       }
@@ -2332,8 +2336,173 @@ function main() {
   const sitemapXml = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"\n        xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${urlBlocks}\n${gameUrlBlock}\n${puzzleUrlBlock}\n</urlset>\n`;
   writeOut("sitemap.xml", sitemapXml);
 
+  // 12. Generate dist/llms.txt and dist/llms-full.txt for AI/LLM search (GEO)
+  const geoPosts = blogData.posts.filter((post) => post.published !== false && !post.slug.includes("odoo"));
+  const cleanLine = (value) => String(value || "").replace(/\s+/g, " ").trim();
+  const sanitizeGeoText = (value) => cleanLine(value)
+    .replace(/\bpara\s+Odoo\s+y\s+ERP\b/gi, "para ERP y PMS")
+    .replace(/\bfor\s+Odoo\s*&\s*ERP\b/gi, "for ERP & PMS")
+    .replace(/\bcon\s+Odoo,\s*ERP\s+y\b/gi, "con cualquier ERP, PMS y")
+    .replace(/\bwith\s+Odoo,\s*Custom\s+ERPs,\s*and\b/gi, "with any ERP, PMS, and")
+    .replace(/\bcon\s+Odoo\s+y\s+Kaito\b/gi, "con cualquier ERP/PMS y Kaito")
+    .replace(/\bnative\s+Odoo\s+and\s+Kaito\s+integration\b/gi, "agnostic ERP/PMS and Kaito integration")
+    .replace(/\bOdoo\b/gi, "ERP/PMS");
+  const formatPostLinks = (lang) => geoPosts.map((post) => {
+    const content = post.content[lang] || post.content.es;
+    const prefix = lang === "en" ? "/en" : "";
+    return `- [${sanitizeGeoText(content.title)}](${SITE_ORIGIN}${prefix}/blog/${post.slug}/) (${post.publishedAt}): ${sanitizeGeoText(content.excerpt)}`;
+  }).join("\n");
+
+  const llmsHeader = [
+    "# Kairós IA y Kaito",
+    "",
+    "> Plataforma empresarial de gobierno del dato (Kairós IA) y gobierno de la inteligencia artificial (Kaito), desarrollada en Palma de Mallorca (Illes Balears, España) para organizaciones, cadenas hoteleras y grupos empresariales en España e internacionales.",
+    "",
+    "## Qué hace cada producto",
+    "",
+    "- **Kairós IA (Producto 1 · Gobierno del dato y procesos):** Digitaliza, centraliza, concilia y valida documentación operativa y datos maestros (contratos, albaranes, facturas, pedidos, partes de trabajo, CAE, recibos bancarios) antes de integrarlos en cualquier **ERP, PMS, CRM o aplicación corporativa** mediante el Conector Inteligente®, con automatización y reglas de validación a medida y supervisión humana por excepción.",
+    "- **Kaito (Producto 2 · Gobierno de la IA empresarial):** Capa gobernada de acceso conversacional, consultas en lenguaje natural, análisis ejecutivos, alertas y tareas programadas sobre los datos previamente estructurados y validados por Kairós IA, con control de permisos por rol y trazabilidad completa.",
+    "",
+    "## Arquitectura, contacto y entidad oficial",
+    "",
+    "- Software **100% agnóstico de ERP, PMS y CRM**: se integra sobre los sistemas existentes sin obligar a sustituirlos (ERP, PMS hotelero, compras, contabilidad, inventario, herramientas internas o de BI).",
+    "- Enfoque **Ethics by Design**: control de acceso por perfil, trazabilidad de validaciones, separación entre automatización segura y supervisión humana.",
+    "- Sede y área de servicio: Palma de Mallorca, Illes Balears, España.",
+    "- Contacto oficial: `info@kairosia.digital` · Teléfonos: `+34 695 420 273` / `+34 619 920 747`.",
+    ...(OFFICIAL_SAME_AS.length ? [`- Perfiles verificados: ${OFFICIAL_SAME_AS.join(" | ")}`] : [])
+  ].join("\n");
+
+  const llmsTxt = [
+    llmsHeader,
+    "",
+    "## Páginas principales (Español)",
+    "",
+    `- [Inicio: Kairós IA y Kaito](${SITE_ORIGIN}/): Presentación de ambos productos, casos de uso y preguntas frecuentes.`,
+    `- [Kaito: Agente y gobierno de IA](${SITE_ORIGIN}/kaito/): Arquitectura, permisos, consultas en lenguaje natural y ejemplos de uso.`,
+    `- [Agentes de IA para Empresas en Mallorca](${SITE_ORIGIN}/agentes-ia-empresas-mallorca/): Kaito y Kairós IA para grupos hoteleros, distribución y back-office corporativo en Palma de Mallorca e Illes Balears, agnóstico de ERP, PMS o CRM.`,
+    `- [IA para Hoteles en Mallorca](${SITE_ORIGIN}/soluciones/inteligencia-artificial-hoteles-mallorca/): Automatización de back-office hotelero (facturas, albaranes F&B, contratos TTOO y reporting multi-hotel con Kaito conectado a cualquier PMS o ERP).`,
+    `- [Digitalización automática de albaranes con IA](${SITE_ORIGIN}/soluciones/digitalizacion-automatica-albaranes-ia/): Extracción de albaranes manuscritos o en foto móvil, validación 3-way matching, simulador de ahorro e integración agnóstica con cualquier ERP o PMS.`,
+    `- [Automatizar facturas de proveedores en hoteles con IA](${SITE_ORIGIN}/soluciones/automatizar-facturas-proveedores-hoteles-ia/): Captura multicanal, conciliación con albaranes F&B y tarifas pactadas, aprobaciones por hotel y centro de coste e integración agnóstica con cualquier PMS o ERP.`,
+    `- [Centralización documental y de datos](${SITE_ORIGIN}/casos-de-uso/centralizacion-documental-datos/): Unificación de documentos y datos de ERP o PMS.`,
+    `- [Gestión inteligente de facturas](${SITE_ORIGIN}/casos-de-uso/automatizacion-facturas/): Lectura, validación, detección de incidencias e integración en sistemas de gestión.`,
+    `- [Gestión inteligente de albaranes](${SITE_ORIGIN}/casos-de-uso/automatizacion-registro-albaranes/): Digitalización y validación operativa desde la entrada del albarán.`,
+    `- [Conciliación](${SITE_ORIGIN}/casos-de-uso/conciliacion/): Contrastación de pedidos, albaranes y facturas y gestión por excepción.`,
+    `- [Gestión inteligente de contratos](${SITE_ORIGIN}/casos-de-uso/gestion-contratos/): Extracción estructurada, vencimientos, renovaciones y alertas contractuales.`,
+    `- [Automatización y validación a medida](${SITE_ORIGIN}/casos-de-uso/automatizacion-validacion-medida/): Reglas de negocio, flujos de aprobación y trazabilidad sobre cualquier ERP o PMS.`,
+    `- [Información y decisión (PGD)](${SITE_ORIGIN}/casos-de-uso/informacion-decision/): Plataforma de Gobernanza de Datos, indicadores y reporting transversal.`,
+    `- [Ethics by Design](${SITE_ORIGIN}/ethic-by-design.html): Principios de gobierno responsable de datos e inteligencia artificial.`,
+    `- [Quiénes somos](${SITE_ORIGIN}/quienes-somos.html): Equipo y trayectoria desde Palma de Mallorca.`,
+    `- [Solicitar demo / Contacto](${SITE_ORIGIN}/contacto.html): Formulario de demostración y contacto.`,
+    "",
+    "## Publicaciones y guías del Blog (Español)",
+    "",
+    `- [Blog de Kairós IA](${SITE_ORIGIN}/blog/): Guías técnicas y ejecutivas sobre gobierno del dato, automatización de back-office e IA empresarial.`,
+    formatPostLinks("es"),
+    "",
+    "## Key Pages (English)",
+    "",
+    `- [Home: Kairós IA & Kaito](${SITE_ORIGIN}/en/): Data governance platform and enterprise AI governance overview.`,
+    `- [Kaito: Enterprise AI Agent](${SITE_ORIGIN}/en/kaito/): Permission-controlled natural language analytics and scheduled monitoring.`,
+    `- [AI Agents for Companies in Mallorca](${SITE_ORIGIN}/en/agentes-ia-empresas-mallorca/): Enterprise AI governance and agents in Palma de Mallorca & Balearic Islands, PMS/ERP/CRM-agnostic.`,
+    `- [AI for Hotels in Mallorca](${SITE_ORIGIN}/en/soluciones/inteligencia-artificial-hoteles-mallorca/): Hotel back-office automation (invoices, F&B delivery notes, tour-operator contracts, and multi-property reporting).`,
+    `- [Automated Delivery Note Digitisation with AI](${SITE_ORIGIN}/en/soluciones/digitalizacion-automatica-albaranes-ia/): Handwritten and mobile delivery note extraction, 3-way matching, and savings simulator connected to any ERP or PMS.`,
+    `- [Automate Hotel Supplier Invoices with AI](${SITE_ORIGIN}/en/soluciones/automatizar-facturas-proveedores-hoteles-ia/): Pre-posting invoice validation, F&B delivery note matching, per-hotel approval routing, and PMS/ERP-agnostic integration.`,
+    `- [Centralisation of Documents & Data](${SITE_ORIGIN}/en/casos-de-uso/centralizacion-documental-datos/): Unified documents and operational records across any ERP or PMS.`,
+    `- [Intelligent Invoice Management](${SITE_ORIGIN}/en/casos-de-uso/automatizacion-facturas/): Automated invoice capture, validation, and posting control.`,
+    `- [Intelligent Delivery Note Processing](${SITE_ORIGIN}/en/casos-de-uso/automatizacion-registro-albaranes/): Operational validation from goods receipt to ERP.`,
+    `- [3-Way Matching & Reconciliation](${SITE_ORIGIN}/en/casos-de-uso/conciliacion/): Cross-checking purchase orders, delivery notes, and invoices by exception.`,
+    `- [Intelligent Contract Management](${SITE_ORIGIN}/en/casos-de-uso/gestion-contratos/): Structured clause extraction, renewals, and compliance alerts.`,
+    `- [Custom Automation & Validation](${SITE_ORIGIN}/en/casos-de-uso/automatizacion-validacion-medida/): Business rules, approval workflows, and traceability over any ERP or PMS.`,
+    `- [Information & Decision (PGD)](${SITE_ORIGIN}/en/casos-de-uso/informacion-decision/): Governed KPIs and cross-company executive reporting.`,
+    `- [Ethics by Design](${SITE_ORIGIN}/en/ethic-by-design.html): Responsible enterprise data and AI governance principles.`,
+    `- [About Us](${SITE_ORIGIN}/en/quienes-somos.html): Team and background in Palma de Mallorca.`,
+    `- [Request a Demo](${SITE_ORIGIN}/en/contacto.html): Contact and live product demonstration.`,
+    "",
+    "## Blog & Guides (English)",
+    "",
+    `- [Kairós IA Blog (EN)](${SITE_ORIGIN}/en/blog/): Technical and executive guides on enterprise data governance, back-office automation, and AI agents.`,
+    formatPostLinks("en"),
+    "",
+    "## Contexto completo y Sitemap",
+    "",
+    `- [Full LLM Knowledge Corpus (FAQs + Guides Index)](${SITE_ORIGIN}/llms-full.txt)`,
+    `- [XML Sitemap (ES + EN hreflang)](${SITE_ORIGIN}/sitemap.xml)`,
+    ""
+  ].join("\n");
+
+  const faqSectionsSpec = [
+    { key: "home", esLabel: "Inicio (Kairós IA y Kaito)", enLabel: "Home (Kairós IA & Kaito)", subPath: "" },
+    { key: "kaito", esLabel: "Kaito (Agente y Gobierno de IA)", enLabel: "Kaito (Enterprise AI Agent)", subPath: "kaito/" },
+    { key: "mallorcaAgentsLanding", esLabel: "Agentes de IA en Mallorca", enLabel: "AI Agents in Mallorca", subPath: "agentes-ia-empresas-mallorca/" },
+    { key: "hotelLanding", esLabel: "IA para Hoteles en Mallorca", enLabel: "AI for Hotels in Mallorca", subPath: "soluciones/inteligencia-artificial-hoteles-mallorca/" },
+    { key: "deliveryNotesLanding", esLabel: "Digitalización Automática de Albaranes con IA", enLabel: "AI Delivery Note Digitisation", subPath: "soluciones/digitalizacion-automatica-albaranes-ia/" },
+    { key: "hotelInvoicesLanding", esLabel: "Automatizar Facturas de Proveedores en Hoteles con IA", enLabel: "Automate Hotel Supplier Invoices with AI", subPath: "soluciones/automatizar-facturas-proveedores-hoteles-ia/" }
+  ];
+
+  const formatFaqCorpus = (lang) => faqSectionsSpec.map((spec) => {
+    const section = textsByLang[lang][spec.key] || {};
+    const items = Array.isArray(section.faqItems) ? section.faqItems : [];
+    if (!items.length) return "";
+    const label = lang === "en" ? spec.enLabel : spec.esLabel;
+    const url = canonicalUrl(lang, spec.subPath);
+    const qaLines = items.map((item) => `#### ${sanitizeGeoText(item.question)}\n${sanitizeGeoText(item.answer)}`).join("\n\n");
+    return `### ${label}\nURL: ${url}\n\n${qaLines}`;
+  }).filter(Boolean).join("\n\n");
+
+  const formatFullBlogCorpus = (lang) => geoPosts.map((post) => {
+    const content = post.content[lang] || post.content.es;
+    const prefix = lang === "en" ? "/en" : "";
+    const url = `${SITE_ORIGIN}${prefix}/blog/${post.slug}/`;
+    const headings = (content.sections || []).map((s) => sanitizeGeoText(s.heading)).filter(Boolean);
+    return [
+      `### ${sanitizeGeoText(content.title)}`,
+      `- URL: ${url}`,
+      `- Fecha: ${post.publishedAt}`,
+      `- Resumen: ${sanitizeGeoText(content.excerpt)}`,
+      ...(headings.length ? [`- Temas cubiertos: ${headings.join(" | ")}`] : [])
+    ].join("\n");
+  }).join("\n\n");
+
+  const llmsFullTxt = [
+    llmsHeader,
+    "",
+    "## Comparativa rápida: Kairós IA vs Kaito",
+    "",
+    "| Dimensión | Kairós IA (Gobierno del dato) | Kaito (Gobierno de la IA empresarial) |",
+    "| :--- | :--- | :--- |",
+    "| Rol principal | Captura, extracción, validación determinista, conciliación y flujo documental antes del ERP/PMS | Capa conversacional gobernada, consultas en lenguaje natural, análisis y tareas programadas |",
+    "| Entradas típicas | Facturas, albaranes (F&B/logística), pedidos, contratos, partes de trabajo, CAE, recibos | Preguntas de negocio de dirección, finanzas, compras u operaciones y consultas periódicas |",
+    "| Control y seguridad | Reglas de negocio, tolerancias, detección de duplicados/errores y revisión humana por excepción | Permisos estrictos por rol, empresa, hotel o centro de coste; cero mezcla de datos |",
+    "| Integración | 100% agnóstica con cualquier ERP, PMS hotelero, CRM o BI vía Conector Inteligente® | Opera sobre datos ya validados y gobernados por Kairós IA y sistemas conectados |",
+    "",
+    "## Base de conocimiento · Preguntas frecuentes (Español)",
+    "",
+    formatFaqCorpus("es"),
+    "",
+    "## Knowledge Base · Frequently Asked Questions (English)",
+    "",
+    formatFaqCorpus("en"),
+    "",
+    "## Guías y artículos técnicos completos (Español)",
+    "",
+    formatFullBlogCorpus("es"),
+    "",
+    "## Technical Guides & Articles (English)",
+    "",
+    formatFullBlogCorpus("en"),
+    "",
+    "## Índice resumido y Sitemap",
+    "",
+    `- [llms.txt (índice rápido)](${SITE_ORIGIN}/llms.txt)`,
+    `- [sitemap.xml (${sitemapEntries.length * 2} URLs ES+EN)](${SITE_ORIGIN}/sitemap.xml)`,
+    ""
+  ].join("\n");
+
+  writeOut("llms.txt", llmsTxt);
+  writeOut("llms-full.txt", llmsFullTxt);
+
   const elapsed = Date.now() - t0;
-  console.log(`Pre-rendered ${pageCount} HTML pages (+ 404.html + sitemap.xml with ${sitemapEntries.length * 2} URLs) into dist/ in ${elapsed} ms`);
+  console.log(`Pre-rendered ${pageCount} HTML pages (+ 404.html + sitemap.xml with ${sitemapEntries.length * 2} URLs + llms.txt + llms-full.txt) into dist/ in ${elapsed} ms`);
 }
 
 main();
