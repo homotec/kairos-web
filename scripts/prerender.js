@@ -12,7 +12,8 @@ const BUILD_VERSION = "20261207-puzzle-egg";
 const DEFAULT_OG_IMAGE = `${SITE_ORIGIN}/assets/og-kairos.jpg`;
 // Add verified official external profile URLs (LinkedIn, Turistec, ParcBit, Crunchbase, GBP) when active.
 const OFFICIAL_SAME_AS = [
-  "https://www.crunchbase.com/organization/kair%C3%B3s-ia"
+  "https://www.crunchbase.com/organization/kair%C3%B3s-ia",
+  "https://www.youtube.com/@kairosiadigital"
 ];
 
 function buildOrganizationSchema(lang, description) {
