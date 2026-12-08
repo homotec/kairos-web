@@ -1,5 +1,134 @@
 window.KAIROS_BLOG_POSTS = [
   {
+    "slug": "automatizacion-documentacion-cae-partes-trabajo-ia-erp",
+    "publishedAt": "2026-12-08",
+    "published": true,
+    "category": "documentos",
+    "tags": [
+      "documentos",
+      "automatizacion",
+      "procesos",
+      "datos",
+      "kairos-ia"
+    ],
+    "featured": true,
+    "coverImage": "../assets/blog/automatizacion-documentacion-cae-partes-trabajo-ia-erp/cover.webp",
+    "content": {
+      "es": {
+        "title": "Documentación CAE y Partes de Trabajo con IA: Validación Operativa y Gobierno del Dato en tu ERP o PMS",
+        "excerpt": "Descubre cómo centralizar, validar y gobernar la Coordinación de Actividades Empresariales (CAE) y los partes de trabajo operativos conectando Kairós IA y Kaito a cualquier ERP, PMS o CRM.",
+        "coverAlt": "Plataforma Kairós IA validando documentación CAE y partes de trabajo conectada a sistemas ERP y PMS",
+        "readingTime": "7 min de lectura",
+        "sections": [
+          {
+            "heading": "El cuello de botella oculto en operaciones: CAE y partes de trabajo desconectados",
+            "paragraphs": [
+              "En sectores intensivos en operaciones físicas —como cadenas hoteleras en Mallorca y Baleares, grupos industriales, empresas de mantenimiento o logística— la recepción diaria de contratas y técnicos externos genera un volumen crítico de documentación regulatoria y operativa.",
+              "Por un lado, la Coordinación de Actividades Empresariales (CAE) exige verificar certificados de Seguridad Social, recibos de seguros de responsabilidad civil, aptitud médica y formación PRL antes de permitir el acceso a un centro. Por otro, una vez ejecutado el servicio, los partes de trabajo en papel, PDF o fotografía quedan aislados en bandejas de correo sin cruzarse con las órdenes de compra ni con el sistema de gestión corporativo."
+            ],
+            "bullets": [
+              "Riesgo legal y operativo por certificados CAE caducados o validados manualmente fuera de plazo.",
+              "Discrepancias en facturación de proveedores al no cruzar el parte de trabajo firmado con el presupuesto o contrato.",
+              "Silos de información entre departamentos de prevención, mantenimiento, compras y administración financiera."
+            ]
+          },
+          {
+            "heading": "Qué automatiza realmente una plataforma de gobierno documental con IA",
+            "paragraphs": [
+              "Digitalizar no consiste simplemente en pasar un OCR básico sobre un PDF. Con una plataforma tecnológica de centralización documental y validación operativa como Kairós IA, cada documento CAE o parte de intervención pasa por un flujo determinista y auditable de extracción semántica y verificación de reglas de negocio.",
+              "La plataforma ingesta documentos desde portales de proveedores, correo electrónico o dispositivos móviles en planta, normaliza las entidades clave (NIF de la subcontrata, trabajador asignado, fechas de vigencia, horas imputadas, materiales consumidos y centro de coste) y valida su coherencia contra los maestros oficiales de la compañía."
+            ],
+            "bullets": [
+              "Verificación automática de vigencias, firmas, sellos y correspondencia entre técnicos autorizados y centros de trabajo.",
+              "Digitalización estructurada de partes de trabajo manuscritos o digitales con imputación directa de horas y repuestos.",
+              "Alertas proactivas de vencimiento documental y bloqueo preventivo de órdenes operativas no conformes."
+            ]
+          },
+          {
+            "heading": "Integración agnóstica con cualquier ERP, PMS o CRM corporativo",
+            "paragraphs": [
+              "El error más habitual al adoptar herramientas aisladas de lectura documental es crear una nueva isla de datos. Para que la automatización genere retorno financiero y control real, el dato validado debe fluir de forma bidireccional hacia la arquitectura tecnológica existente en la empresa.",
+              "Kairós IA opera como una capa agnóstica de gobierno del dato que se conecta mediante APIs y conectores estándar a cualquier ERP, PMS hotelero o CRM del mercado. Así, cuando un parte de mantenimiento queda validado junto con la conformidad CAE del técnico, el sistema actualiza el estado de la orden de trabajo y prepara la pre-conciliación para cuando llegue la factura del proveedor."
+            ],
+            "bullets": [
+              "Sincronización agnóstica con cualquier ERP, PMS o CRM sin obligar a migrar tus sistemas transaccionales.",
+              "Conciliación cruzada entre contrato marco, validación CAE del operario, parte de trabajo ejecutado y factura recibida.",
+              "Trazabilidad completa del ciclo de vida del documento con registro inmutable de quién, cuándo y bajo qué regla se aprobó."
+            ]
+          },
+          {
+            "heading": "Gobierno de la IA empresarial con Kaito: acceso por rol, centro y auditoría",
+            "paragraphs": [
+              "Una vez centralizada y estructurada la documentación técnica y legal en Kairós IA, entra en juego Kaito, nuestro agente para el gobierno de la IA empresarial. En lugar de exponer carpetas enteras con datos sensibles de trabajadores externos o tarifas de proveedores a un chat genérico, Kaito aplica permisos estrictos por rol y centro operativo.",
+              "Un director de hotel en Palma de Mallorca o un jefe de planta puede consultar en lenguaje natural qué contratas tienen acceso autorizado mañana o qué partes de mantenimiento superaron las horas presupuestadas este mes, recibiendo respuestas exactas respaldadas únicamente por los datos que su perfil tiene permiso para visualizar."
+            ],
+            "bullets": [
+              "Control granular de permisos por rol, departamento y ubicación geográfica o centro de explotación.",
+              "Cero alucinaciones operativas: respuestas ancladas a documentos validados y registros reales de tu ERP/PMS.",
+              "Auditoría integral de consultas e interacciones para cumplir con normativas de protección de datos y gobierno corporativo."
+            ]
+          }
+        ]
+      },
+      "en": {
+        "title": "Contractor Compliance (CAE) & Work Orders with AI: Operational Validation and Data Governance in Your ERP or PMS",
+        "excerpt": "Learn how to centralize, validate, and govern contractor compliance documentation and field work orders by connecting Kairós IA and Kaito to any corporate ERP, PMS, or CRM.",
+        "coverAlt": "Kairós IA platform validating contractor compliance documents and work orders connected to ERP and PMS systems",
+        "readingTime": "7 min read",
+        "sections": [
+          {
+            "heading": "The hidden operational bottleneck: disconnected compliance files and work orders",
+            "paragraphs": [
+              "In asset-heavy and service-intensive industries—such as hotel chains in Mallorca, industrial groups, facility management, and logistics—daily third-party contractor operations generate a critical volume of regulatory and operational paperwork.",
+              "On one hand, Business Activity Coordination (CAE) and health-and-safety compliance require verifying social security certificates, liability insurance, medical fitness, and safety training before granting site access. On the other hand, once maintenance or service tasks are completed, paper, PDF, or photo-based work orders remain trapped in email inboxes without matching purchase orders in the core management system."
+            ],
+            "bullets": [
+              "Legal and operational exposure caused by expired compliance certificates or slow manual reviews.",
+              "Vendor billing disputes due to unverified work orders that are never cross-checked against service contracts.",
+              "Information silos dividing health & safety, maintenance, procurement, and finance teams."
+            ]
+          },
+          {
+            "heading": "What an AI data governance and document validation platform actually automates",
+            "paragraphs": [
+              "True digitalization goes far beyond running basic OCR over a PDF file. With an enterprise platform for document centralization and operational validation like Kairós IA, every compliance certificate or field work order goes through an auditable workflow of semantic extraction and business-rule verification.",
+              "The platform ingests documents from vendor portals, email channels, or mobile devices on-site, normalizes critical entities (contractor tax ID, assigned technician, validity dates, logged hours, spare parts used, and cost center), and validates consistency against official master data."
+            ],
+            "bullets": [
+              "Automated verification of expiration dates, signatures, stamps, and technician authorization per site.",
+              "Structured digitalization of handwritten or digital work orders with direct allocation of labor hours and materials.",
+              "Proactive expiration alerts and preventive blocking of non-compliant operational work orders."
+            ]
+          },
+          {
+            "heading": "Vendor-agnostic integration with any corporate ERP, PMS, or CRM",
+            "paragraphs": [
+              "The most common mistake when adopting standalone document-reading tools is creating yet another data silo. For automation to deliver measurable ROI and operational control, validated data must flow bidirectionally across the organization's existing tech stack.",
+              "Kairós IA acts as an agnostic data governance layer that connects via standard APIs to any corporate ERP, hotel PMS, or CRM on the market. When a maintenance work order is validated alongside the technician's active compliance status, the platform updates the service order and prepares pre-reconciliation ahead of incoming supplier invoices."
+            ],
+            "bullets": [
+              "Agnostic synchronization with any ERP, PMS, or CRM without forcing costly migrations of core transactional systems.",
+              "Cross-matching across master agreements, contractor compliance status, executed work orders, and vendor invoices.",
+              "End-to-end document lifecycle traceability with an immutable audit log of validation rules and approvals."
+            ]
+          },
+          {
+            "heading": "Enterprise AI governance with Kaito: role-based access, site permissions, and traceability",
+            "paragraphs": [
+              "Once technical and compliance documentation is centralized and structured within Kairós IA, Kaito—our enterprise AI governance agent—unlocks secure operational intelligence. Instead of exposing sensitive worker records or vendor rates to an uncontrolled chatbot, Kaito enforces strict role-based and site-level permissions.",
+              "A hotel general manager in Palma de Mallorca or a plant director can ask in natural language which subcontractors are cleared for site entry tomorrow or which maintenance work orders exceeded budgeted hours this month, receiving verified answers strictly scoped to their authorized data domain."
+            ],
+            "bullets": [
+              "Granular access control segmented by role, department, and property or operational facility.",
+              "Grounded enterprise responses anchored exclusively to validated documents and live ERP/PMS records.",
+              "Full auditability of every AI query and data access event to ensure regulatory and corporate compliance."
+            ]
+          }
+        ]
+      }
+    }
+  },
+  {
     "slug": "gestion-inteligente-contratos-proveedores-ia-soberania-datos-erp",
     "publishedAt": "2026-12-07",
     "published": true,
