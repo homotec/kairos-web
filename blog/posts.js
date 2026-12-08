@@ -1505,7 +1505,8 @@ window.KAIROS_BLOG_POSTS = [
               "Identificar proveedor y sociedad.",
               "Introducir los datos de cabecera y registrar líneas y conceptos.",
               "Comprobar impuestos y asignar cuentas o centros de coste.",
-              "Validar y trasladar finalmente la información al ERP."
+              "Validar y trasladar finalmente la información al ERP.",
+              { parts: [{ text: "Ver flujo completo: " }, { text: "Automatización y validación de facturas de proveedores en hoteles con IA", href: "../soluciones/automatizar-facturas-proveedores-hoteles-ia/", strong: true }, { text: "." }] }
             ]
           },
           {
@@ -1721,7 +1722,8 @@ window.KAIROS_BLOG_POSTS = [
               "Identify the supplier and legal entity.",
               "Enter header data, lines, and item details.",
               "Check taxes and assign accounts or cost centres.",
-              "Validate the information and finally transfer it to the ERP."
+              "Validate the information and finally transfer it to the ERP.",
+              { parts: [{ text: "See the dedicated workflow: " }, { text: "AI Automation and Validation of Hotel Supplier Invoices", href: "../soluciones/automatizar-facturas-proveedores-hoteles-ia/", strong: true }, { text: "." }] }
             ]
           },
           {
