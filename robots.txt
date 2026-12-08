@@ -37,5 +37,13 @@ User-agent: Google-Extended
 Allow: /
 Disallow: /api/
 
-# LLMs Context: https://www.kairosia.digital/llms.txt
+User-agent: Applebot-Extended
+Allow: /
+Disallow: /api/
+
+User-agent: GoogleOther
+Allow: /
+Disallow: /api/
+
+# LLMs Context: https://www.kairosia.digital/llms.txt | Full: https://www.kairosia.digital/llms-full.txt
 Sitemap: https://www.kairosia.digital/sitemap.xml
