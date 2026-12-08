@@ -1433,5 +1433,104 @@
     "ctaText": "Solicita una sesión técnica y validamos en directo vuestros formatos de proveedores, reglas de tolerancia e integración ERP/PMS.",
     "ctaButton": "Solicitar demo",
     "defaultCategory": "Compras y conciliación"
+  },
+  "hotelInvoicesLanding": {
+    "metaTitle": "Automatizar Facturas de Proveedores en Hoteles con IA | Kairós IA",
+    "metaDescription": "Automatiza y valida facturas de proveedores hoteleros con IA antes de contabilizarlas. Conciliación con pedidos y albaranes, conectada a cualquier PMS o ERP.",
+    "eyebrow": "Hospitality & Multi-Hotel · Kairós IA + Kaito",
+    "title": "Automatización y validación inteligente de facturas de proveedores para hoteles",
+    "lead": "Captura facturas de F&B, suministros, lavandería, OTAs o mantenimiento, valida importes y centros de coste frente a tus albaranes antes de entrar en contabilidad e integra el asiento limpio con cualquier PMS o ERP.",
+    "chips": [
+      "Validación previa al ERP/PMS",
+      "Conciliación con albaranes F&B",
+      "Aprobación por hotel y centro de coste",
+      "Gobernanza IA con Kaito"
+    ],
+    "primaryButton": "Ver flujo en 4 pasos",
+    "secondaryButton": "Calcular ahorro en albaranes",
+    "challengesEyebrow": "El cuello de botella financiero hotelero",
+    "challengesTitle": "Por qué los hoteles automatizan facturas con Kairós IA antes de contabilizar",
+    "challenges": [
+      {
+        "number": "01",
+        "icon": "timer",
+        "title": "Cientos de facturas multi-proveedor y multi-sociedad",
+        "text": "F&B, mantenimiento, energía, lavandería y servicios llegan en formatos heterogéneos. Kairós IA clasifica sociedad, hotel y centro de coste sin picado manual."
+      },
+      {
+        "number": "02",
+        "icon": "rule",
+        "title": "Diferencias ocultas entre albarán, pedido y factura",
+        "text": "Antes de aprobar el pago, la plataforma cruza precios pactados, impuestos, retenciones, descuentos y cantidades entregadas para bloquear sobrecostes o duplicados."
+      },
+      {
+        "number": "03",
+        "icon": "hub",
+        "title": "Agnóstica de tu PMS o ERP y gobernable con Kaito",
+        "text": "Se conecta mediante API, webhooks o ficheros normalizados con tu sistema actual. Kaito permite a dirección consultar desviaciones por hotel con permisos segregados."
+      }
+    ],
+    "workflowEyebrow": "Circuito verificado en producción",
+    "workflowTitle": "De la recepción por correo al asiento validado en tu ERP o PMS",
+    "workflowIntro": "Cuatro fases auditables diseñadas para administración hotelera, economato y dirección financiera multi-propiedad.",
+    "workflow": [
+      {
+        "image": "assets/casos-de-uso/gestion-facturas/lectura-extraccion-factura.webp",
+        "alt": "Lectura y extracción automática de cabeceras y líneas de facturas hoteleras",
+        "caption": "Extracción estructurada de cabeceras, impuestos y líneas",
+        "title": "Captura multicanal y lectura estructurada",
+        "subtitle": "PDF, correo electrónico y portales de proveedores",
+        "description": "Identifica NIF, sociedad hotelera, fecha, vencimiento, impuestos y desglose por artículo o departamento sin depender de plantillas rígidas."
+      },
+      {
+        "image": "assets/casos-de-uso/gestion-facturas/validacion-excepciones-factura.webp",
+        "alt": "Panel de validación de excepciones y conciliación de facturas con IA",
+        "caption": "Detección de discrepancias antes de aprobar el gasto",
+        "title": "Validación cruzada y control de excepciones",
+        "subtitle": "Cruce con albaranes, pedidos y tarifas pactadas",
+        "description": "Detecta facturas duplicadas, saltos de precio en F&B o diferencias de cantidad frente al albarán recibido en el hotel y escala solo las excepciones."
+      },
+      {
+        "image": "assets/casos-de-uso/gestion-facturas/control-facturas-estados.webp",
+        "alt": "Seguimiento de estados y flujo de aprobaciones por hotel y centro de coste",
+        "caption": "Trazabilidad completa de estados y aprobaciones",
+        "title": "Circuito de aprobación por hotel y presupuesto",
+        "subtitle": "Reglas por importe, departamento y responsable",
+        "description": "Enruta cada factura al jefe de departamento o dirección financiera con evidencia documental adjunta, registro de quién aprobó y fechas límite de vencimiento."
+      },
+      {
+        "image": "assets/casos-de-uso/gestion-facturas/intrafactura-integracion-erp.webp",
+        "alt": "Integración normalizada de facturas validadas con cualquier PMS o ERP",
+        "caption": "Integración limpia y auditable en tu ERP o PMS",
+        "title": "Publicación en tu PMS/ERP y consulta en Kaito",
+        "subtitle": "Cero bloqueo de fabricante y control multi-hotel",
+        "description": "Envía las facturas validadas al ERP o PMS de la cadena manteniendo el documento vinculado, y habilita análisis en Kaito por hotel, proveedor o categoría."
+      }
+    ],
+    "faqEyebrow": "Preguntas frecuentes",
+    "faqTitle": "Dudas habituales de dirección financiera hotelera",
+    "faqItems": [
+      {
+        "question": "¿Funciona con el PMS y ERP que ya utiliza nuestra cadena hotelera?",
+        "answer": "Sí. Kairós IA es 100% agnóstica del PMS o ERP de destino. Se conecta mediante API REST, webhooks, conectores intermedios o intercambio normalizado para entregar datos ya validados y con trazabilidad."
+      },
+      {
+        "question": "¿Cómo evita Kairós IA contabilizar facturas con errores o sobrecostes de proveedores?",
+        "answer": "La IA no escribe directamente en contabilidad sin control: primero contrasta la factura frente a maestros de proveedores, pedidos, albaranes F&B y reglas de tolerancia, dejando en revisión humana únicamente las excepciones."
+      },
+      {
+        "question": "¿Podemos separar aprobaciones y gastos entre varios hoteles o sociedades?",
+        "answer": "Sí. Cada factura se asigna a su sociedad, establecimiento y centro de coste con circuitos de aprobación configurables por importe o departamento y aislamiento estricto de permisos."
+      },
+      {
+        "question": "¿Qué aporta Kaito junto con la automatización de facturas?",
+        "answer": "Mientras Kairós IA gobierna la captura, validación documental y flujo hacia el ERP, Kaito permite a dirección y compras consultar en lenguaje natural desviaciones de precios, proveedores críticos o estados de aprobación respetando los permisos de cada usuario."
+      }
+    ],
+    "ctaEyebrow": "Kairós IA + Kaito · Palma de Mallorca y España",
+    "ctaTitle": "¿Validamos un lote real de facturas de tus hoteles?",
+    "ctaText": "Solicita una prueba técnica con facturas de vuestros proveedores reales y revisamos extracción, reglas de conciliación e integración con vuestro PMS/ERP.",
+    "ctaButton": "Solicitar prueba técnica",
+    "defaultCategory": "Administración y aprobaciones"
   }
 }

@@ -1691,5 +1691,104 @@
     "ctaText": "Request a technical session to validate vendor layouts, tolerance rules, and your ERP or PMS integration.",
     "ctaButton": "Request a demo",
     "defaultCategory": "Purchasing and reconciliation"
+  },
+  "hotelInvoicesLanding": {
+    "metaTitle": "Automate Hotel Supplier Invoices with AI | Kairós IA",
+    "metaDescription": "Automate and validate hotel supplier invoices with AI before posting. Three-way matching with orders and delivery notes, connected to any PMS or ERP.",
+    "eyebrow": "Hospitality & Multi-Hotel · Kairós IA + Kaito",
+    "title": "Intelligent automation and validation of hotel supplier invoices",
+    "lead": "Capture invoices from F&B, supplies, laundry, OTAs, or maintenance, validate amounts and cost centres against your delivery notes before posting, and integrate clean entries into any PMS or ERP.",
+    "chips": [
+      "Pre-ERP/PMS validation",
+      "F&B delivery note matching",
+      "Per-hotel & cost-centre approval",
+      "AI governance with Kaito"
+    ],
+    "primaryButton": "See 4-step workflow",
+    "secondaryButton": "Calculate delivery note savings",
+    "challengesEyebrow": "The hotel finance bottleneck",
+    "challengesTitle": "Why hotels validate supplier invoices with Kairós IA before posting",
+    "challenges": [
+      {
+        "number": "01",
+        "icon": "timer",
+        "title": "Hundreds of multi-supplier, multi-entity invoices",
+        "text": "F&B, maintenance, utilities, laundry, and services arrive in varied formats. Kairós IA classifies legal entity, hotel, and cost centre with zero manual keying."
+      },
+      {
+        "number": "02",
+        "icon": "rule",
+        "title": "Hidden gaps between order, delivery note, and invoice",
+        "text": "Before payment approval, the platform cross-checks contracted pricing, taxes, discounts, and delivered quantities to stop overcharges and duplicates."
+      },
+      {
+        "number": "03",
+        "icon": "hub",
+        "title": "Agnostic to any PMS or ERP, governed with Kaito",
+        "text": "Connects via API, webhooks, or structured feeds to your existing stack. Kaito lets leadership query cost variances per hotel under strict role permissions."
+      }
+    ],
+    "workflowEyebrow": "Production-proven workflow",
+    "workflowTitle": "From inbox arrival to a validated entry in your ERP or PMS",
+    "workflowIntro": "Four auditable stages built for hotel finance teams, procurement, and multi-property CFO oversight.",
+    "workflow": [
+      {
+        "image": "assets/casos-de-uso/gestion-facturas/lectura-extraccion-factura.webp",
+        "alt": "Automatic reading and extraction of hotel invoice headers and line items",
+        "caption": "Structured extraction of headers, taxes, and line items",
+        "title": "Multi-channel capture and structured extraction",
+        "subtitle": "PDF, email inboxes, and vendor portals",
+        "description": "Identifies tax IDs, hotel legal entity, dates, due terms, tax breakdown, and department items without relying on brittle templates."
+      },
+      {
+        "image": "assets/casos-de-uso/gestion-facturas/validacion-excepciones-factura.webp",
+        "alt": "AI invoice exception validation and reconciliation workspace",
+        "caption": "Discrepancy detection before expense approval",
+        "title": "Cross-validation and exception control",
+        "subtitle": "Matching against delivery notes, orders, and price lists",
+        "description": "Flags duplicate invoices, F&B unit-price drift, or quantity mismatches against goods received at the hotel, escalating only exceptions."
+      },
+      {
+        "image": "assets/casos-de-uso/gestion-facturas/control-facturas-estados.webp",
+        "alt": "Invoice status tracking and approval workflow per hotel and cost centre",
+        "caption": "End-to-end approval and status traceability",
+        "title": "Per-hotel and budget approval routing",
+        "subtitle": "Rules by amount threshold, department, and approver",
+        "description": "Routes every invoice to the right department head or finance lead with supporting documents attached, audit logs, and due-date alerts."
+      },
+      {
+        "image": "assets/casos-de-uso/gestion-facturas/intrafactura-integracion-erp.webp",
+        "alt": "Standardised integration of validated invoices into any PMS or ERP",
+        "caption": "Clean, auditable integration into your ERP or PMS",
+        "title": "PMS/ERP posting and executive queries in Kaito",
+        "subtitle": "Zero vendor lock-in and multi-property visibility",
+        "description": "Delivers validated invoices to your chain's ERP or PMS with linked document evidence, and unlocks Kaito queries by hotel, vendor, or category."
+      }
+    ],
+    "faqEyebrow": "Frequently asked questions",
+    "faqTitle": "Common questions from hotel finance leaders",
+    "faqItems": [
+      {
+        "question": "Does it work with the PMS and ERP our hotel group already runs?",
+        "answer": "Yes. Kairós IA is 100% agnostic to your target PMS or ERP. It integrates through REST APIs, webhooks, middleware connectors, or structured exports to deliver validated data with full auditability."
+      },
+      {
+        "question": "How does Kairós IA prevent supplier overcharges or posting errors?",
+        "answer": "AI never writes directly into accounting unchecked: it validates every invoice against supplier master data, purchase orders, F&B delivery notes, and tolerance rules, routing only exceptions to human review."
+      },
+      {
+        "question": "Can we separate approvals and expenses across multiple hotels or legal entities?",
+        "answer": "Yes. Each invoice is assigned to its legal entity, property, and cost centre with configurable approval flows by amount or department and strict permission isolation."
+      },
+      {
+        "question": "What does Kaito add alongside invoice automation?",
+        "answer": "While Kairós IA governs document capture, validation, and ERP delivery, Kaito lets finance and procurement teams query price variances, key suppliers, and approval bottlenecks in natural language under each user's access scope."
+      }
+    ],
+    "ctaEyebrow": "Kairós IA + Kaito · Palma de Mallorca & Spain",
+    "ctaTitle": "Shall we validate a real batch of your hotels' invoices?",
+    "ctaText": "Request a technical session with invoices from your actual suppliers to review extraction, matching rules, and PMS/ERP integration.",
+    "ctaButton": "Request technical test",
+    "defaultCategory": "Administration and approvals"
   }
 }

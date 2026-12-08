@@ -1063,6 +1063,7 @@ function main() {
             <h2>${escapeHtml(h.ctaTitle)}</h2>
             <p class="cta-copy">${escapeHtml(h.ctaText)}</p>
             <p style="margin-top:10px;"><a class="use-case-link" href="${p}/soluciones/digitalizacion-automatica-albaranes-ia/"><span>${escapeHtml(lang === "en" ? "Estimate savings with our AI Delivery Note Simulator" : "Calcula el ahorro con el Simulador de Albaranes con IA")}</span>${icon("arrow_forward")}</a></p>
+            <p style="margin-top:6px;"><a class="use-case-link" href="${p}/soluciones/automatizar-facturas-proveedores-hoteles-ia/"><span>${escapeHtml(lang === "en" ? "Explore Hotel Supplier Invoice Automation" : "Ver Automatización de Facturas para Hoteles")}</span>${icon("arrow_forward")}</a></p>
           </div>
           <a class="btn" href="${p}/contacto.html">${icon("arrow_forward")}${escapeHtml(h.ctaButton)}</a>
         </div>
@@ -1313,8 +1314,109 @@ function main() {
             <span class="eyebrow">${escapeHtml(d.ctaEyebrow)}</span>
             <h2>${escapeHtml(d.ctaTitle)}</h2>
             <p class="cta-copy">${escapeHtml(d.ctaText)}</p>
+            <p style="margin-top:10px;"><a class="use-case-link" href="${p}/soluciones/automatizar-facturas-proveedores-hoteles-ia/"><span>${escapeHtml(lang === "en" ? "Need hotel supplier invoice matching? See Hospitality solution" : "¿Gestionas hoteles? Descubre la Automatización de Facturas Hoteleras")}</span>${icon("arrow_forward")}</a></p>
           </div>
           <a class="btn" href="${p}/contacto.html">${icon("arrow_forward")}${escapeHtml(d.ctaButton)}</a>
+        </div>
+      </section>
+    </main>`;
+  }
+
+  function renderHotelInvoicesMain(lang, texts) {
+    const f = texts.hotelInvoicesLanding || {};
+    const p = langPrefix(lang);
+    return `<main data-page="hotel-invoices-landing">
+      <section class="cap-hero contact-hero">
+        <div class="container contact-layout">
+          <div class="section-head">
+            <span class="eyebrow">${escapeHtml(f.eyebrow)}</span>
+            <h1>${escapeHtml(f.title)}</h1>
+            <p class="lead">${escapeHtml(f.lead)}</p>
+            ${Array.isArray(f.chips) && f.chips.length ? `<div class="chip-row">${chipList(f.chips)}</div>` : ""}
+            <div class="button-row">
+              <a class="btn" href="#flujo-facturas-hoteles">${icon("receipt_long")}${escapeHtml(f.primaryButton)}</a>
+              <a class="btn secondary" href="${p}/soluciones/digitalizacion-automatica-albaranes-ia/">${icon("query_stats")}${escapeHtml(f.secondaryButton)}</a>
+            </div>
+          </div>
+          <div id="demo-facturas-hoteles">
+            ${renderDemoFormCard(lang, texts, "privacy-consent-facturas-hoteles", f.defaultCategory || "")}
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="container">
+          <div class="section-head">
+            <span class="eyebrow">${escapeHtml(f.challengesEyebrow)}</span>
+            <h2>${escapeHtml(f.challengesTitle)}</h2>
+          </div>
+          <div class="use-case-grid">
+            ${(f.challenges || []).map((item) => `
+              <article class="use-case-card">
+                <span class="num">${escapeHtml(item.number)}</span>
+                <div class="use-case-icon">${icon(item.icon || "verified_user")}</div>
+                <h3>${escapeHtml(item.title)}</h3>
+                <p class="use-case-microclaim">${escapeHtml(item.text)}</p>
+              </article>
+            `).join("")}
+          </div>
+        </div>
+      </section>
+
+      <section id="flujo-facturas-hoteles" class="section-tight use-case-gallery-section">
+        <div class="container">
+          <div class="section-head">
+            <span class="eyebrow">${escapeHtml(f.workflowEyebrow)}</span>
+            <h2>${escapeHtml(f.workflowTitle)}</h2>
+            <p class="section-copy use-cases-intro-copy">${escapeHtml(f.workflowIntro)}</p>
+          </div>
+          <div class="case-gallery-grid">
+            ${(f.workflow || []).map((step, index) => `
+              <article class="case-gallery-card">
+                <figure class="case-gallery-visual">
+                  <img src="${assetUrl(step.image)}" alt="${escapeHtml(step.alt || step.title)}" loading="lazy">
+                  <figcaption>${escapeHtml(step.caption || step.title)}</figcaption>
+                </figure>
+                <div class="case-gallery-copy">
+                  <span class="num">${String(index + 1).padStart(2, "0")}</span>
+                  <h3>${escapeHtml(step.title)}</h3>
+                  <p class="case-gallery-subtitle">${escapeHtml(step.subtitle)}</p>
+                  <p>${escapeHtml(step.description)}</p>
+                </div>
+              </article>
+            `).join("")}
+          </div>
+        </div>
+      </section>
+
+      ${Array.isArray(f.faqItems) && f.faqItems.length ? `
+        <section id="preguntas-frecuentes-facturas-hoteles" class="section home-resources-section">
+          <div class="container">
+            <div class="section-head home-faq-head">
+              <span class="eyebrow">${escapeHtml(f.faqEyebrow || "FAQ")}</span>
+              <h2>${escapeHtml(f.faqTitle || "")}</h2>
+            </div>
+            <div class="home-faq-list">
+              ${f.faqItems.map((item, idx) => `
+                <details class="home-faq-item"${idx === 0 ? " open" : ""}>
+                  <summary>${escapeHtml(item.question)}</summary>
+                  <p>${escapeHtml(item.answer)}</p>
+                </details>
+              `).join("")}
+            </div>
+          </div>
+        </section>
+      ` : ""}
+
+      <section class="section-tight">
+        <div class="container cta-band">
+          <div>
+            <span class="eyebrow">${escapeHtml(f.ctaEyebrow)}</span>
+            <h2>${escapeHtml(f.ctaTitle)}</h2>
+            <p class="cta-copy">${escapeHtml(f.ctaText)}</p>
+            <p style="margin-top:10px;"><a class="use-case-link" href="${p}/soluciones/inteligencia-artificial-hoteles-mallorca/"><span>${escapeHtml(lang === "en" ? "See full AI suite for hotels in Mallorca & Spain" : "Ver solución completa de IA para hoteles en Mallorca y España")}</span>${icon("arrow_forward")}</a></p>
+          </div>
+          <a class="btn" href="${p}/contacto.html">${icon("arrow_forward")}${escapeHtml(f.ctaButton)}</a>
         </div>
       </section>
     </main>`;
@@ -2031,6 +2133,57 @@ function main() {
         title: d.metaTitle,
         description: d.metaDescription,
         mainHtml: renderDeliveryNotesMain(lang, texts),
+        jsonLd: {
+          "@context": "https://schema.org",
+          "@graph": graph
+        }
+      };
+    }
+  });
+
+  // 4e. Vertical Hotel BOFU Landing: Supplier Invoices
+  emitBilingualPage({
+    subPath: "soluciones/automatizar-facturas-proveedores-hoteles-ia/",
+    distRel: "soluciones/automatizar-facturas-proveedores-hoteles-ia/index.html",
+    priority: "0.9",
+    ogImage: `${SITE_ORIGIN}/assets/blog/ia-back-office-hotelero/gestion-inteligente-facturas.webp`,
+    buildForLang: (lang, texts) => {
+      const f = texts.hotelInvoicesLanding || {};
+      const faqEntities = (f.faqItems || []).map((item) => ({
+        "@type": "Question",
+        "name": item.question,
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": item.answer
+        }
+      }));
+      const graph = [
+        {
+          "@type": "SoftwareApplication",
+          "name": "Kairós IA",
+          "applicationCategory": "BusinessApplication",
+          "operatingSystem": "Web",
+          "url": canonicalUrl(lang, "soluciones/automatizar-facturas-proveedores-hoteles-ia/"),
+          "inLanguage": lang,
+          "description": f.metaDescription,
+          "provider": { "@id": `${SITE_ORIGIN}/#organization` },
+          "areaServed": [
+            { "@type": "City", "name": "Palma de Mallorca" },
+            { "@type": "AdministrativeArea", "name": "Illes Balears" },
+            { "@type": "Country", "name": "España" }
+          ]
+        }
+      ];
+      if (faqEntities.length) {
+        graph.push({
+          "@type": "FAQPage",
+          "mainEntity": faqEntities
+        });
+      }
+      return {
+        title: f.metaTitle,
+        description: f.metaDescription,
+        mainHtml: renderHotelInvoicesMain(lang, texts),
         jsonLd: {
           "@context": "https://schema.org",
           "@graph": graph
