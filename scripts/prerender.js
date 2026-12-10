@@ -8,7 +8,7 @@ const vm = require("vm");
 const ROOT = path.resolve(__dirname, "..");
 const DIST = path.join(ROOT, "dist");
 const SITE_ORIGIN = "https://www.kairosia.digital";
-const BUILD_VERSION = "20261207-puzzle-egg";
+const BUILD_VERSION = "20261210-cro-contacto";
 const DEFAULT_OG_IMAGE = `${SITE_ORIGIN}/assets/og-kairos.jpg`;
 // Add verified official external profile URLs (LinkedIn, Turistec, ParcBit, Crunchbase, GBP) when active.
 const OFFICIAL_SAME_AS = [
@@ -628,7 +628,7 @@ function main() {
             <h1>${escapeHtml(k.title)}</h1>
             <p class="lead">${escapeHtml(k.lead)}</p>
             <div class="button-row">
-              <a class="btn" href="${p}/contacto.html">${icon("calendar_month")}${escapeHtml(k.primaryButton)}</a>
+              <a class="btn" href="${p}/contacto.html?producto=kaito">${icon("calendar_month")}${escapeHtml(k.primaryButton)}</a>
               <a class="btn secondary" href="${p}/#que-hace-kaito">${icon("arrow_back")}${escapeHtml(texts.home.secondaryButton)}</a>
             </div>
           </div>
@@ -817,7 +817,7 @@ function main() {
             <h2>${escapeHtml(k.ctaTitle)}</h2>
             <p class="cta-copy">${escapeHtml(k.ctaText)}</p>
           </div>
-          <a class="btn" href="${p}/contacto.html">${icon("arrow_forward")}${escapeHtml(k.ctaButton)}</a>
+          <a class="btn" href="${p}/contacto.html?producto=kaito">${icon("arrow_forward")}${escapeHtml(k.ctaButton)}</a>
         </div>
       </section>
     </main>`;
@@ -950,16 +950,117 @@ function main() {
   }
 
   function renderContactMain(lang, texts) {
-    const c = texts.contact;
+    const c = texts.contact || {};
+    const cf = c.croForm || {};
+    const formLabels = uiOf(lang).form;
+    const p = langPrefix(lang);
+    const products = Array.isArray(cf.products) ? cf.products : [];
+    const trustItems = Array.isArray(c.trustItems) ? c.trustItems : [];
+    const formatProductValue = (prod) => (prod.sub ? `${prod.label} (${prod.sub})` : prod.label);
+    const defaultProduct = products.find((item) => item.key === "ambos") || products[0] || { key: "ambos", label: "Kairós IA + Kaito", sub: "" };
+    const defaultProductVal = formatProductValue(defaultProduct);
+
     return `<main data-page="contact">
       <section class="cap-hero contact-hero">
         <div class="container contact-layout">
-          <div class="section-head">
-            <span class="eyebrow">${escapeHtml(c.eyebrow)}</span>
-            <h1>${escapeHtml(c.title)}</h1>
-            <p class="lead">${escapeHtml(c.lead)}</p>
+          <div class="contact-copy-col">
+            <div class="section-head">
+              <span class="eyebrow">${escapeHtml(c.eyebrow)}</span>
+              <h1>${escapeHtml(c.title)}</h1>
+              <p class="lead">${escapeHtml(c.lead)}</p>
+            </div>
+            ${trustItems.length ? `
+              <div class="contact-trust-block">
+                <p class="contact-trust-heading">${escapeHtml(c.trustTitle || "")}</p>
+                <ul class="contact-trust-list">
+                  ${trustItems.map((item) => `
+                    <li class="contact-trust-item">
+                      <span class="contact-trust-icon">${icon(item.icon || "verified_user")}</span>
+                      <div>
+                        <strong>${escapeHtml(item.title)}</strong>
+                        <p>${escapeHtml(item.text)}</p>
+                      </div>
+                    </li>
+                  `).join("")}
+                </ul>
+              </div>
+            ` : ""}
+            <div class="contact-direct-strip">
+              <span class="contact-direct-title">${escapeHtml(c.directTitle || "")}</span>
+              <div class="contact-direct-links">
+                <a class="contact-direct-link" href="mailto:info@kairosia.digital" data-track-cta="contact_email">${icon("mail")}<span>info@kairosia.digital</span></a>
+                <a class="contact-direct-link" href="tel:+34695420273" data-track-cta="contact_phone_1">${icon("call")}<span>+34 695 420 273</span></a>
+                <a class="contact-direct-link" href="tel:+34619920747" data-track-cta="contact_phone_2">${icon("call")}<span>+34 619 920 747</span></a>
+              </div>
+              <p class="contact-direct-location">${escapeHtml(c.directLocation || "")}</p>
+            </div>
           </div>
-          ${renderDemoFormCard(lang, texts, "privacy-consent")}
+
+          <aside class="demo-form-card tech-card cro-demo-card">
+            <span class="corner-b"></span><span class="corner-c"></span>
+            <div class="form-head">
+              <div>
+                <span class="eyebrow">${escapeHtml(cf.eyebrow || formLabels.eyebrow)}</span>
+                <h2>${escapeHtml(cf.title || formLabels.title)}</h2>
+                <p>${escapeHtml(cf.ref || formLabels.ref)}</p>
+              </div>
+              <span class="form-dots" aria-hidden="true">•••</span>
+            </div>
+            <form class="demo-form" data-demo-form data-msg-sending="${escapeHtml(formLabels.sending)}" data-msg-status="${escapeHtml(formLabels.status)}" data-msg-error="${escapeHtml(formLabels.error)}">
+              <div class="hp-field" aria-hidden="true"><label>Website<input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
+              <input type="hidden" name="producto" value="${escapeHtml(defaultProductVal)}">
+              ${products.length ? `
+                <div class="product-selector" data-product-selector>
+                  <span class="product-selector-label">${escapeHtml(cf.productLabel || "")}</span>
+                  <div class="product-selector-grid">
+                    ${products.map((prod) => {
+                      const val = formatProductValue(prod);
+                      const isActive = prod.key === defaultProduct.key;
+                      return `<button type="button" class="product-pill${isActive ? " is-active" : ""}" data-product-choice="${escapeHtml(prod.key)}" data-product-value="${escapeHtml(val)}" aria-pressed="${isActive ? "true" : "false"}">
+                        <strong>${escapeHtml(prod.label)}</strong>
+                        <span>${escapeHtml(prod.sub || "")}</span>
+                      </button>`;
+                    }).join("")}
+                  </div>
+                </div>
+              ` : ""}
+              <div class="form-grid">
+                <label>
+                  <span>${escapeHtml(cf.nameLabel || formLabels.name)} <strong>*</strong></span>
+                  <input type="text" name="nombre" autocomplete="name" placeholder="${escapeHtml(cf.namePlaceholder || formLabels.namePlaceholder)}" required>
+                </label>
+                <label>
+                  <span>${escapeHtml(cf.emailLabel || formLabels.email)} <strong>*</strong></span>
+                  <input type="email" name="email" autocomplete="email" placeholder="${escapeHtml(cf.emailPlaceholder || formLabels.emailPlaceholder)}" required>
+                </label>
+              </div>
+              <div class="form-grid">
+                <label>
+                  <span>${escapeHtml(cf.companyLabel || formLabels.company)}</span>
+                  <input type="text" name="empresa" autocomplete="organization" placeholder="${escapeHtml(cf.companyPlaceholder || formLabels.companyPlaceholder)}">
+                </label>
+                <label>
+                  <span>${escapeHtml(cf.processLabel || formLabels.category)}</span>
+                  <select name="categoria">
+                    ${(cf.processOptions || formLabels.options || []).map((option) => `<option>${escapeHtml(option)}</option>`).join("")}
+                  </select>
+                </label>
+              </div>
+              <details class="cro-optional-note">
+                <summary>${escapeHtml(cf.optionalSummary || formLabels.message)}</summary>
+                <textarea name="mensaje" rows="3" placeholder="${escapeHtml(cf.messagePlaceholder || formLabels.messagePlaceholder)}"></textarea>
+              </details>
+              <div class="form-footer">
+                <div class="privacy-check">
+                  <input id="privacy-consent" type="checkbox" name="privacidad" required>
+                  <span><label for="privacy-consent">${escapeHtml(formLabels.privacy)}</label> <a href="${p}/privacidad.html">${escapeHtml(formLabels.privacyLinkText)}</a>.</span>
+                </div>
+                <button class="btn submit-btn cro-submit-btn" type="submit">${icon("calendar_month")}${escapeHtml(cf.submitButton || formLabels.submit)}</button>
+              </div>
+              ${cf.reassurance ? `<p class="form-reassurance">${escapeHtml(cf.reassurance)}</p>` : ""}
+              <p class="form-status" data-form-status role="status" aria-live="polite"></p>
+            </form>
+          </aside>
         </div>
       </section>
 
@@ -1930,7 +2031,7 @@ function main() {
     priority: "0.8",
     buildForLang: (lang, texts) => ({
       title: texts.contact.metaTitle,
-      description: texts.contact.lead,
+      description: texts.contact.metaDescription || texts.contact.lead,
       mainHtml: renderContactMain(lang, texts)
     })
   });

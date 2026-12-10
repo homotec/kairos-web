@@ -53,6 +53,7 @@ module.exports = async (req, res) => {
   const name = String(body.name || '').trim();
   const email = String(body.email || '').trim();
   const company = String(body.company || '').trim();
+  const product = String(body.product || '').trim().slice(0, 120);
   const category = String(body.category || '').trim();
   const message = String(body.message || '').trim();
 
@@ -125,6 +126,7 @@ module.exports = async (req, res) => {
           <p><strong>Nombre:</strong> ${escapeHtml(name)}</p>
           <p><strong>Email:</strong> ${escapeHtml(email)}</p>
           <p><strong>Empresa:</strong> ${escapeHtml(company || 'No especificada')}</p>
+          <p><strong>Producto de interés:</strong> ${escapeHtml(product || 'No especificado')}</p>
           <p><strong>Categoría:</strong> ${escapeHtml(category || 'No especificada')}</p>
           <p><strong>Mensaje:</strong> ${escapeHtml(message || 'Sin mensaje')}</p>
         `,
@@ -155,7 +157,7 @@ module.exports = async (req, res) => {
             utm_medium: String(body.utm_medium || '').slice(0, 120),
             utm_campaign: String(body.utm_campaign || '').slice(0, 120),
             lead_company: company.slice(0, 160),
-            lead_category: category.slice(0, 120),
+            lead_category: [product, category].filter(Boolean).join(' · ').slice(0, 120),
             country_code: String(req.headers?.['x-vercel-ip-country'] || '').slice(0, 8),
             token: collectToken
           }),

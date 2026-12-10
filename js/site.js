@@ -2156,6 +2156,33 @@ function initDemoForm() {
   if (!form || form.dataset.ready === "true") return;
   form.dataset.ready = "true";
 
+  const productHidden = form.querySelector('input[name="producto"]');
+  const productButtons = Array.from(form.querySelectorAll("[data-product-choice]"));
+  const selectProductChoice = (choiceKey) => {
+    const normalized = choiceKey === "both" || choiceKey === "all" ? "ambos" : choiceKey;
+    const match = productButtons.find((btn) => btn.dataset.productChoice === normalized);
+    if (!match) return;
+    productButtons.forEach((btn) => {
+      const active = btn === match;
+      btn.classList.toggle("is-active", active);
+      btn.setAttribute("aria-pressed", active ? "true" : "false");
+    });
+    if (productHidden) {
+      productHidden.value = match.dataset.productValue || normalized;
+    }
+  };
+
+  if (productButtons.length) {
+    productButtons.forEach((btn) => {
+      btn.addEventListener("click", () => selectProductChoice(btn.dataset.productChoice || ""));
+    });
+    const initParams = new URLSearchParams(window.location.search || "");
+    const requestedProduct = (initParams.get("producto") || initParams.get("product") || "").trim().toLowerCase();
+    if (requestedProduct) {
+      selectProductChoice(requestedProduct);
+    }
+  }
+
   form.addEventListener("submit", async (event) => {
     event.preventDefault();
     const status = form.querySelector("[data-form-status]");
@@ -2177,6 +2204,7 @@ function initDemoForm() {
           name: data.get("nombre"),
           email: data.get("email"),
           company: data.get("empresa"),
+          product: data.get("producto") || "",
           category: data.get("categoria"),
           message: data.get("mensaje"),
           website: data.get("website") || "",
@@ -2194,7 +2222,9 @@ function initDemoForm() {
       }
 
       if (status) status.textContent = msgStatus;
+      const activeChoice = form.querySelector("[data-product-choice].is-active")?.dataset.productChoice;
       form.reset();
+      if (activeChoice) selectProductChoice(activeChoice);
     } catch (error) {
       if (status) {
         status.textContent = msgError;
@@ -2634,7 +2664,7 @@ function initImpactSimulator() {
           .replace("{exceptions}", fmt.format(stats.annualExceptions));
       }
       if (typeof window.kairosTrackEvent === "function") {
-        window.kairosTrackEvent("simulator_cta", { path: location.pathname });
+        window.kairosTrackEvent("cta_click", { path: location.pathname, title: "simulator_cta" });
       }
       const target = document.getElementById("demo-albaranes") || form;
       if (target) {

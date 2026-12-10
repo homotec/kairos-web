@@ -2049,3 +2049,213 @@ p {
     grid-template-columns: 1fr;
   }
 }
+
+/* Misión 17 · CRO /contacto.html */
+.contact-copy-col {
+  display: grid;
+  gap: 24px;
+}
+
+.contact-trust-block {
+  display: grid;
+  gap: 14px;
+  padding-top: 8px;
+}
+
+.contact-trust-heading {
+  margin: 0;
+  color: var(--ink);
+  font-family: "JetBrains Mono", ui-monospace, monospace;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.contact-trust-list {
+  display: grid;
+  gap: 14px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.contact-trust-item {
+  display: grid;
+  grid-template-columns: 38px minmax(0, 1fr);
+  gap: 14px;
+  align-items: start;
+  padding: 14px 16px;
+  border: 1px solid var(--line);
+  background: rgba(255, 255, 255, 0.78);
+}
+
+.contact-trust-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  background: rgba(37, 99, 235, 0.08);
+  color: var(--accent-strong);
+}
+
+.contact-trust-item strong {
+  display: block;
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.contact-trust-item p {
+  margin: 4px 0 0;
+  color: var(--muted);
+  font-size: 13.5px;
+  line-height: 1.5;
+}
+
+.contact-direct-strip {
+  display: grid;
+  gap: 8px;
+  padding-top: 16px;
+  border-top: 1px solid var(--line);
+}
+
+.contact-direct-title {
+  color: var(--muted);
+  font-family: "JetBrains Mono", ui-monospace, monospace;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.contact-direct-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 18px;
+}
+
+.contact-direct-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--navy);
+  font-size: 13.5px;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.contact-direct-link:hover {
+  color: var(--accent-strong);
+  text-decoration: underline;
+}
+
+.contact-direct-location {
+  margin: 0;
+  color: var(--muted);
+  font-size: 12.5px;
+}
+
+.product-selector {
+  display: grid;
+  gap: 10px;
+}
+
+.product-selector-label {
+  color: var(--ink);
+  font-family: "JetBrains Mono", ui-monospace, monospace;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.product-selector-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.product-pill {
+  display: grid;
+  gap: 3px;
+  padding: 11px 12px;
+  border: 1px solid var(--line-strong);
+  border-radius: 0;
+  background: rgba(248, 250, 252, 0.9);
+  color: var(--ink);
+  text-align: left;
+  cursor: pointer;
+  transition: border-color 150ms ease, background 150ms ease, box-shadow 150ms ease;
+}
+
+.product-pill strong {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.product-pill span {
+  font-size: 11px;
+  line-height: 1.3;
+  color: var(--muted);
+}
+
+.product-pill:hover {
+  border-color: var(--accent-strong);
+}
+
+.product-pill.is-active {
+  border-color: var(--accent-strong);
+  background: rgba(37, 99, 235, 0.08);
+  box-shadow: inset 0 0 0 1px var(--accent-strong);
+}
+
+.product-pill.is-active strong {
+  color: var(--accent-strong);
+}
+
+.cro-optional-note {
+  border: 1px dashed var(--line-strong);
+  padding: 10px 14px;
+  background: rgba(248, 250, 252, 0.6);
+}
+
+.cro-optional-note summary {
+  cursor: pointer;
+  color: var(--navy);
+  font-family: "JetBrains Mono", ui-monospace, monospace;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+}
+
+.cro-optional-note textarea {
+  margin-top: 10px;
+  min-height: 82px;
+}
+
+.cro-demo-card .form-footer {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 14px;
+}
+
+.cro-submit-btn {
+  width: 100%;
+  justify-content: center;
+}
+
+.form-reassurance {
+  margin: -6px 0 0;
+  text-align: center;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.45;
+}
+
+@media (max-width: 720px) {
+  .product-selector-grid {
+    grid-template-columns: 1fr;
+  }
+}
