@@ -755,7 +755,7 @@ const DEFAULT_TEXTS = {
     "governanceText": "Tecnología con propósito. Inteligencia con responsabilidad.",
     "finalText": "Diseñamos Kairós para que las organizaciones puedan avanzar hacia el nuevo paradigma de la inteligencia artificial de forma progresiva, flexible y alineada con sus propias necesidades.",
     "finalButton": "Solicitar una demo",
-    "heroImage": "assets/ethics/ethic-7-explanation.webp",
+    "heroImage": "assets/ethics/ethic-7-explanation-v2-es.webp",
     "heroImageZoom": "1",
     "heroImageOffsetX": "0px",
     "heroImageOffsetY": "0px",
@@ -2579,7 +2579,7 @@ async function loadTextsFromTxt() {
   try {
     const textFile = currentTextFile();
     const isLocalDev = isLocalDevEnvironment();
-    const query = isLocalDev ? `ts=${Date.now()}` : "v=20261210-kaito-ethics-about";
+    const query = isLocalDev ? `ts=${Date.now()}` : "v=20261210-ethics-hero-v2";
     const fetchOptions = isLocalDev ? { cache: "no-store" } : {};
     const response = await fetch(`${rootPath()}/${textFile}?${query}`, fetchOptions);
     if (!response.ok) throw new Error(`No se pudo leer ${textFile} (${response.status})`);
