@@ -1273,7 +1273,97 @@
     "ctaTitle": "¿Vemos cómo encaja en los procesos de tu cadena hotelera?",
     "ctaText": "Solicita una sesión práctica con un flujo real de facturas, albaranes o reporting multi-hotel.",
     "ctaButton": "Solicitar demo",
-    "defaultCategory": "Administración y aprobaciones"
+    "defaultCategory": "Administración y aprobaciones",
+    "impactBand": [
+      {
+        "icon": "receipt_long",
+        "label": "Facturas y albaranes línea a línea",
+        "text": "Validación automática contra pedidos y tarifas antes de pasar a contabilidad en tu ERP o PMS."
+      },
+      {
+        "icon": "verified_user",
+        "label": "Gobierno por centro y hotel",
+        "text": "Control de acceso por establecimiento, departamento y rol con Kaito y trazabilidad completa."
+      },
+      {
+        "icon": "hub",
+        "label": "Integración agnóstica",
+        "text": "Despliegue sobre el PMS, ERP y gestor documental que ya utiliza tu cadena sin reemplazar sistemas core."
+      }
+    ],
+    "architecture": {
+      "eyebrow": "Arquitectura en 2 capas para hospitality",
+      "title": "Cómo trabajan juntos Kairós IA y Kaito en un grupo hotelero",
+      "subtitle": "Primero se normaliza y valida la documentación operativa antes de contabilizar; después se habilita el acceso conversacional gobernado por hotel y rol.",
+      "steps": [
+        {
+          "step": "01",
+          "layer": "Kairós IA · Ingesta",
+          "title": "Ingesta y centralización documental",
+          "text": "Captura multicanal de facturas, albaranes F&B, pedidos y contratos por sociedad y establecimiento."
+        },
+        {
+          "step": "02",
+          "layer": "Kairós IA · Validación",
+          "title": "Reglas, tarifas y conciliación",
+          "text": "Contrasta precios pactados, bloquea duplicados o desviaciones y enruta solo excepciones antes del PMS o ERP."
+        },
+        {
+          "step": "03",
+          "layer": "Kaito · Gobierno IA",
+          "title": "Consultas directivas por hotel",
+          "text": "Dirección financiera y directores de hotel consultan desviaciones y estados con permisos segregados por propiedad y área."
+        }
+      ]
+    },
+    "inlineForm": {
+      "eyebrow": "Demo para hoteles · 20 minutos",
+      "title": "Diagnóstico operativo gratuito de 20 min para tu back-office hotelero",
+      "ref": "3 campos · Respuesta < 24h desde Palma",
+      "nameCompanyLabel": "Nombre y empresa hotelera",
+      "nameCompanyPlaceholder": "Ej. Laura Gómez · Grupo Hotelero Balear",
+      "emailLabel": "Email corporativo",
+      "emailPlaceholder": "nombre@cadenahotelera.com",
+      "processLabel": "Proceso prioritario",
+      "processOptions": [
+        "Facturas de proveedores",
+        "Albaranes y compras",
+        "Conciliación multi-hotel",
+        "Agente Kaito para dirección"
+      ],
+      "submitButton": "Reservar diagnóstico operativo",
+      "reassurance": "Sin compromiso. Revisamos un flujo real conectado a tu PMS/ERP actual con soporte directo desde Palma de Mallorca.",
+      "footerEyebrow": "Siguiente paso sin fricción",
+      "footerTitle": "Solicita tu diagnóstico operativo de 20 minutos",
+      "footerSubtitle": "Probamos Kairós IA y Kaito sobre facturas, albaranes F&B o consultas multi-hotel reales de tu grupo."
+    },
+    "decisionLinks": {
+      "eyebrow": "Profundiza según tu rol financiero o IT",
+      "title": "Recursos técnicos y verticales para validar la decisión",
+      "items": [
+        {
+          "tag": "Finanzas · Facturas",
+          "title": "Automatizar facturas de proveedores en hoteles",
+          "description": "Flujo completo desde correo y OCR hasta conciliación con pedidos, aprobaciones por hotel e integración PMS/ERP.",
+          "subPath": "soluciones/automatizar-facturas-proveedores-hoteles-ia/",
+          "trackId": "hotel_decision_invoices"
+        },
+        {
+          "tag": "Compras · F&B",
+          "title": "Digitalización de albaranes y calculadora de ahorro",
+          "description": "Captura de albaranes en papel o foto móvil y simulador interactivo de horas y ahorro anual por establecimiento.",
+          "subPath": "soluciones/digitalizacion-automatica-albaranes-ia/",
+          "trackId": "hotel_decision_delivery_notes"
+        },
+        {
+          "tag": "IT · Seguridad y RGPD",
+          "title": "Arquitectura responsable Ethics by Design",
+          "description": "Segregación por sociedad/hotel, supervisión humana por excepción y trazabilidad auditable de cada acción.",
+          "subPath": "ethic-by-design.html",
+          "trackId": "hotel_decision_ethics"
+        }
+      ]
+    }
   },
   "mallorcaAgentsLanding": {
     "metaTitle": "Agentes de IA para Empresas en Mallorca | Kaito y Kairós IA",
