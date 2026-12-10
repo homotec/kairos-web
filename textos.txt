@@ -947,7 +947,7 @@
     "governanceText": "Tecnología con propósito. Inteligencia con responsabilidad.",
     "finalText": "Diseñamos Kairós para que las organizaciones puedan avanzar hacia el nuevo paradigma de la inteligencia artificial de forma progresiva, flexible y alineada con sus propias necesidades.",
     "finalButton": "Solicitar una demo",
-    "heroImage": "assets/ethics/ethic-7-explanation-v2-es.webp",
+    "heroImage": "assets/ethics/ethic-7-explanation-v3-es.webp",
     "heroImageZoom": "1",
     "heroImageOffsetX": "0px",
     "heroImageOffsetY": "0px",

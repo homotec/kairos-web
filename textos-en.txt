@@ -950,7 +950,7 @@
     "governanceText": "Technology with purpose. Intelligence with responsibility.",
     "finalText": "We designed Kairós to help organizations move toward the new AI paradigm progressively and flexibly, in a way that aligns with their own needs.",
     "finalButton": "Request a demo",
-    "heroImage": "assets/ethics/ethic-7-explanation-v2-en.webp",
+    "heroImage": "assets/ethics/ethic-7-explanation-v3-en.webp",
     "heroImageZoom": "1",
     "heroImageOffsetX": "0px",
     "heroImageOffsetY": "0px",
