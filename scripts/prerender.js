@@ -8,7 +8,7 @@ const vm = require("vm");
 const ROOT = path.resolve(__dirname, "..");
 const DIST = path.join(ROOT, "dist");
 const SITE_ORIGIN = "https://www.kairosia.digital";
-const BUILD_VERSION = "20261210-cro-hoteles";
+const BUILD_VERSION = "20261210-home-ctr";
 const DEFAULT_OG_IMAGE = `${SITE_ORIGIN}/assets/og-kairos.jpg`;
 // Add verified official external profile URLs (LinkedIn, Turistec, ParcBit, Crunchbase, GBP) when active.
 const OFFICIAL_SAME_AS = [
@@ -491,8 +491,8 @@ function main() {
             <p class="lead">${emphasizeBrands(h.heroLead)}</p>
             ${h.heroExample ? `<p class="lead hero-example"><strong><em>“${escapeHtml(h.heroExample)}${h.heroExampleEmphasis ? ` ${escapeHtml(h.heroExampleEmphasis)}` : ""}”</em></strong></p>` : ""}
             <div class="button-row">
-              <a class="btn" href="#que-es-kairos">${icon("database")}${escapeHtml(h.primaryButton)}</a>
-              <a class="btn secondary" href="#que-hace-kaito">${icon("psychology")}${escapeHtml(h.secondaryButton)}</a>
+              <a class="btn" href="${p}/contacto.html?origen=home-hero" data-track-cta="home_hero_demo">${icon("calendar_month")}${escapeHtml(h.primaryButton)}</a>
+              <a class="btn secondary" href="${p}/soluciones/inteligencia-artificial-hoteles-mallorca/" data-track-cta="home_hero_hotels">${icon("arrow_forward")}${escapeHtml(h.secondaryButton)}</a>
             </div>
           </div>
           <div class="hero-visual" aria-label="${escapeHtml(ui.aria.heroVisual)}">
@@ -508,6 +508,25 @@ function main() {
           </div>
         </div>
       </section>
+
+      ${Array.isArray(h.dualCards) && h.dualCards.length ? `
+        <section id="propuesta-dual" class="section-tight home-dual-section">
+          <div class="container">
+            <div class="home-dual-grid">
+              ${h.dualCards.map((card, idx) => `
+                <article class="home-dual-card${idx === 1 ? " home-dual-card--kaito" : ""}">
+                  <span class="home-dual-badge">${escapeHtml(card.badge)}</span>
+                  <h2>${escapeHtml(card.title)}</h2>
+                  <p>${escapeHtml(card.text)}</p>
+                  <a class="use-case-link" href="${p}/${escapeHtml(card.subPath)}" data-track-cta="${escapeHtml(card.trackId || "home_dual")}">
+                    <span>${escapeHtml(card.cta)}</span>${icon("arrow_forward")}
+                  </a>
+                </article>
+              `).join("")}
+            </div>
+          </div>
+        </section>
+      ` : ""}
 
       <section id="que-es-kairos" class="section">
         <div class="container">

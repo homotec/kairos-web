@@ -7,18 +7,36 @@
     "Para ajustar la imagen del hero de Ethics by Design, cambia heroImageZoom, heroImageOffsetX, heroImageOffsetY y heroImagePadding."
   ],
   "home": {
-    "metaTitle": "Kairós IA y Kaito | Gobierno del Dato y de la IA Empresarial",
-    "metaDescription": "Gobierno del dato con Kairós IA y gobierno de la IA empresarial con Kaito. Conecta documentos y cualquier ERP o PMS desde Palma de Mallorca y España.",
+    "metaTitle": "Kairós IA | Gobierno del Dato y Agente Kaito para tu ERP/PMS",
+    "metaDescription": "Kairós IA en Palma de Mallorca: plataforma de gobierno del dato, validación documental y agente Kaito con trazabilidad conectado a cualquier ERP, PMS o CRM.",
     "heroEyebrow": "Gobierno del dato (Kairós) + Gobierno de la IA (Kaito) · Palma de Mallorca",
-    "heroTitleLine1": "Kairós gobierna tus datos. Kaito gobierna la IA que accede a ellos.",
-    "heroTitleLine2": "",
+    "heroTitleLine1": "Kairós IA: Gobierno del dato, automatización operativa y agente de IA empresarial",
+    "heroTitleLine2": "conectados a tu ERP, PMS o CRM",
     "heroStatement": "",
-    "heroLead": "Dos productos complementarios para empresas y grupos hoteleros de Mallorca, Baleares y España. Kairós IA centraliza documentos, valida operaciones y gobierna la información de cualquier ERP, PMS o aplicación corporativa. Kaito es el agente empresarial que controla quién, cómo y con qué permisos consulta y actúa con IA sobre esos datos.",
+    "heroLead": "Tecnología desarrollada en Palma de Mallorca en dos productos complementarios: Kairós IA centraliza y valida documentos y procesos operativos; Kaito permite a cada equipo consultar y operar con IA bajo permisos por rol y centro con trazabilidad total.",
     "heroExample": "Pregúntale a Kaito cómo evoluciona la producción, pídele un informe de compras por proveedor o solicita que cruce información entre distintas aplicaciones. Ahora puedes controlar las distintas áreas de negocio desde una plataforma 100 % segura y transversal, utilizando lenguaje natural.",
     "heroExampleEmphasis": "",
     "heroVideoCta": "Dale al play y descubre, en menos de dos minutos, qué hacen Kairós IA y Kaito por tu empresa.",
-    "primaryButton": "Ver qué hace Kairós",
-    "secondaryButton": "Ver qué hace Kaito",
+    "primaryButton": "Solicitar demo con tus procesos",
+    "secondaryButton": "Ver solución para hoteles en Mallorca",
+    "dualCards": [
+      {
+        "badge": "Producto 1 · Gobierno del dato",
+        "title": "Kairós IA",
+        "text": "Centraliza, valida y concilia facturas, albaranes, contratos y documentación operativa antes de integrarlos de forma agnóstica en cualquier ERP, PMS o CRM.",
+        "cta": "Explorar Kairós IA",
+        "subPath": "casos-de-uso/centralizacion-documental-datos/",
+        "trackId": "home_dual_kairos"
+      },
+      {
+        "badge": "Producto 2 · Gobierno de la IA",
+        "title": "Kaito",
+        "text": "Agente empresarial conectado sobre tus datos validados para consultar indicadores, detectar desviaciones y automatizar alertas con permisos por rol y centro.",
+        "cta": "Explorar Kaito",
+        "subPath": "kaito/",
+        "trackId": "home_dual_kaito"
+      }
+    ],
     "hudOneLabel": "Comprende",
     "hudOneTitle": "Documentos y otros Datos",
     "hudOneItems": [

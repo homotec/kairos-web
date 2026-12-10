@@ -2183,7 +2183,8 @@ function initDemoForm() {
       const status = form.querySelector("[data-form-status]");
       const submit = form.querySelector('button[type="submit"]');
       const data = new FormData(form);
-      const originTag = String(data.get("origen") || "").trim();
+      const searchParams = new URLSearchParams(window.location.search || "");
+      const originTag = String(data.get("origen") || searchParams.get("origen") || searchParams.get("origin") || "").trim();
       const msgSending = form.dataset.msgSending || uiText().form.sending;
       const msgStatus = form.dataset.msgStatus || uiText().form.status;
       const msgError = form.dataset.msgError || uiText().form.error;
@@ -2199,7 +2200,6 @@ function initDemoForm() {
       if (submit) submit.disabled = true;
 
       try {
-        const searchParams = new URLSearchParams(window.location.search || "");
         const response = await fetch(`${rootPath()}/api/contact`, {
           method: "POST",
           headers: { "Content-Type": "application/json" },
