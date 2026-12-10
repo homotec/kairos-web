@@ -138,7 +138,7 @@
     "metaTitle": "Kaito | Enterprise AI Agent for ERP, PMS & CRM",
     "metaDescription": "Enterprise AI agent connected to any ERP, PMS, or CRM over Kairós IA governed data. Role-based permissions, auditable traceability, and full AI control.",
     "eyebrow": "Product 2 · Enterprise AI governance",
-    "title": "Kaito: enterprise AI agent connected to your ERP, PMS, or CRM under control",
+    "title": "Kaito: your enterprise AI agent connected to your ERP, PMS, or CRM, with control and security.",
     "lead": "Query your data, prepare executive reports, and schedule automated follow-ups from a single conversation. Kaito governs AI access across documents and systems connected to Kairós IA with role-based permissions and full traceability.",
     "heroVideoAlt": "Corporate video of Kaito, the artificial intelligence business agent connected to Kairós IA.",
     "heroVideoCta": "Press play and discover, in under two minutes, how Kaito turns your data into answers, reports and automated tasks.",
@@ -897,38 +897,32 @@
       {
         "icon": "verified_user",
         "title": "Human control",
-        "text": "Review and approval whenever the process requires it.",
-        "image": "assets/ethics/ethic-1.webp"
+        "text": "Review and approval whenever the process requires it."
       },
       {
         "icon": "history",
         "title": "Traceability",
-        "text": "Tracking of documents, data, statuses, and actions.",
-        "image": "assets/ethics/ethic-2.webp"
+        "text": "Tracking of documents, data, statuses, and actions."
       },
       {
         "icon": "groups",
         "title": "People first",
-        "text": "Technology designed to enhance teams' ability to work and make decisions.",
-        "image": "assets/ethics/ethic-3.webp"
+        "text": "Technology designed to enhance teams' ability to work and make decisions."
       },
       {
         "icon": "rule",
         "title": "Explicit rules",
-        "text": "Automation based on criteria defined by the organization.",
-        "image": "assets/ethics/ethic-4.webp"
+        "text": "Automation based on criteria defined by the organization."
       },
       {
         "icon": "hub",
         "title": "Technology flexibility",
-        "text": "Kairós integrates with your existing ecosystem and can work with different technologies and AI engines.",
-        "image": "assets/ethics/ethic-5.webp"
+        "text": "Kairós integrates with your existing ecosystem and can work with different technologies and AI engines."
       },
       {
         "icon": "visibility",
         "title": "Understandable AI",
-        "text": "Users maintain visibility into the information and how the process works.",
-        "image": "assets/ethics/ethic-6.webp"
+        "text": "Users maintain visibility into the information and how the process works."
       }
     ],
     "middleTitle": "Understands. Acts. Informs.",
@@ -1327,7 +1321,7 @@
     "metaTitle": "About Us | Kairós IA",
     "eyebrow": "About Us",
     "title": "Technology, business expertise, and development capabilities working together.",
-    "lead": "Serra-Tech Europe and Homotec Servicios Informáticos SLU have been working together for some time under a Joint Venture model, combining business expertise, technological know-how, and development capabilities to create joint solutions.\n\nOne of the main spin-offs resulting from this collaboration is Kairós IA, the first back-office business AI agent designed to adapt to the processes, applications, and real operational needs of each organization.",
+    "lead": "Serra-Tech Europe and Homotec Servicios Informáticos SLU have been collaborating for some time under a Joint Venture model, combining experience, business expertise, and technological capabilities to develop joint solutions. This collaboration has given rise to one of our main spin-offs: Kairós IA and Kaito, the first intelligent platform to combine document and data centralization, process automation, and an integrated enterprise AI agent under a model that guarantees data governance, information access control, and artificial intelligence governance.",
     "cards": [
       {
         "number": "01",

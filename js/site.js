@@ -97,7 +97,7 @@ const DEFAULT_TEXTS = {
     "metaTitle": "Kaito | El agente empresarial de Kairós IA",
     "metaDescription": "Consulta datos, prepara informes y programa tareas automatizadas con Kaito, el agente empresarial conectado a la plataforma Kairós IA.",
     "eyebrow": "Agente empresarial de inteligencia artificial",
-    "title": "Kaito, el agente empresarial de Kairós IA",
+    "title": "Kaito: tu agente de IA empresarial conectado a tu ERP, PMS o CRM, con control y seguridad.",
     "lead": "Pregunta por tus datos, prepara informes y programa tareas automatizadas desde una conversación. Kaito trabaja con la información de tu organización a través del Conector Inteligente de Kairós IA.",
     "heroVideoAlt": "Vídeo corporativo de Kaito, el agente empresarial de inteligencia artificial conectado a Kairós IA.",
     "heroVideoCta": "Dale al play y descubre, en menos de dos minutos, cómo Kaito convierte tus datos en respuestas, informes y tareas automatizadas.",
@@ -720,38 +720,32 @@ const DEFAULT_TEXTS = {
       {
         "icon": "verified_user",
         "title": "Control humano",
-        "text": "Revisión y aprobación cuando el proceso lo requiere.",
-        "image": "assets/ethics/ethic-1.webp"
+        "text": "Revisión y aprobación cuando el proceso lo requiere."
       },
       {
         "icon": "history",
         "title": "Trazabilidad",
-        "text": "Seguimiento de documentos, datos, estados y acciones.",
-        "image": "assets/ethics/ethic-2.webp"
+        "text": "Seguimiento de documentos, datos, estados y acciones."
       },
       {
         "icon": "groups",
         "title": "Personas primero",
-        "text": "Tecnología diseñada para aumentar la capacidad de trabajo y decisión de los equipos.",
-        "image": "assets/ethics/ethic-3.webp"
+        "text": "Tecnología diseñada para aumentar la capacidad de trabajo y decisión de los equipos."
       },
       {
         "icon": "rule",
         "title": "Reglas explícitas",
-        "text": "Automatización basada en criterios definidos por la organización.",
-        "image": "assets/ethics/ethic-4.webp"
+        "text": "Automatización basada en criterios definidos por la organización."
       },
       {
         "icon": "hub",
         "title": "Flexibilidad tecnológica",
-        "text": "Kairós se integra con el ecosistema existente y permite trabajar con diferentes tecnologías y motores de IA.",
-        "image": "assets/ethics/ethic-5.webp"
+        "text": "Kairós se integra con el ecosistema existente y permite trabajar con diferentes tecnologías y motores de IA."
       },
       {
         "icon": "visibility",
         "title": "IA comprensible",
-        "text": "El usuario mantiene visibilidad sobre la información y el funcionamiento del proceso.",
-        "image": "assets/ethics/ethic-6.webp"
+        "text": "El usuario mantiene visibilidad sobre la información y el funcionamiento del proceso."
       }
     ],
     "middleTitle": "Comprende. Actúa. Informa.",
@@ -1095,7 +1089,7 @@ const DEFAULT_ABOUT = {
   metaTitle: "¿Quiénes somos? | Kairós IA",
   eyebrow: "Quiénes somos",
   title: "Tecnología, conocimiento de negocio y capacidad de desarrollo trabajando juntos.",
-  lead: "Serra-Tech Europe y Homotec Servicios Informáticos SLU llevamos tiempo colaborando bajo un modelo de Joint Venture, uniendo experiencia, conocimiento de negocio y capacidad tecnológica para desarrollar soluciones conjuntas. Fruto de esta colaboración nace una de nuestras principales spin-off: Kairós IA, el primer agente empresarial de back office diseñado para adaptarse a los procesos, aplicaciones y necesidades reales de cada negocio.",
+  lead: "Serra-Tech Europe y Homotec Servicios Informáticos SLU llevamos tiempo colaborando bajo un modelo de Joint Venture, uniendo experiencia, conocimiento de negocio y capacidad tecnológica para desarrollar soluciones conjuntas. Fruto de esta colaboración nace una de nuestras principales spin-off: Kairós IA y Kaito: la primera plataforma inteligente que combina la centralización de documentos y datos, la automatización de procesos y un agente de IA empresarial integrado, bajo un modelo que garantiza la gobernanza del dato, el control de acceso a la información y la gobernanza de la inteligencia artificial.",
   cards: [
     {
       number: "01",
@@ -2585,7 +2579,7 @@ async function loadTextsFromTxt() {
   try {
     const textFile = currentTextFile();
     const isLocalDev = isLocalDevEnvironment();
-    const query = isLocalDev ? `ts=${Date.now()}` : "v=20261202-phase2";
+    const query = isLocalDev ? `ts=${Date.now()}` : "v=20261210-kaito-ethics-about";
     const fetchOptions = isLocalDev ? { cache: "no-store" } : {};
     const response = await fetch(`${rootPath()}/${textFile}?${query}`, fetchOptions);
     if (!response.ok) throw new Error(`No se pudo leer ${textFile} (${response.status})`);

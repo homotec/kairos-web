@@ -138,7 +138,7 @@
     "metaTitle": "Kaito | Agente IA Empresarial para ERP, PMS y CRM",
     "metaDescription": "Agente de IA empresarial conectado a cualquier ERP, PMS o CRM sobre los datos gobernados en Kairós IA. Permisos por rol, trazabilidad auditable y control.",
     "eyebrow": "Producto 2 · Gobierno de la IA empresarial",
-    "title": "Kaito: agente de IA empresarial conectado a tu ERP, PMS o CRM bajo control",
+    "title": "Kaito: tu agente de IA empresarial conectado a tu ERP, PMS o CRM, con control y seguridad.",
     "lead": "Pregunta por tus datos, genera informes ejecutivos y programa seguimientos automáticos desde una conversación. Kaito gobierna el acceso de la IA sobre los documentos y sistemas conectados a Kairós IA, con permisos por rol y trazabilidad completa.",
     "heroVideoAlt": "Vídeo corporativo de Kaito, el agente empresarial de inteligencia artificial conectado a Kairós IA.",
     "heroVideoCta": "Dale al play y descubre, en menos de dos minutos, cómo Kaito convierte tus datos en respuestas, informes y tareas automatizadas.",
@@ -894,38 +894,32 @@
       {
         "icon": "verified_user",
         "title": "Control humano",
-        "text": "Revisión y aprobación cuando el proceso lo requiere.",
-        "image": "assets/ethics/ethic-1.webp"
+        "text": "Revisión y aprobación cuando el proceso lo requiere."
       },
       {
         "icon": "history",
         "title": "Trazabilidad",
-        "text": "Seguimiento de documentos, datos, estados y acciones.",
-        "image": "assets/ethics/ethic-2.webp"
+        "text": "Seguimiento de documentos, datos, estados y acciones."
       },
       {
         "icon": "groups",
         "title": "Personas primero",
-        "text": "Tecnología diseñada para aumentar la capacidad de trabajo y decisión de los equipos.",
-        "image": "assets/ethics/ethic-3.webp"
+        "text": "Tecnología diseñada para aumentar la capacidad de trabajo y decisión de los equipos."
       },
       {
         "icon": "rule",
         "title": "Reglas explícitas",
-        "text": "Automatización basada en criterios definidos por la organización.",
-        "image": "assets/ethics/ethic-4.webp"
+        "text": "Automatización basada en criterios definidos por la organización."
       },
       {
         "icon": "hub",
         "title": "Flexibilidad tecnológica",
-        "text": "Kairós se integra con el ecosistema existente y permite trabajar con diferentes tecnologías y motores de IA.",
-        "image": "assets/ethics/ethic-5.webp"
+        "text": "Kairós se integra con el ecosistema existente y permite trabajar con diferentes tecnologías y motores de IA."
       },
       {
         "icon": "visibility",
         "title": "IA comprensible",
-        "text": "El usuario mantiene visibilidad sobre la información y el funcionamiento del proceso.",
-        "image": "assets/ethics/ethic-6.webp"
+        "text": "El usuario mantiene visibilidad sobre la información y el funcionamiento del proceso."
       }
     ],
     "middleTitle": "Comprende. Actúa. Informa.",
