@@ -45,6 +45,19 @@
 
   window.kairosTrackEvent = send;
 
+  document.addEventListener("click", (event) => {
+    const el = event.target?.closest?.('a[href^="mailto:"], a[href^="tel:"], [data-track-cta], a.btn[href*="contacto.html"]');
+    if (!el) return;
+    const href = el.getAttribute("href") || "";
+    let title = el.getAttribute("data-track-cta") || "";
+    if (!title) {
+      if (href.startsWith("mailto:")) title = "contact_email";
+      else if (href.startsWith("tel:")) title = "contact_phone";
+      else title = "cta_to_contact";
+    }
+    send("cta_click", { path: window.location.pathname || "/", title });
+  });
+
   if (document.readyState === "loading") {
     document.addEventListener("DOMContentLoaded", () => send("pageview"), { once: true });
   } else {

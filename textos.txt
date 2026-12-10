@@ -817,10 +817,60 @@
     }
   ],
   "contact": {
-    "metaTitle": "Solicitar demo | Kairós IA",
-    "eyebrow": "Solicitar demo",
-    "title": "Cuéntanos qué necesitas y te mostramos cómo puede ayudarte Kairós.",
-    "lead": "Completa el formulario y prepararemos una reunión orientada a tus documentos, procesos, aplicaciones y necesidades de automatización.",
+    "metaTitle": "Solicitar Demo Operativa de 20 min | Kairós IA y Kaito",
+    "metaDescription": "Reserva una demo operativa de 20 minutos: Kairós IA automatiza y valida tu documentación en cualquier ERP, PMS o CRM, y Kaito gobierna la IA por rol y centro.",
+    "eyebrow": "Diagnóstico operativo · 20 minutos",
+    "title": "Solicita una demo operativa de 20 minutos",
+    "lead": "Comprueba en directo cómo Kairós IA centraliza, valida y automatiza tu documentación conectada a cualquier ERP, PMS o CRM, y cómo Kaito gobierna el acceso con IA por rol y centro con trazabilidad total.",
+    "trustTitle": "Qué verás en la sesión y por qué sin riesgo",
+    "trustItems": [
+      {
+        "icon": "hub",
+        "title": "Integración agnóstica sin migraciones disruptivas",
+        "text": "Conectamos con tu ERP, PMS hotelero o CRM actual sin cambiar tus sistemas transaccionales ni detener la operativa."
+      },
+      {
+        "icon": "verified_user",
+        "title": "Permisos granulares y Ethics by Design",
+        "text": "Control por rol, sociedad, hotel o centro de coste, con trazabilidad completa y validación humana por excepción."
+      },
+      {
+        "icon": "schedule",
+        "title": "Equipo en Palma de Mallorca · Respuesta en < 24h",
+        "text": "Hablas directamente con producto e ingeniería en menos de 24 horas laborables, revisando un flujo real de tu empresa."
+      }
+    ],
+    "directTitle": "¿Prefieres contacto directo?",
+    "directLocation": "Palma de Mallorca · Illes Balears, España",
+    "croForm": {
+      "eyebrow": "Demo personalizada",
+      "title": "Reserva tu sesión de 20 minutos",
+      "ref": "4 campos · Respuesta en < 24h laborables",
+      "productLabel": "¿Qué te interesa ver?",
+      "products": [
+        { "key": "kairos", "label": "Kairós IA", "sub": "Gobierno del dato y documentos" },
+        { "key": "kaito", "label": "Kaito", "sub": "Agente y gobierno de IA" },
+        { "key": "ambos", "label": "Plataforma completa", "sub": "Kairós IA + Kaito" }
+      ],
+      "nameLabel": "Nombre y apellidos",
+      "namePlaceholder": "Tu nombre completo",
+      "emailLabel": "Email corporativo",
+      "emailPlaceholder": "nombre@empresa.com",
+      "companyLabel": "Empresa / Grupo",
+      "companyPlaceholder": "Nombre de la empresa o cadena",
+      "processLabel": "Proceso prioritario",
+      "processOptions": [
+        "Facturas de proveedores",
+        "Albaranes y conciliación",
+        "Contratos y documentación operativa",
+        "Gobierno de IA por rol y centro",
+        "Otro"
+      ],
+      "optionalSummary": "Añadir contexto o volumen aproximado (opcional)",
+      "messagePlaceholder": "Cuéntanos tu ERP/PMS actual o el proceso que quieres validar en la demo...",
+      "submitButton": "Reservar diagnóstico operativo de 20 min",
+      "reassurance": "Sin compromiso ni envíos comerciales masivos. Revisamos un flujo real de tu operación."
+    },
     "cardEyebrow": "Contacto Kairós IA",
     "cardText": "Un asistente empresarial preparado para comprender la información de tu negocio, automatizar procesos y ayudar a tus equipos a trabajar y decidir mejor.",
     "benefitsEyebrow": "Por qué elegir Kairós IA",

@@ -820,10 +820,60 @@
     }
   ],
   "contact": {
-    "metaTitle": "Request a demo | Kairós IA",
-    "eyebrow": "Request a demo",
-    "title": "Tell us what you need and we'll show you how Kairós can help.",
-    "lead": "Complete the form and we'll prepare a meeting focused on your documents, processes, applications, and automation needs.",
+    "metaTitle": "Book a 20-Minute Live Demo | Kairós IA & Kaito",
+    "metaDescription": "Book a 20-minute live demo: see how Kairós IA automates and validates operational documents across any ERP, PMS, or CRM, and how Kaito governs AI per role.",
+    "eyebrow": "Operational review · 20 minutes",
+    "title": "Book a 20-minute live operational demo",
+    "lead": "See live how Kairós IA centralises, validates, and automates your documentation across any ERP, PMS, or CRM, and how Kaito governs AI access by role and centre with full traceability.",
+    "trustTitle": "What you will see in the session and why it is low risk",
+    "trustItems": [
+      {
+        "icon": "hub",
+        "title": "Agnostic integration without disruptive migrations",
+        "text": "We connect with your current ERP, hotel PMS, or CRM without replacing transactional systems or interrupting daily operations."
+      },
+      {
+        "icon": "verified_user",
+        "title": "Granular permissions and Ethics by Design",
+        "text": "Access control by role, legal entity, hotel, or cost centre with complete auditability and human review by exception."
+      },
+      {
+        "icon": "schedule",
+        "title": "Team in Palma de Mallorca · Response under 24h",
+        "text": "You speak directly with product and engineering within one business day, reviewing a real workflow from your company."
+      }
+    ],
+    "directTitle": "Prefer direct contact?",
+    "directLocation": "Palma de Mallorca · Illes Balears, Spain",
+    "croForm": {
+      "eyebrow": "Personalised demo",
+      "title": "Book your 20-minute session",
+      "ref": "4 fields · Response within 24h on business days",
+      "productLabel": "What would you like to see?",
+      "products": [
+        { "key": "kairos", "label": "Kairós IA", "sub": "Data & document governance" },
+        { "key": "kaito", "label": "Kaito", "sub": "Enterprise AI governance agent" },
+        { "key": "ambos", "label": "Full platform", "sub": "Kairós IA + Kaito" }
+      ],
+      "nameLabel": "Full name",
+      "namePlaceholder": "Your full name",
+      "emailLabel": "Work email",
+      "emailPlaceholder": "name@company.com",
+      "companyLabel": "Company / Group",
+      "companyPlaceholder": "Company or hotel group name",
+      "processLabel": "Priority workflow",
+      "processOptions": [
+        "Supplier invoices",
+        "Delivery notes & reconciliation",
+        "Contracts & operational documents",
+        "AI governance by role & centre",
+        "Other"
+      ],
+      "optionalSummary": "Add context or approximate monthly volume (optional)",
+      "messagePlaceholder": "Tell us your current ERP/PMS or the workflow you want to validate in the demo...",
+      "submitButton": "Book 20-min operational review",
+      "reassurance": "No commitment and no mass sales emails. We review a real workflow from your operation."
+    },
     "cardEyebrow": "Kairós IA Contact",
     "cardText": "A business assistant built to understand your business information, automate processes, and help your teams work and make better decisions.",
     "benefitsEyebrow": "Why choose Kairós IA",
