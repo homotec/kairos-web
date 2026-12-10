@@ -8,7 +8,7 @@ const vm = require("vm");
 const ROOT = path.resolve(__dirname, "..");
 const DIST = path.join(ROOT, "dist");
 const SITE_ORIGIN = "https://www.kairosia.digital";
-const BUILD_VERSION = "20261210-home-ctr";
+const BUILD_VERSION = "20261210-home-h1-size-v2";
 const DEFAULT_OG_IMAGE = `${SITE_ORIGIN}/assets/og-kairos.jpg`;
 // Add verified official external profile URLs (LinkedIn, Turistec, ParcBit, Crunchbase, GBP) when active.
 const OFFICIAL_SAME_AS = [
