@@ -8,7 +8,7 @@ const vm = require("vm");
 const ROOT = path.resolve(__dirname, "..");
 const DIST = path.join(ROOT, "dist");
 const SITE_ORIGIN = "https://www.kairosia.digital";
-const BUILD_VERSION = "20261210-cro-contacto";
+const BUILD_VERSION = "20261210-cro-hoteles";
 const DEFAULT_OG_IMAGE = `${SITE_ORIGIN}/assets/og-kairos.jpg`;
 // Add verified official external profile URLs (LinkedIn, Turistec, ParcBit, Crunchbase, GBP) when active.
 const OFFICIAL_SAME_AS = [
@@ -1076,23 +1076,95 @@ function main() {
     </main>`;
   }
 
+  function renderHotelInlineFormCard(lang, texts, h, privacyInputId, originTag, cardTitleOverride = "") {
+    const formLabels = uiOf(lang).form;
+    const inf = h.inlineForm || {};
+    const p = langPrefix(lang);
+    const defaultProduct = lang === "en"
+      ? "Full platform (Kairós IA + Kaito)"
+      : "Plataforma completa (Kairós IA + Kaito)";
+    return `<aside class="demo-form-card tech-card cro-demo-card">
+      <span class="corner-b"></span><span class="corner-c"></span>
+      <div class="form-head">
+        <div>
+          <span class="eyebrow">${escapeHtml(inf.eyebrow || formLabels.eyebrow)}</span>
+          <h2>${escapeHtml(cardTitleOverride || inf.title || formLabels.title)}</h2>
+          <p>${escapeHtml(inf.ref || formLabels.ref)}</p>
+        </div>
+        <span class="form-dots" aria-hidden="true">•••</span>
+      </div>
+      <form class="demo-form" data-demo-form data-msg-sending="${escapeHtml(formLabels.sending)}" data-msg-status="${escapeHtml(formLabels.status)}" data-msg-error="${escapeHtml(formLabels.error)}">
+        <div class="hp-field" aria-hidden="true"><label>Website<input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
+        <input type="hidden" name="producto" value="${escapeHtml(defaultProduct)}">
+        <input type="hidden" name="origen" value="${escapeHtml(originTag)}">
+        <label>
+          <span>${escapeHtml(inf.nameCompanyLabel || formLabels.name)} <strong>*</strong></span>
+          <input type="text" name="nombre" autocomplete="name" placeholder="${escapeHtml(inf.nameCompanyPlaceholder || formLabels.namePlaceholder)}" required>
+        </label>
+        <label>
+          <span>${escapeHtml(inf.emailLabel || formLabels.email)} <strong>*</strong></span>
+          <input type="email" name="email" autocomplete="email" placeholder="${escapeHtml(inf.emailPlaceholder || formLabels.emailPlaceholder)}" required>
+        </label>
+        <label>
+          <span>${escapeHtml(inf.processLabel || formLabels.category)}</span>
+          <select name="categoria">
+            ${(inf.processOptions || formLabels.options || []).map((option) => `<option>${escapeHtml(option)}</option>`).join("")}
+          </select>
+        </label>
+        <div class="form-footer">
+          <div class="privacy-check">
+            <input id="${escapeHtml(privacyInputId)}" type="checkbox" name="privacidad" required>
+            <span><label for="${escapeHtml(privacyInputId)}">${escapeHtml(formLabels.privacy)}</label> <a href="${p}/privacidad.html">${escapeHtml(formLabels.privacyLinkText)}</a>.</span>
+          </div>
+          <button class="btn submit-btn cro-submit-btn" type="submit" data-track-cta="${escapeHtml(originTag)}">${icon("calendar_month")}${escapeHtml(inf.submitButton || formLabels.submit)}</button>
+        </div>
+        ${inf.reassurance ? `<p class="form-reassurance">${escapeHtml(inf.reassurance)}</p>` : ""}
+        <p class="form-status" data-form-status role="status" aria-live="polite"></p>
+      </form>
+    </aside>`;
+  }
+
   function renderHotelLandingMain(lang, texts) {
     const h = texts.hotelLanding || {};
     const p = langPrefix(lang);
+    const impactBand = Array.isArray(h.impactBand) ? h.impactBand : [];
+    const arch = h.architecture || {};
+    const archSteps = Array.isArray(arch.steps) ? arch.steps : [];
+    const inf = h.inlineForm || {};
+    const dec = h.decisionLinks || {};
+    const decItems = Array.isArray(dec.items) ? dec.items : [];
+
     return `<main data-page="hotel-landing">
       <section class="cap-hero contact-hero">
         <div class="container contact-layout">
-          <div class="section-head">
-            <span class="eyebrow">${escapeHtml(h.eyebrow)}</span>
-            <h1>${escapeHtml(h.title)}</h1>
-            <p class="lead">${escapeHtml(h.lead)}</p>
-            ${Array.isArray(h.chips) && h.chips.length ? `<div class="chip-row">${chipList(h.chips)}</div>` : ""}
-            <div class="button-row">
-              <a class="btn" href="#procesos-hoteles">${icon("apps")}${escapeHtml(h.primaryButton)}</a>
-              <a class="btn secondary" href="${p}/blog/ia-back-office-hotelero-6-procesos-automatizables-2026/">${icon("arrow_forward")}${escapeHtml(h.secondaryButton)}</a>
+          <div class="contact-copy-col">
+            <div class="section-head">
+              <span class="eyebrow">${escapeHtml(h.eyebrow)}</span>
+              <h1>${escapeHtml(h.title)}</h1>
+              <p class="lead">${escapeHtml(h.lead)}</p>
+              ${Array.isArray(h.chips) && h.chips.length ? `<div class="chip-row">${chipList(h.chips)}</div>` : ""}
+              <div class="button-row">
+                <a class="btn" href="#procesos-hoteles">${icon("apps")}${escapeHtml(h.primaryButton)}</a>
+                <a class="btn secondary" href="${p}/blog/ia-back-office-hotelero-6-procesos-automatizables-2026/">${icon("arrow_forward")}${escapeHtml(h.secondaryButton)}</a>
+              </div>
             </div>
+            ${impactBand.length ? `
+              <div class="hotel-impact-band">
+                ${impactBand.map((item) => `
+                  <article class="hotel-impact-card">
+                    <span class="contact-trust-icon">${icon(item.icon || "verified_user")}</span>
+                    <div>
+                      <strong>${escapeHtml(item.label)}</strong>
+                      <p>${escapeHtml(item.text)}</p>
+                    </div>
+                  </article>
+                `).join("")}
+              </div>
+            ` : ""}
           </div>
-          ${renderDemoFormCard(lang, texts, "privacy-consent-hoteles", h.defaultCategory || "")}
+          <div id="diagnostico-hoteles-hero">
+            ${renderHotelInlineFormCard(lang, texts, h, "privacy-consent-hoteles", "landing-hoteles-mallorca-hero")}
+          </div>
         </div>
       </section>
 
@@ -1121,6 +1193,30 @@ function main() {
           </div>
         </div>
       </section>
+
+      ${archSteps.length ? `
+        <section id="arquitectura-hotelera" class="section-tight">
+          <div class="container">
+            <div class="section-head">
+              <span class="eyebrow">${escapeHtml(arch.eyebrow || "")}</span>
+              <h2>${escapeHtml(arch.title || "")}</h2>
+              ${arch.subtitle ? `<p class="section-copy">${escapeHtml(arch.subtitle)}</p>` : ""}
+            </div>
+            <div class="hotel-arch-grid">
+              ${archSteps.map((st) => `
+                <article class="hotel-arch-step">
+                  <div class="hotel-arch-top">
+                    <span class="num">${escapeHtml(st.step)}</span>
+                    <span class="hotel-arch-layer">${escapeHtml(st.layer)}</span>
+                  </div>
+                  <h3>${escapeHtml(st.title)}</h3>
+                  <p>${escapeHtml(st.text)}</p>
+                </article>
+              `).join("")}
+            </div>
+          </div>
+        </section>
+      ` : ""}
 
       <section class="section">
         <div class="container">
@@ -1160,16 +1256,38 @@ function main() {
         </section>
       ` : ""}
 
-      <section class="section-tight">
-        <div class="container cta-band">
-          <div>
-            <span class="eyebrow">${escapeHtml(h.ctaEyebrow)}</span>
-            <h2>${escapeHtml(h.ctaTitle)}</h2>
-            <p class="cta-copy">${escapeHtml(h.ctaText)}</p>
-            <p style="margin-top:10px;"><a class="use-case-link" href="${p}/soluciones/digitalizacion-automatica-albaranes-ia/"><span>${escapeHtml(lang === "en" ? "Estimate savings with our AI Delivery Note Simulator" : "Calcula el ahorro con el Simulador de Albaranes con IA")}</span>${icon("arrow_forward")}</a></p>
-            <p style="margin-top:6px;"><a class="use-case-link" href="${p}/soluciones/automatizar-facturas-proveedores-hoteles-ia/"><span>${escapeHtml(lang === "en" ? "Explore Hotel Supplier Invoice Automation" : "Ver Automatización de Facturas para Hoteles")}</span>${icon("arrow_forward")}</a></p>
+      <section id="diagnostico-hoteles-cierre" class="section-tight">
+        <div class="container hotel-closing-layout">
+          <div class="hotel-decision-col">
+            <div class="section-head">
+              <span class="eyebrow">${escapeHtml(dec.eyebrow || h.ctaEyebrow)}</span>
+              <h2>${escapeHtml(dec.title || h.ctaTitle)}</h2>
+              ${inf.footerSubtitle ? `<p class="section-copy">${escapeHtml(inf.footerSubtitle)}</p>` : ""}
+            </div>
+            ${decItems.length ? `
+              <div class="hotel-decision-list">
+                ${decItems.map((item) => `
+                  <a class="hotel-decision-card" href="${p}/${escapeHtml(item.subPath)}" data-track-cta="${escapeHtml(item.trackId || "hotel_decision_link")}">
+                    <div class="hotel-decision-body">
+                      <span class="hotel-decision-tag">${escapeHtml(item.tag)}</span>
+                      <strong>${escapeHtml(item.title)}</strong>
+                      <p>${escapeHtml(item.description)}</p>
+                    </div>
+                    <span class="hotel-decision-arrow">${icon("arrow_forward")}</span>
+                  </a>
+                `).join("")}
+              </div>
+            ` : ""}
+            <div class="contact-direct-strip">
+              <div class="contact-direct-links">
+                <a class="contact-direct-link" href="mailto:info@kairosia.digital" data-track-cta="hotel_email">${icon("mail")}<span>info@kairosia.digital</span></a>
+                <a class="contact-direct-link" href="tel:+34695420273" data-track-cta="hotel_phone_1">${icon("call")}<span>+34 695 420 273</span></a>
+                <a class="contact-direct-link" href="tel:+34619920747" data-track-cta="hotel_phone_2">${icon("call")}<span>+34 619 920 747</span></a>
+              </div>
+              <p class="contact-direct-location">Palma de Mallorca · Illes Balears, España</p>
+            </div>
           </div>
-          <a class="btn" href="${p}/contacto.html">${icon("arrow_forward")}${escapeHtml(h.ctaButton)}</a>
+          ${renderHotelInlineFormCard(lang, texts, h, "privacy-consent-hoteles-cierre", "landing-hoteles-mallorca-cierre", inf.footerTitle || "")}
         </div>
       </section>
     </main>`;

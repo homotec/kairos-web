@@ -1531,7 +1531,97 @@
     "ctaTitle": "Want to see it running on your hotel chain's real documents?",
     "ctaText": "Request a practical demo with supplier invoices, delivery notes, or multi-hotel reporting.",
     "ctaButton": "Request a demo",
-    "defaultCategory": "Administration and approvals"
+    "defaultCategory": "Administration and approvals",
+    "impactBand": [
+      {
+        "icon": "receipt_long",
+        "label": "Line-by-line invoices & delivery notes",
+        "text": "Automated checks against purchase orders and contracted pricing before posting into your ERP or PMS."
+      },
+      {
+        "icon": "verified_user",
+        "label": "Per-hotel & role governance",
+        "text": "Strict access control by property, department, and role with Kaito plus end-to-end traceability."
+      },
+      {
+        "icon": "hub",
+        "label": "PMS & ERP-agnostic deployment",
+        "text": "Runs on top of your existing hotel PMS, finance ERP, and document stack without replacing core software."
+      }
+    ],
+    "architecture": {
+      "eyebrow": "2-layer architecture for hospitality",
+      "title": "How Kairós IA and Kaito work together across a hotel group",
+      "subtitle": "Operational documents are standardised and validated before accounting; governed natural-language queries are then enabled per hotel and role.",
+      "steps": [
+        {
+          "step": "01",
+          "layer": "Kairós IA · Ingestion",
+          "title": "Multi-channel document centralisation",
+          "text": "Captures supplier invoices, F&B delivery notes, purchase orders, and contracts by legal entity and hotel."
+        },
+        {
+          "step": "02",
+          "layer": "Kairós IA · Validation",
+          "title": "Rules, pricing & 3-way matching",
+          "text": "Cross-checks contracted rates, stops duplicates or overcharges, and routes only true exceptions before PMS/ERP posting."
+        },
+        {
+          "step": "03",
+          "layer": "Kaito · AI Governance",
+          "title": "Per-hotel executive queries",
+          "text": "CFOs and hotel directors query cost variances and approval status under strict property- and role-scoped permissions."
+        }
+      ]
+    },
+    "inlineForm": {
+      "eyebrow": "Hotel demo · 20 minutes",
+      "title": "Free 20-min operational review for your hotel back office",
+      "ref": "3 fields · Response < 24h from Palma",
+      "nameCompanyLabel": "Name & hotel company",
+      "nameCompanyPlaceholder": "e.g. Laura Gómez · Balearic Hotel Group",
+      "emailLabel": "Work email",
+      "emailPlaceholder": "name@hotelgroup.com",
+      "processLabel": "Priority workflow",
+      "processOptions": [
+        "Supplier invoices",
+        "Delivery notes & purchasing",
+        "Multi-hotel reconciliation",
+        "Kaito AI agent for leadership"
+      ],
+      "submitButton": "Book operational review",
+      "reassurance": "No commitment. We review a real workflow connected to your current PMS/ERP with direct support from Palma de Mallorca.",
+      "footerEyebrow": "Low-friction next step",
+      "footerTitle": "Book your 20-minute operational review",
+      "footerSubtitle": "We test Kairós IA and Kaito on real supplier invoices, F&B delivery notes, or multi-hotel reporting."
+    },
+    "decisionLinks": {
+      "eyebrow": "Explore by finance or IT role",
+      "title": "Vertical workflows & governance details for your decision",
+      "items": [
+        {
+          "tag": "Finance · Invoices",
+          "title": "Automate hotel supplier invoices with AI",
+          "description": "End-to-end flow from inbox capture to order matching, per-hotel approvals, and PMS/ERP integration.",
+          "subPath": "soluciones/automatizar-facturas-proveedores-hoteles-ia/",
+          "trackId": "hotel_decision_invoices"
+        },
+        {
+          "tag": "Procurement · F&B",
+          "title": "Delivery note digitisation & savings simulator",
+          "description": "Capture handwritten or mobile delivery notes and estimate annual hours saved across your properties.",
+          "subPath": "soluciones/digitalizacion-automatica-albaranes-ia/",
+          "trackId": "hotel_decision_delivery_notes"
+        },
+        {
+          "tag": "IT · Security & GDPR",
+          "title": "Responsible Ethics by Design architecture",
+          "description": "Entity/hotel segregation, human supervision by exception, and full audit trail on every action.",
+          "subPath": "ethic-by-design.html",
+          "trackId": "hotel_decision_ethics"
+        }
+      ]
+    }
   },
   "mallorcaAgentsLanding": {
     "metaTitle": "Enterprise AI Agents in Mallorca | Kaito & Kairós IA",

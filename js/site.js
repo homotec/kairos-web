@@ -2152,86 +2152,97 @@ function initMobileNavigation() {
 }
 
 function initDemoForm() {
-  const form = document.querySelector("[data-demo-form]");
-  if (!form || form.dataset.ready === "true") return;
-  form.dataset.ready = "true";
+  const forms = Array.from(document.querySelectorAll("[data-demo-form]"));
+  forms.forEach((form) => {
+    if (form.dataset.ready === "true") return;
+    form.dataset.ready = "true";
 
-  const productHidden = form.querySelector('input[name="producto"]');
-  const productButtons = Array.from(form.querySelectorAll("[data-product-choice]"));
-  const selectProductChoice = (choiceKey) => {
-    const normalized = choiceKey === "both" || choiceKey === "all" ? "ambos" : choiceKey;
-    const match = productButtons.find((btn) => btn.dataset.productChoice === normalized);
-    if (!match) return;
-    productButtons.forEach((btn) => {
-      const active = btn === match;
-      btn.classList.toggle("is-active", active);
-      btn.setAttribute("aria-pressed", active ? "true" : "false");
-    });
-    if (productHidden) {
-      productHidden.value = match.dataset.productValue || normalized;
-    }
-  };
-
-  if (productButtons.length) {
-    productButtons.forEach((btn) => {
-      btn.addEventListener("click", () => selectProductChoice(btn.dataset.productChoice || ""));
-    });
-    const initParams = new URLSearchParams(window.location.search || "");
-    const requestedProduct = (initParams.get("producto") || initParams.get("product") || "").trim().toLowerCase();
-    if (requestedProduct) {
-      selectProductChoice(requestedProduct);
-    }
-  }
-
-  form.addEventListener("submit", async (event) => {
-    event.preventDefault();
-    const status = form.querySelector("[data-form-status]");
-    const submit = form.querySelector('button[type="submit"]');
-    const data = new FormData(form);
-    const msgSending = form.dataset.msgSending || uiText().form.sending;
-    const msgStatus = form.dataset.msgStatus || uiText().form.status;
-    const msgError = form.dataset.msgError || uiText().form.error;
-
-    if (status) status.textContent = msgSending;
-    if (submit) submit.disabled = true;
-
-    try {
-      const searchParams = new URLSearchParams(window.location.search || "");
-      const response = await fetch(`${rootPath()}/api/contact`, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          name: data.get("nombre"),
-          email: data.get("email"),
-          company: data.get("empresa"),
-          product: data.get("producto") || "",
-          category: data.get("categoria"),
-          message: data.get("mensaje"),
-          website: data.get("website") || "",
-          lang: currentLanguage,
-          source_path: window.location.pathname || "/contacto.html",
-          utm_source: searchParams.get("utm_source") || "",
-          utm_medium: searchParams.get("utm_medium") || "",
-          utm_campaign: searchParams.get("utm_campaign") || ""
-        })
+    const productHidden = form.querySelector('input[name="producto"]');
+    const productButtons = Array.from(form.querySelectorAll("[data-product-choice]"));
+    const selectProductChoice = (choiceKey) => {
+      const normalized = choiceKey === "both" || choiceKey === "all" ? "ambos" : choiceKey;
+      const match = productButtons.find((btn) => btn.dataset.productChoice === normalized);
+      if (!match) return;
+      productButtons.forEach((btn) => {
+        const active = btn === match;
+        btn.classList.toggle("is-active", active);
+        btn.setAttribute("aria-pressed", active ? "true" : "false");
       });
-
-      const result = await response.json().catch(() => ({}));
-      if (!response.ok || result.error) {
-        throw new Error(result.error || msgError);
+      if (productHidden) {
+        productHidden.value = match.dataset.productValue || normalized;
       }
+    };
 
-      if (status) status.textContent = msgStatus;
-      const activeChoice = form.querySelector("[data-product-choice].is-active")?.dataset.productChoice;
-      form.reset();
-      if (activeChoice) selectProductChoice(activeChoice);
-    } catch (error) {
-      if (status) {
-        status.textContent = msgError;
+    if (productButtons.length) {
+      productButtons.forEach((btn) => {
+        btn.addEventListener("click", () => selectProductChoice(btn.dataset.productChoice || ""));
+      });
+      const initParams = new URLSearchParams(window.location.search || "");
+      const requestedProduct = (initParams.get("producto") || initParams.get("product") || "").trim().toLowerCase();
+      if (requestedProduct) {
+        selectProductChoice(requestedProduct);
       }
-    } finally {
-      if (submit) submit.disabled = false;
     }
+
+    form.addEventListener("submit", async (event) => {
+      event.preventDefault();
+      const status = form.querySelector("[data-form-status]");
+      const submit = form.querySelector('button[type="submit"]');
+      const data = new FormData(form);
+      const originTag = String(data.get("origen") || "").trim();
+      const msgSending = form.dataset.msgSending || uiText().form.sending;
+      const msgStatus = form.dataset.msgStatus || uiText().form.status;
+      const msgError = form.dataset.msgError || uiText().form.error;
+
+      if (typeof window.kairosTrackEvent === "function") {
+        window.kairosTrackEvent("cta_click", {
+          path: window.location.pathname || "/",
+          title: originTag ? `form_submit:${originTag}` : "form_submit"
+        });
+      }
+
+      if (status) status.textContent = msgSending;
+      if (submit) submit.disabled = true;
+
+      try {
+        const searchParams = new URLSearchParams(window.location.search || "");
+        const response = await fetch(`${rootPath()}/api/contact`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            name: data.get("nombre"),
+            email: data.get("email"),
+            company: data.get("empresa"),
+            product: data.get("producto") || "",
+            origin_tag: originTag,
+            category: data.get("categoria"),
+            message: data.get("mensaje"),
+            website: data.get("website") || "",
+            lang: currentLanguage,
+            source_path: window.location.pathname || "/contacto.html",
+            utm_source: searchParams.get("utm_source") || "",
+            utm_medium: searchParams.get("utm_medium") || "",
+            utm_campaign: searchParams.get("utm_campaign") || ""
+          })
+        });
+
+        const result = await response.json().catch(() => ({}));
+        if (!response.ok || result.error) {
+          throw new Error(result.error || msgError);
+        }
+
+        if (status) status.textContent = msgStatus;
+        const activeChoice = form.querySelector("[data-product-choice].is-active")?.dataset.productChoice;
+        form.reset();
+        if (activeChoice) selectProductChoice(activeChoice);
+      } catch (error) {
+        if (status) {
+          status.textContent = msgError;
+        }
+      } finally {
+        if (submit) submit.disabled = false;
+      }
+    });
   });
 }
 

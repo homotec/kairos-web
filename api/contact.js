@@ -54,6 +54,7 @@ module.exports = async (req, res) => {
   const email = String(body.email || '').trim();
   const company = String(body.company || '').trim();
   const product = String(body.product || '').trim().slice(0, 120);
+  const originTag = String(body.origin_tag || '').trim().slice(0, 120);
   const category = String(body.category || '').trim();
   const message = String(body.message || '').trim();
 
@@ -127,6 +128,7 @@ module.exports = async (req, res) => {
           <p><strong>Email:</strong> ${escapeHtml(email)}</p>
           <p><strong>Empresa:</strong> ${escapeHtml(company || 'No especificada')}</p>
           <p><strong>Producto de interés:</strong> ${escapeHtml(product || 'No especificado')}</p>
+          ${originTag ? `<p><strong>Origen:</strong> ${escapeHtml(originTag)}</p>` : ''}
           <p><strong>Categoría:</strong> ${escapeHtml(category || 'No especificada')}</p>
           <p><strong>Mensaje:</strong> ${escapeHtml(message || 'Sin mensaje')}</p>
         `,
