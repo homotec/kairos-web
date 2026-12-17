@@ -8,7 +8,7 @@ const vm = require("vm");
 const ROOT = path.resolve(__dirname, "..");
 const DIST = path.join(ROOT, "dist");
 const SITE_ORIGIN = "https://www.kairosia.digital";
-const BUILD_VERSION = "20261217-holiday-v2";
+const BUILD_VERSION = "20261217-holiday-v3";
 const DEFAULT_OG_IMAGE = `${SITE_ORIGIN}/assets/og-kairos.jpg`;
 
 // Seasonal Winter Tech motif toggle — set enabled: false to remove all holiday elements in 1 line.

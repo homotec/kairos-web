@@ -119,17 +119,17 @@ html.holiday-banner-dismissed .holiday-banner {
 }
 
 .holiday-snow::before {
-  inset: -260px -30px 0 -30px;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='260' viewBox='0 0 260 260'%3E%3Cg fill='none' stroke='%2338bdf8' stroke-opacity='0.62' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cg transform='translate(38 42) scale(1.05)'%3E%3Cpath d='M0-8V8M-6.9-4L6.9 4M6.9-4L-6.9 4M0-4.5L3.9-2.25V2.25L0 4.5L-3.9 2.25V-2.25Z'/%3E%3C/g%3E%3Cg transform='translate(178 74) scale(0.88)'%3E%3Cpath d='M0-8V8M-6.9-4L6.9 4M6.9-4L-6.9 4M0-4.5L3.9-2.25V2.25L0 4.5L-3.9 2.25V-2.25Z'/%3E%3C/g%3E%3Cg transform='translate(102 184) scale(1.12)'%3E%3Cpath d='M0-8V8M-6.9-4L6.9 4M6.9-4L-6.9 4M0-4.5L3.9-2.25V2.25L0 4.5L-3.9 2.25V-2.25Z'/%3E%3C/g%3E%3Cg transform='translate(226 214) scale(0.8)'%3E%3Cpath d='M0-8V8M-6.9-4L6.9 4M6.9-4L-6.9 4M0-4.5L3.9-2.25V2.25L0 4.5L-3.9 2.25V-2.25Z'/%3E%3C/g%3E%3C/g%3E%3Cg fill='%230ea5e9' fill-opacity='0.5'%3E%3Ccircle cx='118' cy='32' r='2.6'/%3E%3Ccircle cx='236' cy='128' r='2.2'/%3E%3Ccircle cx='34' cy='154' r='2.8'/%3E%3Ccircle cx='164' cy='238' r='2.4'/%3E%3C/g%3E%3C/svg%3E");
-  background-size: 260px 260px;
-  animation: kairosSnowFallFront 11s linear infinite;
+  inset: -480px -30px 0 -30px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='480' height='480' viewBox='0 0 480 480'%3E%3Cg fill='none' stroke='%2338bdf8' stroke-opacity='0.38' stroke-width='1.1' stroke-linecap='round' stroke-linejoin='round'%3E%3Cg transform='translate(92 110) scale(0.8)'%3E%3Cpath d='M0-8V8M-6.9-4L6.9 4M6.9-4L-6.9 4M0-4.5L3.9-2.25V2.25L0 4.5L-3.9 2.25V-2.25Z'/%3E%3C/g%3E%3Cg transform='translate(348 312) scale(0.68)'%3E%3Cpath d='M0-8V8M-6.9-4L6.9 4M6.9-4L-6.9 4M0-4.5L3.9-2.25V2.25L0 4.5L-3.9 2.25V-2.25Z'/%3E%3C/g%3E%3C/g%3E%3Cg fill='%2365d3d6' fill-opacity='0.35'%3E%3Ccircle cx='286' cy='76' r='2'/%3E%3Ccircle cx='144' cy='384' r='1.6'/%3E%3C/g%3E%3C/svg%3E");
+  background-size: 480px 480px;
+  animation: kairosSnowFallFront 20s linear infinite;
 }
 
 .holiday-snow::after {
-  inset: -320px -30px 0 -30px;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='320' height='320' viewBox='0 0 320 320'%3E%3Cg fill='none' stroke='%2365d3d6' stroke-opacity='0.6' stroke-width='1.35' stroke-linecap='round' stroke-linejoin='round'%3E%3Cg transform='translate(84 62) scale(0.76)'%3E%3Cpath d='M0-8V8M-6.9-4L6.9 4M6.9-4L-6.9 4M0-4.5L3.9-2.25V2.25L0 4.5L-3.9 2.25V-2.25Z'/%3E%3C/g%3E%3Cg transform='translate(262 104) scale(0.66)'%3E%3Cpath d='M0-8V8M-6.9-4L6.9 4M6.9-4L-6.9 4M0-4.5L3.9-2.25V2.25L0 4.5L-3.9 2.25V-2.25Z'/%3E%3C/g%3E%3Cg transform='translate(46 244) scale(0.72)'%3E%3Cpath d='M0-8V8M-6.9-4L6.9 4M6.9-4L-6.9 4M0-4.5L3.9-2.25V2.25L0 4.5L-3.9 2.25V-2.25Z'/%3E%3C/g%3E%3Cg transform='translate(202 278) scale(0.8)'%3E%3Cpath d='M0-8V8M-6.9-4L6.9 4M6.9-4L-6.9 4M0-4.5L3.9-2.25V2.25L0 4.5L-3.9 2.25V-2.25Z'/%3E%3C/g%3E%3C/g%3E%3Cg fill='%2364748b' fill-opacity='0.38'%3E%3Ccircle cx='174' cy='46' r='2.2'/%3E%3Ccircle cx='138' cy='158' r='2.5'/%3E%3Ccircle cx='286' cy='218' r='2'/%3E%3Ccircle cx='116' cy='296' r='2.2'/%3E%3C/g%3E%3C/svg%3E");
-  background-size: 320px 320px;
-  animation: kairosSnowFallBack 17s linear infinite;
+  inset: -600px -30px 0 -30px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='600' viewBox='0 0 600 600'%3E%3Cg fill='none' stroke='%2364748b' stroke-opacity='0.28' stroke-width='1.05' stroke-linecap='round' stroke-linejoin='round'%3E%3Cg transform='translate(442 164) scale(0.62)'%3E%3Cpath d='M0-8V8M-6.9-4L6.9 4M6.9-4L-6.9 4M0-4.5L3.9-2.25V2.25L0 4.5L-3.9 2.25V-2.25Z'/%3E%3C/g%3E%3Cg transform='translate(168 468) scale(0.55)'%3E%3Cpath d='M0-8V8M-6.9-4L6.9 4M6.9-4L-6.9 4M0-4.5L3.9-2.25V2.25L0 4.5L-3.9 2.25V-2.25Z'/%3E%3C/g%3E%3C/g%3E%3Cg fill='%2394a3b8' fill-opacity='0.26'%3E%3Ccircle cx='120' cy='210' r='1.6'/%3E%3Ccircle cx='492' cy='486' r='1.6'/%3E%3C/g%3E%3C/svg%3E");
+  background-size: 600px 600px;
+  animation: kairosSnowFallBack 29s linear infinite;
 }
 
 @keyframes kairosSnowFallFront {
@@ -137,10 +137,10 @@ html.holiday-banner-dismissed .holiday-banner {
     transform: translate3d(0, 0, 0);
   }
   50% {
-    transform: translate3d(18px, 130px, 0);
+    transform: translate3d(14px, 240px, 0);
   }
   100% {
-    transform: translate3d(0, 260px, 0);
+    transform: translate3d(0, 480px, 0);
   }
 }
 
@@ -149,10 +149,10 @@ html.holiday-banner-dismissed .holiday-banner {
     transform: translate3d(0, 0, 0);
   }
   50% {
-    transform: translate3d(-20px, 160px, 0);
+    transform: translate3d(-16px, 300px, 0);
   }
   100% {
-    transform: translate3d(0, 320px, 0);
+    transform: translate3d(0, 600px, 0);
   }
 }
 
