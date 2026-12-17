@@ -8,8 +8,14 @@ const vm = require("vm");
 const ROOT = path.resolve(__dirname, "..");
 const DIST = path.join(ROOT, "dist");
 const SITE_ORIGIN = "https://www.kairosia.digital";
-const BUILD_VERSION = "20261210-home-h1-size-v2";
+const BUILD_VERSION = "20261217-holiday";
 const DEFAULT_OG_IMAGE = `${SITE_ORIGIN}/assets/og-kairos.jpg`;
+
+// Seasonal Winter Tech motif toggle — set enabled: false to remove all holiday elements in 1 line.
+const HOLIDAY_MODE = {
+  enabled: true,
+  expiresAt: "2027-01-07T00:00:00+01:00"
+};
 // Add verified official external profile URLs (LinkedIn, Turistec, ParcBit, Crunchbase, GBP) when active.
 const OFFICIAL_SAME_AS = [
   "https://www.crunchbase.com/organization/kair%C3%B3s-ia",
@@ -307,6 +313,35 @@ function main() {
     return String(slugPath).replace(/(?:^|\/)index\.html$/, (m) => (m.startsWith("/") ? "/" : ""));
   }
 
+  const HOLIDAY_SNOWFLAKE_SVG = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v20M4.93 7l14.14 10M19.07 7L4.93 17M9.5 4.5L12 7l2.5-2.5M9.5 19.5L12 17l2.5 2.5M4.5 9.5L7 12l-2.5 2.5M19.5 9.5L17 12l2.5 2.5"/></svg>`;
+
+  function renderHolidayBanner(lang) {
+    if (!HOLIDAY_MODE.enabled) return "";
+    const isEn = lang === "en";
+    const textHtml = isEn
+      ? `<strong>Season’s Greetings</strong> and a prosperous 2027 from the Kairós IA team`
+      : `<strong>Felices Fiestas</strong> y próspero 2027 de parte de todo el equipo de Kairós IA`;
+    const dismissLabel = isEn ? "Dismiss holiday banner" : "Cerrar aviso navideño";
+    return `<div class="holiday-banner" role="region" aria-label="${escapeHtml(isEn ? "Holiday greeting" : "Felicitación navideña")}">
+      <div class="holiday-banner-inner">
+        <span class="holiday-banner-icon" aria-hidden="true">${HOLIDAY_SNOWFLAKE_SVG}</span>
+        <p class="holiday-banner-text">${textHtml}</p>
+        <button type="button" class="holiday-banner-close" data-holiday-dismiss aria-label="${escapeHtml(dismissLabel)}" title="${escapeHtml(dismissLabel)}">&times;</button>
+      </div>
+    </div>`;
+  }
+
+  function renderHolidayLogoAccent() {
+    if (!HOLIDAY_MODE.enabled) return "";
+    return `<svg class="holiday-logo-accent" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+          <g transform="rotate(-14 14 14)">
+            <path d="M6 19C7.5 11.5 12.5 6.5 19.5 5.5C18.2 9.2 19.2 14.5 21 18.5H6Z" fill="#dc2626" stroke="#991b1b" stroke-width="1"/>
+            <rect x="4.5" y="17.5" width="18" height="4.2" rx="2.1" fill="#ffffff" stroke="#cbd5e1" stroke-width="0.9"/>
+            <circle cx="21" cy="6.2" r="2.6" fill="#ffffff" stroke="#cbd5e1" stroke-width="0.9"/>
+          </g>
+        </svg>`;
+  }
+
   function renderHeader(lang, texts) {
     const ui = uiOf(lang);
     const p = langPrefix(lang);
@@ -316,10 +351,10 @@ function main() {
     const casesHeading = lang === "en" ? "Use cases" : "Casos de uso";
     const assistantLabel = lang === "en" ? "Intelligent Platform" : "Plataforma Inteligente";
 
-    return `<header class="site-header">
+    return `${renderHolidayBanner(lang)}<header class="site-header">
       <nav class="nav" aria-label="${escapeHtml(ui.aria.mainNav)}">
         <a class="brand" href="${p}/" aria-label="${escapeHtml(texts.common.brand)}">
-          <img src="/logo2.png?v=${BUILD_VERSION}" alt="${escapeHtml(texts.common.brand)}">
+          ${renderHolidayLogoAccent()}<img src="/logo2.png?v=${BUILD_VERSION}" alt="${escapeHtml(texts.common.brand)}">
           <span>${escapeHtml(texts.common.brand)}</span>
         </a>
         <button class="mobile-menu-toggle" type="button" aria-label="${escapeHtml(ui.aria.openMenu)}" data-open-label="${escapeHtml(ui.aria.openMenu)}" data-close-label="${escapeHtml(ui.aria.closeMenu)}" aria-expanded="false"><span class="menu-glyph" aria-hidden="true">☰</span></button>
@@ -349,11 +384,14 @@ function main() {
   function renderFooter(lang, texts) {
     const ui = uiOf(lang);
     const p = langPrefix(lang);
+    const holidayNote = HOLIDAY_MODE.enabled
+      ? `\n          <span class="holiday-footer-note">${HOLIDAY_SNOWFLAKE_SVG}<span>${escapeHtml(lang === "en" ? "Season’s Greetings · 2026–2027" : "Felices Fiestas · 2026–2027")}</span></span>`
+      : "";
     return `<footer class="footer">
       <div class="container">
         <div class="footer-meta">
           <span class="footer-copy">${escapeHtml(texts.common.footerCopy)}</span>
-          <address class="footer-location">Palma de Mallorca · Illes Balears</address>
+          <address class="footer-location">Palma de Mallorca · Illes Balears</address>${holidayNote}
         </div>
         <nav class="footer-links" aria-label="${escapeHtml(ui.aria.legalNav)}">
           <a href="${p}/quienes-somos.html">${escapeHtml(ui.footer.about)}</a>
@@ -388,8 +426,12 @@ function main() {
     const selfUrl = lang === "en" ? enUrl : esUrl;
     const ogLocale = lang === "en" ? "en_GB" : "es_ES";
 
+    const holidayHtmlAttr = HOLIDAY_MODE.enabled
+      ? ` data-holiday-expires="${escapeHtml(HOLIDAY_MODE.expiresAt)}"`
+      : "";
+
     return `<!DOCTYPE html>
-<html lang="${lang}">
+<html lang="${lang}"${holidayHtmlAttr}>
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -421,6 +463,7 @@ function main() {
   <link rel="stylesheet" href="/css/styles.css?v=${BUILD_VERSION}">
   <link rel="stylesheet" href="/css/current-design.css?v=${BUILD_VERSION}">
   ${includeBlogAssets ? `<link rel="stylesheet" href="/css/blog.css?v=${BUILD_VERSION}">` : ""}
+  ${HOLIDAY_MODE.enabled ? `<link rel="stylesheet" href="/css/holiday.css?v=${BUILD_VERSION}">\n  <script src="/js/holiday.js?v=${BUILD_VERSION}"></script>` : ""}
   <link rel="icon" href="/favicon.ico?v=${BUILD_VERSION}" sizes="any">
   <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png?v=${BUILD_VERSION}">
   <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192x192.png?v=${BUILD_VERSION}">
@@ -478,9 +521,11 @@ function main() {
       </article>
     `).join("");
 
+    const snowLayer = HOLIDAY_MODE.enabled ? `<div class="holiday-snow" aria-hidden="true"></div>\n        ` : "";
+
     return `<main data-page="home">
       <section id="producto" class="hero">
-        <div class="container hero-grid">
+        ${snowLayer}<div class="container hero-grid">
           <div>
             <span class="eyebrow">${escapeHtml(h.heroEyebrow)}</span>
             <h1 class="joint-hero-title">
