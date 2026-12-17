@@ -7,6 +7,9 @@ html.holiday-expired .holiday-banner,
 html.holiday-expired .holiday-logo-accent,
 html.holiday-expired .holiday-snow,
 html.holiday-expired .holiday-santa,
+html.holiday-expired .holiday-gift,
+html.holiday-expired .holiday-gift-burst,
+html.holiday-expired .holiday-hohoho,
 html.holiday-expired .holiday-footer-note {
   display: none !important;
 }
@@ -234,6 +237,7 @@ html.holiday-banner-dismissed .holiday-banner {
   width: 100%;
   height: auto;
   filter: drop-shadow(0 2px 6px rgba(15, 23, 42, 0.14));
+  transition: transform 0.16s ease, filter 0.16s ease;
 }
 
 .holiday-santa-sparkle {
@@ -241,7 +245,17 @@ html.holiday-banner-dismissed .holiday-banner {
 }
 
 .holiday-santa.is-flying {
+  pointer-events: auto;
+  cursor: pointer;
   animation: kairosSantaFly 10s linear forwards;
+}
+
+.holiday-santa.is-flying:hover svg {
+  filter: drop-shadow(0 0 10px rgba(245, 208, 138, 0.85));
+}
+
+.holiday-santa.is-dropping svg {
+  transform: scale(1.08);
 }
 
 @keyframes kairosSantaFly {
@@ -280,7 +294,120 @@ html.holiday-banner-dismissed .holiday-banner {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .holiday-santa {
+  .holiday-santa,
+  .holiday-gift,
+  .holiday-gift-burst,
+  .holiday-hohoho {
     display: none !important;
+  }
+}
+
+/* 6. Interactive Parachute Gift Drop & Sparkle Burst */
+.holiday-gift {
+  position: fixed;
+  left: 0;
+  top: 0;
+  width: 34px;
+  height: 48px;
+  pointer-events: none;
+  z-index: 46;
+  will-change: transform, opacity;
+  animation: kairosGiftDrop 2.4s cubic-bezier(0.22, 0.61, 0.36, 1) forwards;
+}
+
+.holiday-gift svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  filter: drop-shadow(0 4px 8px rgba(15, 23, 42, 0.18));
+}
+
+@keyframes kairosGiftDrop {
+  0% {
+    opacity: 0;
+    transform: translate3d(var(--gift-x, 0px), var(--gift-y, 0px), 0) scale(0.45) rotate(-8deg);
+  }
+  10% {
+    opacity: 1;
+    transform: translate3d(var(--gift-x, 0px), calc(var(--gift-y, 0px) + 18px), 0) scale(1) rotate(5deg);
+  }
+  50% {
+    opacity: 1;
+    transform: translate3d(calc(var(--gift-x, 0px) + var(--gift-drift-x, 12px) * 0.45), calc(var(--gift-y, 0px) + var(--gift-drop-y, 300px) * 0.5), 0) rotate(-6deg);
+  }
+  92% {
+    opacity: 1;
+    transform: translate3d(calc(var(--gift-x, 0px) + var(--gift-drift-x, 12px)), calc(var(--gift-y, 0px) + var(--gift-drop-y, 300px)), 0) scale(1) rotate(4deg);
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(calc(var(--gift-x, 0px) + var(--gift-drift-x, 12px)), calc(var(--gift-y, 0px) + var(--gift-drop-y, 300px)), 0) scale(1.16) rotate(0deg);
+  }
+}
+
+.holiday-hohoho {
+  position: fixed;
+  left: 0;
+  top: 0;
+  padding: 2px 9px;
+  border-radius: 999px;
+  background: #1e293b;
+  border: 1px solid rgba(101, 211, 214, 0.45);
+  color: #f5d08a;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+  pointer-events: none;
+  z-index: 47;
+  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.18);
+  animation: kairosHoHoHo 1.35s ease-out forwards;
+}
+
+@keyframes kairosHoHoHo {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 6px, 0) scale(0.9);
+  }
+  15% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  80% {
+    opacity: 1;
+    transform: translate3d(0, -18px, 0) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(0, -26px, 0) scale(0.96);
+  }
+}
+
+.holiday-gift-burst {
+  position: fixed;
+  pointer-events: none;
+  z-index: 46;
+  width: 0;
+  height: 0;
+}
+
+.holiday-gift-spark {
+  position: absolute;
+  left: -3px;
+  top: -3px;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  animation: kairosSparkBurst 0.65s ease-out forwards;
+}
+
+@keyframes kairosSparkBurst {
+  0% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(var(--bx, 0px), var(--by, 0px), 0) scale(0.25);
   }
 }

@@ -8,7 +8,7 @@ const vm = require("vm");
 const ROOT = path.resolve(__dirname, "..");
 const DIST = path.join(ROOT, "dist");
 const SITE_ORIGIN = "https://www.kairosia.digital";
-const BUILD_VERSION = "20261217-holiday-v4";
+const BUILD_VERSION = "20261217-holiday-v5";
 const DEFAULT_OG_IMAGE = `${SITE_ORIGIN}/assets/og-kairos.jpg`;
 
 // Seasonal Winter Tech motif toggle — set enabled: false to remove all holiday elements in 1 line.
@@ -342,10 +342,13 @@ function main() {
         </svg>`;
   }
 
-  function renderHolidaySanta() {
+  function renderHolidaySanta(lang) {
     if (!HOLIDAY_MODE.enabled) return "";
-    return `<div class="holiday-santa" data-holiday-santa aria-hidden="true">
-      <svg viewBox="0 0 220 68" fill="none" xmlns="http://www.w3.org/2000/svg">
+    const label = lang === "en"
+      ? "Click Santa to drop a gift"
+      : "Haz clic en Papá Noel para lanzar un regalo";
+    return `<div class="holiday-santa" data-holiday-santa role="button" tabindex="-1" aria-label="${escapeHtml(label)}" title="${escapeHtml(label)}">
+      <svg viewBox="0 0 220 68" fill="none" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
         <g class="holiday-santa-sparkle">
           <path d="M10 39L11.4 42.4L14.8 43.8L11.4 45.2L10 48.6L8.6 45.2L5.2 43.8L8.6 42.4Z" fill="#f5d08a"/>
           <path d="M26 27L27 29.5L29.5 30.5L27 31.5L26 34L25 31.5L22.5 30.5L25 29.5Z" fill="#38bdf8"/>
@@ -514,7 +517,7 @@ function main() {
 </head>
 <body data-root="" data-prerendered="true" data-page-lang="${lang}">
   <div class="page-shell">
-    ${HOLIDAY_MODE.enabled ? '<div class="holiday-snow" aria-hidden="true"></div>\n    ' : ""}${renderHolidaySanta()}${renderHeader(lang, texts)}
+    ${HOLIDAY_MODE.enabled ? '<div class="holiday-snow" aria-hidden="true"></div>\n    ' : ""}${renderHolidaySanta(lang)}${renderHeader(lang, texts)}
     ${mainHtml}
     ${renderFooter(lang, texts)}
   </div>
