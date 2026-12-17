@@ -8,7 +8,7 @@ const vm = require("vm");
 const ROOT = path.resolve(__dirname, "..");
 const DIST = path.join(ROOT, "dist");
 const SITE_ORIGIN = "https://www.kairosia.digital";
-const BUILD_VERSION = "20261217-holiday";
+const BUILD_VERSION = "20261217-holiday-v2";
 const DEFAULT_OG_IMAGE = `${SITE_ORIGIN}/assets/og-kairos.jpg`;
 
 // Seasonal Winter Tech motif toggle — set enabled: false to remove all holiday elements in 1 line.
@@ -472,7 +472,7 @@ function main() {
 </head>
 <body data-root="" data-prerendered="true" data-page-lang="${lang}">
   <div class="page-shell">
-    ${renderHeader(lang, texts)}
+    ${HOLIDAY_MODE.enabled ? '<div class="holiday-snow" aria-hidden="true"></div>\n    ' : ""}${renderHeader(lang, texts)}
     ${mainHtml}
     ${renderFooter(lang, texts)}
   </div>
@@ -521,11 +521,9 @@ function main() {
       </article>
     `).join("");
 
-    const snowLayer = HOLIDAY_MODE.enabled ? `<div class="holiday-snow" aria-hidden="true"></div>\n        ` : "";
-
     return `<main data-page="home">
       <section id="producto" class="hero">
-        ${snowLayer}<div class="container hero-grid">
+        <div class="container hero-grid">
           <div>
             <span class="eyebrow">${escapeHtml(h.heroEyebrow)}</span>
             <h1 class="joint-hero-title">
