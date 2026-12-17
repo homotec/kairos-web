@@ -6,6 +6,7 @@
 html.holiday-expired .holiday-banner,
 html.holiday-expired .holiday-logo-accent,
 html.holiday-expired .holiday-snow,
+html.holiday-expired .holiday-santa,
 html.holiday-expired .holiday-footer-note {
   display: none !important;
 }
@@ -205,5 +206,81 @@ html.holiday-banner-dismissed .holiday-banner {
 
   .holiday-banner-close {
     right: 0.625rem;
+  }
+}
+
+/* 5. Occasional Flying Santa Sleigh */
+.holiday-santa {
+  position: fixed;
+  top: var(--santa-top, 18vh);
+  left: 0;
+  width: 176px;
+  height: auto;
+  pointer-events: none;
+  z-index: 45;
+  opacity: 0;
+  transform: translate3d(-240px, 0, 0);
+  will-change: transform, opacity;
+}
+
+@media (max-width: 640px) {
+  .holiday-santa {
+    width: 128px;
+  }
+}
+
+.holiday-santa svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  filter: drop-shadow(0 2px 6px rgba(15, 23, 42, 0.14));
+}
+
+.holiday-santa-sparkle {
+  animation: kairosSantaSparkle 1.4s ease-in-out infinite alternate;
+}
+
+.holiday-santa.is-flying {
+  animation: kairosSantaFly 10s linear forwards;
+}
+
+@keyframes kairosSantaFly {
+  0% {
+    opacity: 0;
+    transform: translate3d(-240px, 0, 0) rotate(-2deg);
+  }
+  6% {
+    opacity: 0.92;
+  }
+  25% {
+    transform: translate3d(25vw, -10px, 0) rotate(1deg);
+  }
+  50% {
+    transform: translate3d(52vw, 8px, 0) rotate(-1.5deg);
+  }
+  75% {
+    transform: translate3d(78vw, -12px, 0) rotate(1.5deg);
+  }
+  94% {
+    opacity: 0.92;
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(calc(100vw + 80px), 6px, 0) rotate(-1deg);
+  }
+}
+
+@keyframes kairosSantaSparkle {
+  from {
+    opacity: 0.45;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .holiday-santa {
+    display: none !important;
   }
 }

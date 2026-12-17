@@ -8,7 +8,7 @@ const vm = require("vm");
 const ROOT = path.resolve(__dirname, "..");
 const DIST = path.join(ROOT, "dist");
 const SITE_ORIGIN = "https://www.kairosia.digital";
-const BUILD_VERSION = "20261217-holiday-v3";
+const BUILD_VERSION = "20261217-holiday-v4";
 const DEFAULT_OG_IMAGE = `${SITE_ORIGIN}/assets/og-kairos.jpg`;
 
 // Seasonal Winter Tech motif toggle — set enabled: false to remove all holiday elements in 1 line.
@@ -342,6 +342,48 @@ function main() {
         </svg>`;
   }
 
+  function renderHolidaySanta() {
+    if (!HOLIDAY_MODE.enabled) return "";
+    return `<div class="holiday-santa" data-holiday-santa aria-hidden="true">
+      <svg viewBox="0 0 220 68" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <g class="holiday-santa-sparkle">
+          <path d="M10 39L11.4 42.4L14.8 43.8L11.4 45.2L10 48.6L8.6 45.2L5.2 43.8L8.6 42.4Z" fill="#f5d08a"/>
+          <path d="M26 27L27 29.5L29.5 30.5L27 31.5L26 34L25 31.5L22.5 30.5L25 29.5Z" fill="#38bdf8"/>
+          <circle cx="19" cy="48" r="1.8" fill="#65d3d6"/>
+          <circle cx="34" cy="42" r="1.5" fill="#f5d08a"/>
+          <circle cx="7" cy="29" r="1.3" fill="#38bdf8"/>
+        </g>
+        <path d="M88 37L136 33M94 39L180 25" stroke="#94a3b8" stroke-width="1.15" stroke-linecap="round"/>
+        <g>
+          <path d="M40 55H98C105 55 110 50 111 44" stroke="#d97706" stroke-width="2.4" stroke-linecap="round"/>
+          <path d="M56 55V48M88 55V48" stroke="#f5d08a" stroke-width="2" stroke-linecap="round"/>
+          <ellipse cx="60" cy="34" rx="7.5" ry="9" fill="#b91c1c"/>
+          <path d="M55 26H64" stroke="#f5d08a" stroke-width="1.6" stroke-linecap="round"/>
+          <circle cx="74" cy="24" r="4.8" fill="#fde68a"/>
+          <path d="M67 39C67 31.5 70 28 75 28C80 28 83 32 83 39Z" fill="#dc2626"/>
+          <path d="M69 22.5C71 17 76 15.5 81 17.5L78 22.5Z" fill="#dc2626"/>
+          <rect x="68.5" y="21.5" width="11" height="2.6" rx="1.3" fill="#ffffff"/>
+          <circle cx="82.2" cy="18.2" r="1.8" fill="#ffffff"/>
+          <path d="M71 26C73 29.5 78.5 29.5 80 26Z" fill="#ffffff"/>
+          <path d="M46 31C50 45 58 49 74 49H94C100 49 104 44 104 38H84C77 38 73 41 67 41C58 41 53 35 50 28Z" fill="#dc2626" stroke="#991b1b" stroke-width="1.1" stroke-linejoin="round"/>
+          <path d="M50 30C55 36 60 39 67 39H103" stroke="#f5d08a" stroke-width="1.4" stroke-linecap="round"/>
+        </g>
+        <g transform="translate(116 14)">
+          <path d="M8 25C13 21 22 21 28 24L34 15L39 14L41 16L36 20L32 28C28 31 18 32 10 30Z" fill="#475569"/>
+          <path d="M12 29L4 37M16 30L12 39M28 29L35 37M31 28L39 33M9 25L5 22" stroke="#475569" stroke-width="2.1" stroke-linecap="round"/>
+          <path d="M35 14L33 6M33 10L29 8M33 9L37 7M38 14L39 7M39 10L43 8" stroke="#64748b" stroke-width="1.4" stroke-linecap="round"/>
+        </g>
+        <g transform="translate(159 7)">
+          <path d="M8 25C13 21 22 21 28 24L34 15L39 14L42 16.5L36 20L32 28C28 31 18 32 10 30Z" fill="#1e293b"/>
+          <path d="M12 29L4 37M16 30L12 39M28 29L35 37M31 28L40 33M9 25L5 22" stroke="#1e293b" stroke-width="2.2" stroke-linecap="round"/>
+          <path d="M35 14L33 5M33 9.5L29 7.5M33 8.5L37 6.5M38 14L39 6.5M39 9.5L43 7.5" stroke="#334155" stroke-width="1.45" stroke-linecap="round"/>
+          <circle cx="42.5" cy="16.5" r="3.4" fill="#fca5a5" fill-opacity="0.55"/>
+          <circle cx="42.5" cy="16.5" r="2.1" fill="#ef4444"/>
+        </g>
+      </svg>
+    </div>`;
+  }
+
   function renderHeader(lang, texts) {
     const ui = uiOf(lang);
     const p = langPrefix(lang);
@@ -472,7 +514,7 @@ function main() {
 </head>
 <body data-root="" data-prerendered="true" data-page-lang="${lang}">
   <div class="page-shell">
-    ${HOLIDAY_MODE.enabled ? '<div class="holiday-snow" aria-hidden="true"></div>\n    ' : ""}${renderHeader(lang, texts)}
+    ${HOLIDAY_MODE.enabled ? '<div class="holiday-snow" aria-hidden="true"></div>\n    ' : ""}${renderHolidaySanta()}${renderHeader(lang, texts)}
     ${mainHtml}
     ${renderFooter(lang, texts)}
   </div>
